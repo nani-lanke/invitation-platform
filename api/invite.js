@@ -6,7 +6,8 @@
    deployment, so a request for it would 404 until the next build — and
    building once per invitation is not something a public site can do.
 
-   vercel.json rewrites /invitation_card/<name>.html here instead. This reads
+   vercel.json rewrites /invite/… (and the older /invitation_card/…) here
+   instead. This reads
    the file back out of the repository and returns it, so the address
    works the moment the commit lands. The same route also serves the
    photos and music committed beside the page (main_image/…, etc.).
@@ -25,9 +26,13 @@
 const github = require('./_github');
 const expiry = require('./_expiry');
 
+/* invite/ holds everything published now; invitation_card/ holds pages
+   published before, which stay live until they expire. Each has its own
+   registry (index.json). */
+const INVITE_DIR = 'invite';
 const DEFAULT_DIR = 'invitation_card';
 const LEGACY_DIR = 'invitations';
-const INDEX = DEFAULT_DIR + '/index.json';
+const REGISTRY_DIRS = [INVITE_DIR, DEFAULT_DIR];
 const HOUR = 3600;
 const DAY = 86400;
 
@@ -35,11 +40,13 @@ const DAY = 86400;
    invitations/ (its card page, which api/publish commits beside it).
    No other slash means no traversal and no directory listing. */
 const HTML_NAME = /^(invitations\/)?[A-Za-z0-9._-]{1,120}\.html$/;
+/* invite/: Motion Invite at the top, card in card/, host page in cards/. */
+const INVITE_HTML = /^((card|cards)\/)?[A-Za-z0-9._-]{1,120}\.html$/;
 
 /* Media sits one folder under the page, in exactly the folders
    js/export.js uses. The registry file index.json matches neither rule,
    so it is never served. */
-const ASSET_NAME = /^(main_image|background_image|sample_images|background_music)\/[A-Za-z0-9._-]{1,160}$/;
+const ASSET_NAME = /^(main_image|background_image|sample_images|photos|background_music)\/[A-Za-z0-9._-]{1,160}$/;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -78,12 +85,12 @@ function fail(res, status, message, note) {
 /* The registry entry for a host page ('x.html') or its card page
    ('invitations/x.html'). A failed registry read returns null, so a
    GitHub hiccup never takes a live invitation down. */
-async function entryFor(name) {
+async function entryFor(dir, name) {
   try {
-    const found = await github.getFile(INDEX);
+    const found = await github.getFile(dir + '/index.json');
     if (!found) return null;
     const entries = JSON.parse(found.text);
-    const file = name.replace(/^invitations\//, '');
+    const file = name.replace(/^(invitations|cards|card)\//, '');
     return (Array.isArray(entries) ? entries : []).find(function (e) {
       return e && e.filename === file;
     }) || null;
@@ -130,19 +137,19 @@ module.exports = async function handler(req, res) {
   }
 
   /* The rewrite passes the folder and filename through; a direct call may
-     too. Only the two folders this site has ever served are accepted. */
+     too. Only the folders this site has ever served are accepted. */
   const dir = String((req.query && req.query.dir) || DEFAULT_DIR);
-  if (dir !== DEFAULT_DIR && dir !== LEGACY_DIR) {
+  if (dir !== INVITE_DIR && dir !== DEFAULT_DIR && dir !== LEGACY_DIR) {
     return fail(res, 404, 'This invitation link looks incomplete');
   }
 
   const name = String((req.query && req.query.file) || '').trim();
 
   try {
-    if (HTML_NAME.test(name)) {
+    if ((dir === INVITE_DIR ? INVITE_HTML : HTML_NAME).test(name)) {
       /* Hosted invitations end 31 days after the event (api/_expiry);
          api/cleanup deletes the files, this stops serving them on time. */
-      const entry = dir === DEFAULT_DIR ? await entryFor(name) : null;
+      const entry = REGISTRY_DIRS.indexOf(dir) >= 0 ? await entryFor(dir, name) : null;
       const left = expiry.secondsLeft(entry);
       if (left <= 0) {
         return fail(res, 410, 'This invitation has ended',

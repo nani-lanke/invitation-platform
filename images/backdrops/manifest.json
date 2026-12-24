@@ -1,0 +1,88 @@
+{
+ "saffron-sunrise-wedding": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9119871,
+  "prompt": "A sheet of plain empty smooth deep rust red card stock with a very subtle fine linen texture and a soft gentle vignette, completely blank, evenly lit, flat top view, filling the whole image edge to edge, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/saffron-sunrise-wedding__paper__9119871.png",
+  "paper": "#89221E",
+  "busy": 0,
+  "paperFile": "paper.webp",
+  "venue": {
+   "seed": 2314046,
+   "prompt": "Wide photograph of an empty palace terrace wedding mandap at sunrise decorated with marigold garlands, celebration venue decor, no people, warm inviting light, photorealistic, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people"
+  }
+ },
+ "ivory-pearl-wedding": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1836104,
+  "prompt": "A sheet of plain empty soft ivory hand made watercolour paper with a soft subtle watercolour wash texture, completely blank, evenly lit, flat top view, filling the whole image edge to edge, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/ivory-pearl-wedding__paper__1836104.png",
+  "paper": "#F8F7ED",
+  "busy": 0,
+  "paperFile": "paper.webp",
+  "venue": {
+   "seed": 6894549,
+   "prompt": "Wide photograph of an empty ivory palace wedding hall decorated with white roses and pearl strands, celebration venue decor, no people, warm inviting light, photorealistic, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people"
+  }
+ },
+ "saffron-sunrise-wedding/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4542091,
+  "prompt": "A low wide compact decorative arrangement of saffron marigolds, orange roses and golden sunrise rays with small glowing brass diyas, in luxurious shining metallic gold foil with rich jewel tones, wider than tall, flat bottom, gently rounded top, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/saffron-sunrise-wedding__cluster__4542091.png",
+  "coverage": 0.429,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ },
+ "saffron-sunrise-wedding/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7251731,
+  "prompt": "A tall slender vertical trailing vine of saffron marigolds, orange roses and golden sunrise rays with small glowing brass diyas, in luxurious shining metallic gold foil with rich jewel tones, from top to bottom, narrow, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/saffron-sunrise-wedding__vine__7251731.png",
+  "coverage": 0.145,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ },
+ "ivory-pearl-wedding/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9642809,
+  "prompt": "A short horizontal decorative garland of soft watercolour white garden roses, ivory peonies and strands of pearls with pale taupe leaves, in delicate soft hand painted watercolour, draping in a gentle downward curve, small and centred in the image, both ends free and well inside the image, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/ivory-pearl-wedding__garland__9642809.png",
+  "coverage": 0.137,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ },
+ "ivory-pearl-wedding/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4159648,
+  "prompt": "A low wide compact decorative arrangement of soft watercolour white garden roses, ivory peonies and strands of pearls with pale taupe leaves, in delicate soft hand painted watercolour, wider than tall, flat bottom, gently rounded top, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/ivory-pearl-wedding__cluster__4159648.png",
+  "coverage": 0.288,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ },
+ "ivory-pearl-wedding/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8021726,
+  "prompt": "A tall slender vertical trailing vine of soft watercolour white garden roses, ivory peonies and strands of pearls with pale taupe leaves, in delicate soft hand painted watercolour, from top to bottom, narrow, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/ivory-pearl-wedding__vine__8021726.png",
+  "coverage": 0.211,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ },
+ "saffron-sunrise-wedding/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6606172,
+  "prompt": "A short horizontal decorative garland of saffron marigolds, orange roses and golden sunrise rays with small glowing brass diyas, in luxurious shining metallic gold foil with rich jewel tones, draping in a gentle downward curve, small and centred in the image, both ends free and well inside the image, the whole piece fully visible with a wide empty white margin on every side, not touching the edges of the image, no frame, no paper edge, premium illustrated invitation card artwork, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/BACKDROPS/saffron-sunrise-wedding__garland__6606172.png",
+  "coverage": 0.195,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "backdrop"
+ }
+}

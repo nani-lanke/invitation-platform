@@ -1,7 +1,7 @@
 /* The backdrop cards' individual layers for scripts/generate-engagement-decor.js
    --set=backdrops (FLUX.2 Klein 4B): a top garland, a bottom cluster and a side
    vine per card, each a separate cut-out in the card's painted style, laid over
-   the card's paper (paper.jpg from scripts/generate-backdrops.js).
+   the card's paper (paper.webp from scripts/generate-backdrops.js).
    Built from scripts/backdrop-briefs.js: [crest (unused), decoration, venue]. */
 const SRC = require('./backdrop-briefs');
 const out = { STYLES: {} };

@@ -12,7 +12,7 @@
    (so the design engine builds the same validated layout). The new artwork
    is then swapped into the renderer's own output:
      - crest:  images/wedding-motifs/<slug>.svg -> images/redesign-100/<slug>/crest.webp
-     - venue:  images/templates/venue-default.jpg -> images/redesign-100/<slug>/venue.webp
+     - venue:  images/templates/venue-default.webp -> images/redesign-100/<slug>/venue.webp
                (only the default; a venue photo the host uploads always wins)
      - corner florals and a footer landscape in the card frame, inline styled
        so exported/hosted documents need no extra stylesheet.
@@ -30,7 +30,7 @@
 (function () {
   'use strict';
 
-  var ENABLED = true;
+  var ENABLED = false; // 2026-12-09: hidden, each card repeated an original of the same name
 
   var IH = window.IH = window.IH || {};
   var DATA = IH.REDESIGN_COLLECTION_DATA;
@@ -66,7 +66,7 @@
     Object.keys(base).forEach(function (k) { t[k] = base[k]; });
     t.id = t.slug = card.slug;
     t.name = base.name + ' (Redesigned)';
-    t.image = assetDir(card) + 'thumb.jpg';
+    t.image = assetDir(card) + 'thumb.webp';
     t.categoryLabel = base.categoryLabel + ' · ' + DATA.label;
     t.collection = DATA.id;
     t.collectionLabel = DATA.label;
@@ -123,7 +123,7 @@
   function swapCommon(html, card, pre) {
     var dir = pre + assetDir(card);
     html = html.split(pre + 'images/wedding-motifs/' + card.base + '.svg').join(dir + 'crest.webp');
-    html = html.split(pre + 'images/templates/venue-default.jpg').join(dir + 'venue.webp');
+    html = html.split(pre + 'images/templates/venue-default.webp').join(dir + 'venue.webp');
     if (card.corners) html = html.replace(/<svg class="wd-corner[\s\S]*?<\/svg>/g, '');
     return html;
   }
@@ -219,7 +219,7 @@
     sec.className = 'section section--tight rd-collection';
     sec.id = 'redesigned-collection';
     sec.setAttribute('data-redesign-collection', DATA.id);
-    sec.innerHTML = '<div class="container">' +
+    sec.innerHTML = '<div class="container container--wide">' +
         '<div class="rd-collection__body" data-rd-gallery></div>' +
       '</div>';
     anchor.parentNode.insertBefore(sec, anchor.nextSibling);

@@ -35,6 +35,7 @@ const SCRIPTS = [
      host page are drawn with; same order as create.html, so the published
      page matches the editor's preview. */
   'js/wedding-designs.js',          // IH.weddingDesigns
+  'js/motion-themes.js',            // IH.motionThemes (cards with a Motion Invite)
   'js/redesign-collection-data.js', // rd-* card data
   'js/redesign-collection.js',      // wraps IH.invitation / IH.exportPage on assignment
   'js/preview.js',   // IH.invitation.render

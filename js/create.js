@@ -55,19 +55,21 @@
     wedding: ['title', 'groomName', 'groomParents', 'brideName', 'brideParents', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     engagement: ['title', 'groomName', 'groomParents', 'brideName', 'brideParents', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     reception: ['title', 'groomName', 'groomParents', 'brideName', 'brideParents', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    festival: ['title', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message', 'additionalInformation'],
-    birthday: ['title', 'personName', 'years', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    'baby-shower': ['title', 'personName', 'babyName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    festival: ['title', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],   /* Additional information removed (user 2026-12-21): no card shows it any more */
+    /* Wishes (user 2026-12-21): a greeting for one person, so no venue, time, map or phone. */
+    wishes: ['title', 'personName', 'hostName', 'date', 'email', 'message'],
+    birthday: ['title', 'personName', 'years', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    'baby-shower': ['title', 'personName', 'babyName', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     'naming-ceremony': ['title', 'babyName', 'babyRelation', 'parentsName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    'house-warming': ['title', 'personName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    anniversary: ['title', 'personName', 'years', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    graduation: ['title', 'personName', 'organization', 'classCourse', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    retirement: ['title', 'personName', 'role', 'yearsOfService', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    farewell: ['title', 'personName', 'role', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    'house-warming': ['title', 'personName', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    anniversary: ['title', 'personName', 'years', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    graduation: ['title', 'personName', 'organization', 'classCourse', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    retirement: ['title', 'personName', 'role', 'yearsOfService', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    farewell: ['title', 'personName', 'role', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     corporate: ['title', 'organization', 'department', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     'school-events': ['title', 'organization', 'classCourse', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     'college-events': ['title', 'organization', 'department', 'classCourse', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    party: ['title', 'personName', 'theme', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
+    party: ['title', 'personName', 'theme', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     'community-events': ['title', 'organization', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     other: ['title', 'personName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message']
   };
@@ -78,6 +80,7 @@
     engagement: ['title', 'groomName', 'brideName', 'date', 'time', 'email'],
     reception: ['title', 'groomName', 'brideName', 'date', 'time', 'email'],
     festival: ['title', 'date', 'time', 'email'],
+    wishes: ['title', 'date', 'email'],
     birthday: ['title', 'personName', 'date', 'time', 'email'],
     'baby-shower': ['title', 'personName', 'date', 'time', 'email'],
     'naming-ceremony': ['title', 'babyName', 'babyRelation', 'parentsName', 'date', 'time', 'email'],
@@ -126,6 +129,9 @@
 
   /* Wording that differs by occasion. */
   var FIELD_LABELS = {
+    title: { wishes: 'Greeting' },
+    hostName: { wishes: 'From (your name)' },
+    date: { wishes: 'Occasion date' },
     groomName: { wedding: 'Groom’s name', engagement: 'Partner 1’s name' },
     brideName: { wedding: 'Bride’s name', engagement: 'Partner 2’s name' },
     personName: {
@@ -136,7 +142,8 @@
       graduation: 'Graduate’s name',
       retirement: 'Retiree’s name',
       farewell: 'Person being honored',
-      party: 'Guest of honor / Celebrant'
+      party: 'Guest of honor / Celebrant',
+      wishes: 'For (who the wish is for)'
     },
     babyName: {
       'naming-ceremony': 'Baby’s name'
@@ -166,6 +173,7 @@
     },
     message: {
       festival: 'Festival message / greeting',
+      wishes: 'Your wish',
       'baby-shower': 'Shower message',
       'naming-ceremony': 'Ceremony message',
       'house-warming': 'Housewarming message',
@@ -182,6 +190,9 @@
   };
 
   var FIELD_PLACEHOLDERS = {
+    personName: { wishes: 'e.g. my dear brother Arjun' },
+    hostName: { wishes: 'e.g. Priya' },
+    message: { wishes: 'e.g. Thank you for always being there for me.' },
     venue: {
       birthday: 'e.g. The Grand Terrace'
     },
@@ -222,6 +233,7 @@
     anniversary: 'e.g. 25 Years Together',
     corporate: 'e.g. Annual Partner Summit 2026',
     festival: 'e.g. Diwali Celebration',
+    wishes: 'e.g. Happy Raksha Bandhan',
     'school-events': 'e.g. School Annual Day 2026',
     retirement: 'e.g. Retirement Felicitation',
     farewell: 'e.g. Farewell Gathering',
@@ -237,7 +249,7 @@
     birthday: 'birthday', 'baby-shower': 'baby-shower', 'naming-ceremony': 'naming-ceremony',
     'house-warming': 'house-warming', anniversary: 'anniversary', graduation: 'graduation',
     retirement: 'retirement', farewell: 'farewell', corporate: 'corporate',
-    festival: 'festival', 'school-events': 'school-events',
+    festival: 'festival', wishes: 'wishes', 'school-events': 'school-events',
     'college-events': 'college-events', party: 'party', 'community-events': 'community-events'
   };
 
@@ -328,6 +340,9 @@
       plan: '99',
       hosted: false,
       hostedUrl: '',
+      motionUrl: '',
+      hostUrl: '',
+      cardUrl: '',
       hostingPaid: false,
       hostingPayment: null,
       hostingPaymentId: '',
@@ -504,10 +519,44 @@
   /* Set when the entrance animation changes, so the next render plays it. */
   var replayEntrance = false;
 
+  /* Motion Invite preview: the page is built from full-screen sections, so
+     it is shown at a real screen size (a 390x844 phone, or a 1280x800
+     laptop) and scaled down to fit the preview column and the window.
+     Every section then fits the frame exactly, as a guest would see it. */
+  var MOTION_SCREENS = { phone: [390, 844], desktop: [1280, 800] };
+  var motionDevice = 'phone';
+
+  function fitMotionPreview() {
+    var frame = document.getElementById('preview-viewport-frame');
+    var shell = document.getElementById('motion-preview-shell');
+    var iframe = document.getElementById('motion-preview-iframe');
+    if (!frame || !shell || !iframe) return;
+    var size = MOTION_SCREENS[motionDevice];
+    var phone = motionDevice === 'phone';
+    var bezel = phone ? 10 : 6;
+    /* Room in the column, and in the window below the toolbar, so the whole
+       screen is visible without scrolling the editor. */
+    var top = Math.max(frame.getBoundingClientRect().top, 0);
+    var availW = frame.clientWidth - bezel * 2 - 8;
+    var availH = Math.max(300, window.innerHeight - Math.min(top, 220) - 24) - bezel * 2;
+    var scale = Math.min(1, availW / size[0], availH / size[1]);
+    shell.className = 'motion-device motion-device--' + motionDevice;
+    shell.style.width = Math.floor(size[0] * scale) + 'px';
+    shell.style.height = Math.floor(size[1] * scale) + 'px';
+    iframe.style.width = size[0] + 'px';
+    iframe.style.height = size[1] + 'px';
+    iframe.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', dom.debounce(function () {
+    if (state && state.previewMode === 'motion') fitMotionPreview();
+  }, 120));
+
   var renderPreview = dom.debounce(function () {
     saveDraftSync();
     var frame = document.getElementById('preview-viewport-frame');
     if (!frame) return;
+    var deviceSwitch = document.querySelector('[data-motion-device-switch]');
+    if (deviceSwitch) deviceSwitch.hidden = state.previewMode !== 'motion';
 
     if (state.previewMode === 'card') {
       // Card view: Directly mount to the frame
@@ -524,6 +573,19 @@
         var cardData = previewData();
         cardData.musicFile = '';
         IH.invitation.mount(mountZone, cardData);
+      }
+    } else if (state.previewMode === 'motion') {
+      /* Motion Invite: the first visit plays the door opening; a re-render
+         after an edit loads "still" (no doors, sections shown) at the same
+         scroll position, so the change is visible without replaying. */
+      var motionFrame = document.getElementById('motion-preview-iframe');
+      if (!motionFrame) {
+        frame.innerHTML = '<div class="motion-device" id="motion-preview-shell"><iframe id="motion-preview-iframe" src="motion.html" title="Motion Invite preview"></iframe></div>';
+        fitMotionPreview();
+      } else {
+        var motionY = 0;
+        try { motionY = Math.round(motionFrame.contentWindow.scrollY || 0); } catch (e) {}
+        motionFrame.src = 'motion.html?r=' + Date.now() + '#still&y=' + motionY;
       }
     } else {
       // Host view: Load host.html directly in iframe to use exact same webpage design and rendering logic
@@ -630,7 +692,6 @@
       ['Address', data.address],
       ['Phone', data.phone],
       ['Email', data.email],
-      ['Additional info', data.additionalInformation],
       ['Template', tpl ? tpl.name : data.template],
       ['Font', data.font],
       ['Photos', photos ? String(photos) : ''],
@@ -731,12 +792,12 @@
     var note = qs('[data-publish-note]', box);
     if (note) {
       /* Uploads go up in pieces ahead of the publish (js/publish.js), so
-         the ceiling is the server's per-invitation total of 5 MB; base64
-         adds a third, hence about 6.7 MB of data: URL text. Saying so
+         the ceiling is the server's per-invitation total of 4.5 MB; base64
+         adds a third, hence about 6 MB of data: URL text. Saying so
          before the click beats a rejection after it. */
       var weight = IH.publish.payloadSize(data);
       note.textContent = !IH.publish.hasUploads(data) ? ''
-        : weight > 6.7 * 1024 * 1024
+        : weight > 6 * 1024 * 1024
           ? 'Your photos and music come to about ' + Math.round(weight / 1024 / 1024 * 10) / 10 +
             ' MB, which is over the publishing limit. Use Download page folder for this one.'
           : 'Your photos and music will be committed alongside the page.';
@@ -827,6 +888,9 @@
         state.published = true;
         state.publishedAt = new Date().toISOString();
         state.hostedUrl = result.publicUrl || result.url || state.hostedUrl;
+        state.motionUrl = result.motionUrl || '';
+        state.hostUrl = result.hostUrl || '';
+        state.cardUrl = result.cardUrl || '';
         state.invitationId = result.invitationId || '';
         state.filename = result.filename || '';
         state.hostedAt = result.hostedAt || state.hostedAt || new Date().toISOString();
@@ -934,7 +998,7 @@
   var EVENT_CHOICES = [
     'wedding', 'engagement', 'reception', 'birthday', 'baby-shower', 'naming-ceremony',
     'house-warming', 'anniversary', 'graduation', 'retirement', 'farewell', 'corporate',
-    'festival', 'school-events', 'college-events', 'party', 'community-events', 'other'
+    'festival', 'wishes', 'school-events', 'college-events', 'party', 'community-events', 'other'
   ];
 
   /* One soft accent per occasion — tints the tile wash and the glow behind
@@ -945,7 +1009,7 @@
     'birthday': '#E8590C', 'baby-shower': '#E77FA8', 'naming-ceremony': '#D97706',
     'house-warming': '#A0522D', 'anniversary': '#B91C3C', 'graduation': '#1E3A8A',
     'retirement': '#2E7D6B', 'farewell': '#7C3AED', 'corporate': '#475569',
-    'festival': '#EA580C', 'school-events': '#2563EB', 'college-events': '#0E7490',
+    'festival': '#EA580C', 'wishes': '#DB2777', 'school-events': '#2563EB', 'college-events': '#0E7490',
     'party': '#9333EA', 'community-events': '#15803D', 'other': '#B45309'
   };
 
@@ -961,7 +1025,7 @@
       var accent = EVENT_ACCENTS[key] || '#C2185B';
 
       var iconContent = '<span class="option-tile__icon-wrap">' +
-        '<img class="option-tile__illus" src="images/event-tiles/' + key + '.png" alt="" width="72" height="72" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\';">' +
+        '<img class="option-tile__illus" src="images/event-tiles/' + key + '.webp" alt="" width="72" height="72" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\';">' +
         '<span class="option-tile__fallback-icon" style="display:none">' + IH.icon(meta.icon, 28) + '</span>' +
         '</span>';
 
@@ -1033,22 +1097,31 @@
   /* A title that only names another occasion ("wedding", "The Wedding
      Celebration"...) follows the chosen event; a title the host wrote
      themselves is never touched. */
+  /* The Event title starts as the event's own name: Wedding -> "Wedding
+     Celebration", Birthday -> "Birthday Celebration". Names that already
+     say what they are ("Naming Ceremony", "School Event") stay as they are. */
+  function defaultEventTitle(type) {
+    var meta = IH.invitation.EVENT_TYPES[type];
+    if (!meta || type === 'other') return 'Our Special Event';
+    return /(ceremony|event)$/i.test(meta.label) ? meta.label : meta.label + ' Celebration';
+  }
+
   function syncEventTitle() {
     var type = state.eventType;
     var current = String(state.title || '').trim().toLowerCase();
-    if (!current || !TITLE_PLACEHOLDERS[type]) return;
     var generic = {};
+    Object.keys(IH.invitation.EVENT_TYPES).forEach(function (k) {
+      generic[defaultEventTitle(k).toLowerCase()] = k;
+    });
     Object.keys(TITLE_PLACEHOLDERS).forEach(function (k) {
       generic[TITLE_PLACEHOLDERS[k].replace(/^e\.g\.\s*/, '').toLowerCase()] = k;
       var meta = IH.invitation.EVENT_TYPES[k];
       if (meta && meta.label) generic[meta.label.toLowerCase()] = k;
     });
-    generic['wedding celebration'] = generic['the wedding celebration'] = 'wedding';
-    if (generic[current] && generic[current] !== type) {
-      /* Couple events get a full title; others simply take the event's name. */
-      var meta = IH.invitation.EVENT_TYPES[type];
-      state.title = (type === 'wedding' || type === 'engagement' || type === 'reception' || type === 'other' || !meta)
-        ? TITLE_PLACEHOLDERS[type].replace(/^e\.g\.\s*/, '') : meta.label;
+    generic['the wedding celebration'] = 'wedding';
+    /* Empty, or still another occasion's default: give it this event's name. */
+    if (!current || (generic[current] && generic[current] !== type)) {
+      state.title = defaultEventTitle(type);
       var input = qs('[name="title"]', root);
       if (input) input.value = state.title;
     }
@@ -1138,6 +1211,8 @@
           ? 'Usually the family or people hosting the wedding.'
           : type === 'naming-ceremony'
             ? 'Usually the family or people hosting the ceremony.'
+            : type === 'anniversary'
+            ? 'Usually the children or family hosting the celebration.'
             : 'Usually the family or people hosting the event.';
         var hostHintNode = qs('.field__hint', field);
         if (hostHintNode) hostHintNode.textContent = hostHint;
@@ -1221,6 +1296,7 @@
   function hasOccasionDetails(type) { return type === 'birthday' || !!occasionCfg(type); }
   var WEDDING_SUBTITLE_TEXT = 'We joyfully invite you to celebrate the wedding of';
   var ENGAGEMENT_SUBTITLE_TEXT = 'We joyfully invite you to celebrate the engagement of';
+  var PROGRAMME_FLAGS = ['haldiEnabled', 'mehndiEnabled', 'ceremonyEnabled', 'receptionEnabled'];
   function syncCelebrationDetails() {
     var type = state.eventType;
     /* Every engagement uses Additional Details (header wording, programme,
@@ -1269,6 +1345,15 @@
         // An engagement has only the ring ceremony and a meal: no Haldi / Mehndi.
         var card = box && box.closest('.wedding-event-card');
         if (card && (name === 'haldiEnabled' || name === 'mehndiEnabled')) card.style.display = engaged ? 'none' : '';
+      });
+      /* Wishes: a greeting has no programme (user 2026-12-21), so its slots are hidden and switched off. */
+      var wishGrid = qs('.wedding-events-grid', addWeddingBox), wishHead = wishGrid && wishGrid.previousElementSibling;
+      if (wishGrid) wishGrid.style.display = type === 'wishes' ? 'none' : '';
+      if (wishHead && wishHead.tagName === 'H3') wishHead.style.display = type === 'wishes' ? 'none' : '';
+      if (type === 'wishes') PROGRAMME_FLAGS.forEach(function (n) {
+        state[n] = false;
+        var cb = qs('[name="' + n + '"]', addWeddingBox);
+        if (cb) cb.checked = false;
       });
       // Swap only the untouched default sentence; wording the host typed stays.
       var sub = qs('[name="additionalSubtitle"]', addWeddingBox);
@@ -1608,14 +1693,15 @@
   var MAX_DIMENSION = 1400;
 
   /* Each upload box has its own size, so with every box filled the whole
-     invitation stays under 5 MB (4.8 MB). api/_validate.js holds the same
+     uploads stay near 4.2 MB and the stored invitation (pages included)
+     under 4.8 MB. api/_validate.js holds the same
      numbers. A file over its box's size is refused with a message. */
   var SLOT_LIMITS = {
-    photo: 500 * 1024,             // Main photo
+    photo: 400 * 1024,             // Main photo
     venueImage: 100 * 1024,        // Venue photo
-    background: 500 * 1024,        // Background image
-    gallery: 200 * 1024,           // each of up to 6 gallery photos
-    musicFile: 2.5 * 1024 * 1024   // Background music
+    background: 400 * 1024,        // Background image
+    gallery: 150 * 1024,           // each of up to 6 gallery photos
+    musicFile: 2.4 * 1024 * 1024   // Background music
   };
 
   function sizeLabel(bytes) {
@@ -1650,7 +1736,7 @@
   }
 
   /* Re-encode a loaded image, stepping the size and then the quality down
-     until it fits `budget`. A phone photo reaches 500 KB at about 1400 px;
+     until it fits `budget`. A phone photo usually fits its box at 1000–1400 px;
      the 100 KB venue box usually lands near 800 px. */
   var FIT_SIZES = [MAX_DIMENSION, 1200, 1000, 800, 640, 480, 360];
   var FIT_QUALITIES = [0.82, 0.7, 0.6, 0.5];
@@ -2258,6 +2344,69 @@
     saveDraft();
   }
 
+  /* Preview toolbar: an always-visible scroll bar drawn by the page. Overlay
+     system scrollbars (Windows 11 Chrome/Edge, macOS) fade out after a moment,
+     leaving no sign that "Open Motion Invite" etc. sit off to the right.
+     Shown only while the toolbar is wider than its column; drag the thumb or
+     click the track to scroll. */
+  function initToolbarScroll() {
+    var bar = qs('.create-preview .preview-toolbar', root);
+    var track = qs('[data-toolbar-scroll]', root);
+    if (!bar || !track) return;
+    var thumb = qs('.toolbar-scroll__thumb', track);
+
+    function paint() {
+      var max = bar.scrollWidth - bar.clientWidth;
+      var show = max > 1;
+      track.hidden = !show;
+      bar.classList.toggle('has-scroll', show);
+      bar.classList.toggle('is-end', !show || bar.scrollLeft >= max - 1);
+      if (!show) return;
+      var tw = track.clientWidth;
+      var w = Math.max(28, Math.round(tw * bar.clientWidth / bar.scrollWidth));
+      var x = Math.round((tw - w) * (bar.scrollLeft / max));
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + x + 'px)';
+    }
+
+    on(bar, 'scroll', paint, { passive: true });
+    on(window, 'resize', paint);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(paint);
+      ro.observe(bar);
+      Array.prototype.forEach.call(bar.children, function (c) { ro.observe(c); });
+    }
+
+    /* Drag the thumb */
+    var dragX = null, startLeft = 0;
+    on(thumb, 'pointerdown', function (e) {
+      dragX = e.clientX; startLeft = bar.scrollLeft;
+      thumb.setPointerCapture(e.pointerId);
+      track.classList.add('is-dragging');
+      e.preventDefault();
+    });
+    on(thumb, 'pointermove', function (e) {
+      if (dragX === null) return;
+      var room = track.clientWidth - thumb.offsetWidth;
+      if (room <= 0) return;
+      bar.scrollLeft = startLeft + (e.clientX - dragX) * (bar.scrollWidth - bar.clientWidth) / room;
+    });
+    function endDrag() { dragX = null; track.classList.remove('is-dragging'); }
+    on(thumb, 'pointerup', endDrag);
+    on(thumb, 'pointercancel', endDrag);
+
+    /* Click the track: jump that way by most of a view */
+    on(track, 'pointerdown', function (e) {
+      if (e.target === thumb) return;
+      var r = thumb.getBoundingClientRect();
+      var dir = e.clientX < r.left ? -1 : 1;
+      bar.scrollBy({ left: dir * bar.clientWidth * 0.8, behavior: 'smooth' });
+    });
+
+    paint();
+    setTimeout(paint, 400); /* after web fonts settle the widths */
+  }
+
   function initWizard() {
     on(qs('[data-step-next]', root), 'click', function () { goToStep(state.step + 1); });
     on(qs('[data-step-prev]', root), 'click', function () { goToStep(state.step - 1, true); });
@@ -2762,6 +2911,40 @@
       });
     });
 
+    /* Phone / Desktop size for the Motion Invite preview; the page reloads
+       at the new size so its full-screen sections are measured again. */
+    qsa('[data-motion-device]', root).forEach(function (btn) {
+      on(btn, 'click', function () {
+        var dev = btn.getAttribute('data-motion-device');
+        if (dev === motionDevice) return;
+        motionDevice = dev;
+        qsa('[data-motion-device]', root).forEach(function (other) {
+          var onBtn = other === btn;
+          other.classList.toggle('is-active', onBtn);
+          other.setAttribute('aria-pressed', onBtn ? 'true' : 'false');
+        });
+        fitMotionPreview();
+        var mf = document.getElementById('motion-preview-iframe');
+        if (mf) mf.src = 'motion.html?r=' + Date.now();
+      });
+    });
+
+    /* The preview toolbar scrolls sideways when it is wider than its column.
+       A mouse wheel only scrolls up/down, so over the bar it moves it sideways
+       instead — but only while the bar can still move that way. */
+    var previewBar = qs('.create-preview .preview-toolbar', root);
+    if (previewBar) {
+      previewBar.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        var max = previewBar.scrollWidth - previewBar.clientWidth;
+        if (max <= 0) return;
+        var x = previewBar.scrollLeft;
+        if ((e.deltaY < 0 && x <= 0) || (e.deltaY > 0 && x >= max - 1)) return;
+        e.preventDefault();
+        previewBar.scrollLeft = x + e.deltaY;
+      }, { passive: false });
+    }
+
     qsa('[data-view-btn]', root).forEach(function (btn) {
       on(btn, 'click', function () {
         state.previewMode = btn.getAttribute('data-view-btn');
@@ -2870,6 +3053,17 @@
       if (urlOut) urlOut.textContent = url;
       if (open) open.href = url;
       result.hidden = !(hosted && url);
+      /* One button per published page: Card, Host Page and (for templates
+         that have one) Motion Invite. Drafts published before api/publish
+         returned all three keep the single "Open Invitation" button. */
+      var pageUrls = { card: state.cardUrl || '', host: state.hostUrl || '', motion: state.motionUrl || '' };
+      var perPage = !!(pageUrls.card && pageUrls.host);
+      if (open) open.hidden = perPage;
+      qsa('[data-hosted-page]', result).forEach(function (a) {
+        var u = perPage ? pageUrls[a.getAttribute('data-hosted-page')] : '';
+        a.hidden = !u;
+        if (u) a.href = u;
+      });
 
       /* api/publish returns when the hosted pages are deleted (31 days
          after the event); older drafts have no date and show nothing. */
@@ -2982,6 +3176,34 @@
      pay → verify → publish → hosted URL → success panel.
      The button is disabled for the whole run so a double click cannot
      create two orders or open two checkouts. */
+  /* Before payment: a draft saved under the older, larger limits may hold
+     photos over today's boxes. Re-fit them so publishing (after payment)
+     is never refused for size; music cannot be shrunk, so a track over
+     its box stops here, before anything is charged. */
+  function fitUploadsToLimits() {
+    var music = dataUrlBytes(state.musicFile);
+    if (music > SLOT_LIMITS.musicFile) {
+      var tooBig = new Error('Your background music is over the ' + sizeLabel(SLOT_LIMITS.musicFile) +
+        ' limit. Choose a shorter or smaller track in Photos & music, then try again.');
+      tooBig.sizeLimit = true;
+      return Promise.reject(tooBig);
+    }
+    var jobs = ['photo', 'background', 'venueImage'].map(function (key) {
+      if (dataUrlBytes(state[key]) <= SLOT_LIMITS[key]) return null;
+      return fitDataUrl(state[key], SLOT_LIMITS[key]).then(function (src) { state[key] = src; });
+    });
+    (state.gallery || []).forEach(function (src, i) {
+      if (dataUrlBytes(src) <= SLOT_LIMITS.gallery) return;
+      jobs.push(fitDataUrl(src, SLOT_LIMITS.gallery).then(function (out) { state.gallery[i] = out; }));
+    });
+    jobs = jobs.filter(Boolean);
+    if (!jobs.length) return Promise.resolve();
+    return Promise.all(jobs).then(function () { saveDraft(); }, function (err) {
+      err.sizeLimit = true;
+      throw err;
+    });
+  }
+
   function startHosting() {
     if (hostingInFlight) return;
     /* Duplicate protection: an invitation that is already published must
@@ -3003,7 +3225,7 @@
        paying host is never asked to pay twice. */
     var paid = state.hostingPaid;
 
-    (paid ? Promise.resolve({}) : createOrder().then(function (order) {
+    (paid ? fitUploadsToLimits().then(function () { return {}; }) : fitUploadsToLimits().then(createOrder).then(function (order) {
       return loadRazorpay().then(function (Razorpay) {
         return new Promise(function (resolve, reject) {
           var rzp = new Razorpay({
@@ -3054,6 +3276,15 @@
           paymentId: payment.razorpay_payment_id
         });
         state.hostingPaid = true;
+        /* Google Analytics: a verified ₹99 publish (funnel step 3). */
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'purchase', {
+            transaction_id: payment.razorpay_payment_id,
+            value: 99,
+            currency: 'INR',
+            items: [{ item_id: state.template || '', item_name: state.template || '', item_category: state.eventType || '' }]
+          });
+        }
         /* Keep the receipt in the draft so a publish that fails (or a
            reload before the link was saved) can re-publish without a
            second payment — the server re-checks the signature itself. */
@@ -3094,6 +3325,9 @@
         if (!result) return;
         state.hosted = true;
         state.hostedUrl = result.publicUrl || result.url || '';
+        state.motionUrl = result.motionUrl || '';
+        state.hostUrl = result.hostUrl || '';
+        state.cardUrl = result.cardUrl || '';
         state.invitationId = result.invitationId || '';
         state.filename = result.filename || '';
         state.hostedAt = result.hostedAt || new Date().toISOString();
@@ -3147,6 +3381,9 @@
             'error'
           );
           IH.toast.error(err.message || 'Publishing could not complete.', { title: '❌ Invitation publishing failed' });
+        } else if (err && err.sizeLimit) {
+          setPaymentStatus('Files too large', err.message, 'warn');
+          IH.toast.error(err.message, { title: 'Nothing was charged' });
         } else if (cancelled) {
           setPaymentStatus('Payment cancelled', 'You can host your invitation anytime.', 'info');
           IH.toast.info('Your invitation is still saved — nothing was charged.', { title: 'Payment cancelled' });
@@ -3188,6 +3425,7 @@
         body: JSON.stringify({
           email: state.email,
           invitationUrl: state.hostedUrl,
+          motionUrl: state.motionUrl || '',
           invitationName: invitationName,
           customerName: customerName
         })
@@ -3300,6 +3538,14 @@
     if (params.get('event') && IH.invitation.EVENT_TYPES[params.get('event')]) {
       state.eventType = params.get('event');
     }
+    /* Without custom colours the saved draft carries its design's own
+       palette: card.html / host.html fall back to this saved copy, and a
+       design opened from the gallery kept the previous design's colours. */
+    if (!state.customColors) IH.invitation.applyTemplate(state, state.template);
+    /* Google Analytics: the editor was opened (funnel step 2). */
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'editor_start', { template: state.template || '', event_type: state.eventType || '' });
+    }
     /* Apply the link once, then drop it from the address bar: otherwise a
        reload re-applies it and overrides what was chosen since (an
        engagement design opened from the gallery kept turning a wedding
@@ -3334,6 +3580,7 @@
       initMedia();
       initWizard();
       initPreviewColumn();
+      initToolbarScroll();
       initHosting();
       initExport();
       initPublish();

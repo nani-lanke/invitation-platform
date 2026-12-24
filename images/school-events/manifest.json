@@ -1,0 +1,90 @@
+{
+ "school-book-fair/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9340605,
+  "prompt": "Wide photograph of an empty bright school library hall with tables of books and colourful bunting, celebration venue decor, no people, warm inviting light, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-book-fair__venue__9340605.png"
+ },
+ "school-book-fair/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6718811,
+  "prompt": "A small compact arrangement of colourful books, paper stars and green leaves, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-book-fair__bouquet__6718811.png",
+  "coverage": 0.066,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "school-book-fair/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8087812,
+  "prompt": "A low wide compact arrangement of colourful books, paper stars and green leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-book-fair__cluster__8087812.png",
+  "coverage": 0.286,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "school-book-fair/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4965525,
+  "prompt": "Small premium ornament for the top of a school event invitation: a small stack of colourful children’s books with an open book on top, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-book-fair__crest__4965525.png",
+  "coverage": 0.112,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "school-yoga-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2903448,
+  "prompt": "Wide photograph of an empty sunny school ground at sunrise with rows of yoga mats and trees, celebration venue decor, no people, warm inviting light, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-yoga-day__venue__2903448.png"
+ },
+ "school-yoga-day/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1883719,
+  "prompt": "A tall slender vertical hanging strand of pink lotus flowers, green leaves and soft orange ribbons from top to bottom, narrow, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-yoga-day__vine__1883719.png",
+  "coverage": 0.13,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "school-yoga-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4943378,
+  "prompt": "Small premium ornament for the top of a school event invitation: a rolled green yoga mat beside a small pink lotus, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-yoga-day__crest__4943378.png",
+  "coverage": 0.114,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "school-investiture-ceremony/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6864039,
+  "prompt": "Wide photograph of an empty school assembly hall with a decorated stage, blue drapes and rows of chairs, celebration venue decor, no people, warm inviting light, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-investiture-ceremony__venue__6864039.png"
+ },
+ "school-investiture-ceremony/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8354705,
+  "prompt": "A low wide compact arrangement of gold stars, navy ribbons and small gold badges, with gold-dipped leaves and fine gold accents, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-investiture-ceremony__cluster__8354705.png",
+  "coverage": 0.271,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "luxury"
+ },
+ "school-investiture-ceremony/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8052180,
+  "prompt": "Small premium ornament for the top of a school event invitation: a gold school badge shield with a small star and a blue ribbon, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium school event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/SCHOOL-EVENTS/school-investiture-ceremony__crest__8052180.png",
+  "coverage": 0.108,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "luxury"
+ }
+}

@@ -77,18 +77,19 @@ const TEXT = {
    staged ahead in pieces (api/upload) and joined before these checks run.
    The caps below are per invitation, not per request: music matches the
    Each upload box has its own size, matching SLOT_LIMITS in js/create.js,
-   so with every box filled an invitation stays under 5 MB (4.8 MB). The
-   AI background is template art, not an upload, so it has its own cap
-   and is not counted in the 5 MB. */
+   so with every box filled the uploads come to about 4.2 MB, and with the
+   Host Page, Card and Motion Invite (~0.15 MB) everything an invitation
+   stores on GitHub stays under 4.8 MB. MAX_TOTAL is the hard ceiling for
+   all uploads together, the AI background included. */
 const SLOT = {
-  photo: 500 * 1024,
+  photo: 400 * 1024,
   venueImage: 100 * 1024,
-  background: 500 * 1024,
-  gallery: 200 * 1024,
-  musicFile: 2.5 * 1024 * 1024,
+  background: 400 * 1024,
+  gallery: 150 * 1024,
+  musicFile: 2.4 * 1024 * 1024,
   aiBackground: 2 * 1024 * 1024
 };
-const MAX_TOTAL = 5 * 1024 * 1024;
+const MAX_TOTAL = 4.5 * 1024 * 1024;
 const MAX_GALLERY = 6;
 
 /* A little slack over each box: the editor's own size estimate and this
@@ -120,7 +121,7 @@ const EVENT_KEYS = ['haldi', 'mehndi', 'ceremony', 'reception'];
 
 /* Copy the editor shows on separate lines; their line breaks are kept. */
 const MULTILINE = ['additionalTitle', 'additionalSubtitle', 'message', 'additionalInformation'];
-const PREVIEW_MODES = ['card', 'host'];
+const PREVIEW_MODES = ['card', 'host', 'motion'];
 const COLOR_KEYS = ['primary', 'secondary', 'bg1', 'bg2', 'ink'];
 
 /* Control characters would survive escaping and land in the markup, and
@@ -203,8 +204,8 @@ function clean(body) {
      small enough to slip through. */
   let budget = MAX_TOTAL;
 
-  /* `slot` names the upload box, and so its size; `counted` is false only
-     for the AI background, which sits outside the 5 MB of uploads. */
+  /* `slot` names the upload box, and so its size; every upload counts
+     toward MAX_TOTAL (`counted` false would leave one out). */
   function accept(value, kind, label, slot, counted) {
     const pattern = kind === 'audio' ? AUDIO_URL : IMAGE_URL;
     const cap = SLOT[slot];
@@ -242,7 +243,7 @@ function clean(body) {
     const background = accept(body.background, 'image', 'The background image', 'background');
     if (background) state.background = background;
 
-    const aiBackground = accept(body.aiBackground, 'image', 'The AI background image', 'aiBackground', false);
+    const aiBackground = accept(body.aiBackground, 'image', 'The AI background image', 'aiBackground');
     if (aiBackground) state.aiBackground = aiBackground;
 
     if (Array.isArray(body.gallery)) {

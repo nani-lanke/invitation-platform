@@ -23,29 +23,33 @@
 <meta name="twitter:description" content="See exactly how your invitation will look to guests.">
 <meta name="twitter:image" content="https://www.inviteaura.in/images/hero/og-image.jpg">
 
-<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="images/logo/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="images/logo/favicon-180.png">
+<link rel="icon" href="images/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="images/logo/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/logo/favicon-180.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700;800&family=Noto+Serif+Telugu:wght@500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Marcellus&family=Parisienne&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@400;600&family=Allura&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&family=Pacifico&family=Nunito:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700;800&family=Noto+Serif+Telugu:wght@500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Marcellus&family=Parisienne&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@400;600&family=Allura&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&family=Pacifico&family=Nunito:wght@500;700&display=swap"></noscript>
 
-<link rel="stylesheet" href="css/style.css?v=2.8">
+<link rel="stylesheet" href="css/style.css?v=5.62">
 <link rel="stylesheet" href="css/animations.css?v=1.2">
-<link rel="stylesheet" href="css/responsive.css?v=1.6">
+<link rel="stylesheet" href="css/responsive.css?v=2.9">
 
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('inviteaura:theme'));var m=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();</script>
 
-<script src="js/main.js?v=1.4" defer></script>
-<script src="js/templates.js?v=2.7" defer></script>
+<script src="js/main.js?v=1.7" defer></script>
+<script src="js/templates.js?v=3.20" defer></script>
 <script src="js/countdown.js?v=1.2" defer></script>
-<script src="js/wedding-designs.js?v=2.8" defer></script>
+<script src="js/wedding-designs.js?v=2.63" defer></script>
 <script src="js/redesign-collection-data.js?v=1.2" defer></script>
-<script src="js/redesign-collection.js?v=1.4" defer></script>
-<script src="js/preview.js?v=2.9" defer></script>
+<script src="js/redesign-collection.js?v=1.8" defer></script>
+<script src="js/preview.js?v=2.36" defer></script>
 <script src="js/share.js?v=1.3" defer></script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L7841VC53V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-L7841VC53V");</script>
+<script>(function(){var m=location.pathname.match(/^\/templates\/([a-z0-9-]+)/);if(m)gtag("event","template_view",{template:m[1]});})();</script>
 </head>
 <body>
 
@@ -55,7 +59,7 @@
 <header class="site-header">
   <nav class="nav container container--wide" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="InviteAura home">
-      <img src="images/logo/inviteaura-light.png" alt="InviteAura" class="nav__brand-logo" data-eager>
+      <img src="images/logo/inviteaura-light.png?v=3" alt="InviteAura" class="nav__brand-logo" data-eager>
     </a>
     <ul class="nav__list" id="primary-nav">
       <li class="nav__drawer-close">
@@ -90,7 +94,7 @@
 <main id="main" data-preview-page>
 
   <section class="page-hero" style="padding-bottom:var(--space-5)">
-    <div class="container">
+    <div class="container container--wide">
       <h1 style="font-size:var(--step-4)" data-preview-name>Template preview</h1>
       <p class="muted" data-preview-category style="margin-top:var(--space-2)"></p>
     </div>
@@ -169,27 +173,57 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container container--wide">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-brand__logo" href="/">
-          <img src="images/logo/inviteaura-light.png" alt="InviteAura" class="footer-brand__logo-img" loading="lazy">
+          <img src="images/logo/inviteaura-light.png?v=3" alt="InviteAura" class="footer-brand__logo-img" loading="lazy">
         </a>
-        <p>Beautiful digital invitations for every special moment.</p>
+        <p>Beautiful digital invitations for every special moment, ready to share in seconds.</p>
         <div class="social-row">
           <a data-net="facebook" aria-label="InviteAura on Facebook"><i data-icon="facebook" data-icon-size="19"></i></a>
-          <a data-net="instagram" aria-label="InviteAura on Instagram"><i data-icon="instagram" data-icon-size="19"></i></a>
+          <a data-net="instagram" href="https://www.instagram.com/inviteaura.cards?jplx=MW12b3Q4MnJiNTZ4dw==" target="_blank" rel="noopener noreferrer" aria-label="InviteAura on Instagram"><i data-icon="instagram" data-icon-size="19"></i></a>
           <a data-net="whatsapp" aria-label="InviteAura on WhatsApp"><i data-icon="whatsapp" data-icon-size="19"></i></a>
-          <a data-net="telegram" aria-label="InviteAura on Telegram"><i data-icon="telegram" data-icon-size="19"></i></a>
         </div>
       </div>
-      <div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="templates.html">Templates</a></li><li><a href="categories.html">Categories</a></li><li><a href="create.html">Create Invitation</a></li></ul></div>
-      <div class="footer-col"><h3>Learn</h3><ul><li><a href="pricing.html">Pricing</a></li><li><a href="/#how-it-works">How It Works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li></ul></div>
-      <div class="footer-col"><h3>Company</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="preview.html">Template Preview</a></li></ul></div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/" style="--c:#F472B6"><i data-icon="home" data-icon-size="16"></i><span>Home</span></a></li>
+          <li><a href="templates.html" style="--c:#A78BFA"><i data-icon="layers" data-icon-size="16"></i><span>Templates</span></a></li>
+          <li><a href="categories.html" style="--c:#E5B567"><i data-icon="folder" data-icon-size="16"></i><span>Categories</span></a></li>
+          <li><a href="preview.html" style="--c:#38BDF8"><i data-icon="eye" data-icon-size="16"></i><span>Template Preview</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/#how-it-works" style="--c:#FB923C"><i data-icon="zap" data-icon-size="16"></i><span>How It Works</span></a></li>
+          <li><a href="pricing.html" style="--c:#34D399"><i data-icon="tag" data-icon-size="16"></i><span>Pricing</span></a></li>
+          <li><a href="faq.html" style="--c:#22D3EE"><i data-icon="message-circle" data-icon-size="16"></i><span>FAQ</span></a></li>
+          <li><a href="about.html" style="--c:#F87171"><i data-icon="heart" data-icon-size="16"></i><span>About</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Help &amp; Legal</h3>
+        <ul>
+          <li><a href="mailto:support@inviteaura.in" style="--c:#C084FC"><i data-icon="mail" data-icon-size="16"></i><span>Contact Support</span></a></li>
+          <li><a href="privacy.html" style="--c:#2DD4BF"><i data-icon="lock" data-icon-size="16"></i><span>Privacy Policy</span></a></li>
+          <li><a href="terms.html" style="--c:#FACC15"><i data-icon="file-text" data-icon-size="16"></i><span>Terms &amp; Conditions</span></a></li>
+        </ul>
+      </div>
     </div>
+
     <div class="footer-bottom">
-      <p>&copy; <span data-year>2026</span> InviteAura. All rights reserved.<span class="footer-version">Version <span data-version>1.0.0</span></span></p>
-      <nav aria-label="Legal"><a href="mailto:support@inviteaura.in">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      <p>&copy; <span data-year>2026</span> InviteAura. All rights reserved.<span class="footer-version">Version <span data-version>1.1.0</span></span></p>
+      <ul class="footer-badges" aria-label="Highlights">
+        <li><i data-icon="credit-card" data-icon-size="14"></i> Publish once &middot; &#8377;99</li>
+        <li><i data-icon="shield" data-icon-size="14"></i> Secure payments</li>
+        <li><i data-icon="smartphone" data-icon-size="14"></i> Made for every screen</li>
+      </ul>
     </div>
   </div>
 </footer>

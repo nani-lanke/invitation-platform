@@ -12,6 +12,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
+const { saveWebp } = require('./save-webp');
 const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -42,6 +43,9 @@ const NO_TEXT = ', absolutely no text, no words, no lettering, no numbers, no la
 /* Crest subjects for templates whose blurb names no drawable object, or whose
    first crest came out with lettering or as a filled block. */
 const CREST_SUBJECT = {
+  // user 2026-12-18: Royal Durbar's crest as a palace (was a framed shield), unlike the row's other palace crests.
+  'royal-durbar': 'a grand Rajput palace gateway facade with a tall scalloped central arch, jharokha balconies either side and three small domed chhatris along the top',
+  'jewel-of-jaipur': 'a honeycomb palace facade in a stepped pyramid shape, covered with dozens of small latticed jharokha windows in rows, each row crowned with tiny domed canopies, three small domed chhatris along the top, intricate and richly detailed',
   'blush-engagement': 'two interlocking engagement rings with a solitaire diamond, framed by a small garland of garden roses',
   'luxury-editorial': 'two crossed fountain pen nibs with a laurel sprig', 'minimal-wedding': 'a single slender olive sprig',
   'quiet-minimal': 'a fine circle with one small leaf', 'type-only': 'an elegant quill feather', 'editorial-ivory': 'a fine laurel wreath',
@@ -59,7 +63,7 @@ const CREST_SUBJECT = {
   'saat-phere': 'seven small diya lamps in a circle around a sacred fire', 'sangeet-night': 'a dholak drum with a marigold garland', 'sangeet-evening': 'ghungroo bells strung above a dholak drum',
   'mehendi-morning': 'a henna cone with a paisley', 'vidaai-farewell': 'a decorated doli palanquin', 'baraat-procession': 'a decorated horse with a plumed headdress',
   'gopuram-vows': 'a tiered Dravidian temple gopuram tower', 'kasavu-gold-border': 'a brass uruli bowl with floating flowers', 'talambralu-pearls': 'a bowl of pearls and rice grains',
-  'marathi-paithani': 'a peacock with flowing tail feathers', 'jewel-of-jaipur': 'a carved jharokha window with a small dome', 'japanese-mizuhiki': 'a mizuhiki knot above a flying crane',
+  'marathi-paithani': 'a peacock with flowing tail feathers', 'japanese-mizuhiki': 'a round mizuhiki cord knot above a graceful Japanese crane in flight seen from the side, long slender S-curved neck, small head with a long straight pointed beak, both wings raised high with long feathers, long thin legs trailing straight behind',
   'mundavalya-pearls': 'strings of pearls hanging from a curved band', 'goan-azulejo': 'an ornate floral tile pattern drawn in outline', 'sindhi-ajrak': 'an eight-pointed star block-print motif',
   'lakefront-love': 'a lake with mountains and a small rowing boat', 'kerala-mangalyam': 'a tall nilavilakku brass oil lamp with a flame', 'caribbean-hibiscus': 'two hibiscus flowers with leaves',
   'beachside-bliss': 'a seashell and a starfish', 'thai-lai-kranok': 'a flame-like kranok scroll', 'nikah-nama': 'an inkpot with a reed pen', 'udaipur-romance': 'a lake palace pavilion with domes',
@@ -154,7 +158,7 @@ function keyInPage([src, inks]) {
   await page.goto(pathToFileURL(path.join(ROOT, 'preview.html')).href);
   await page.waitForLoadState('networkidle');
   const cards = await page.evaluate(() => Object.values(IH.weddingDesigns.all()).map(s => {
-    const t = IH.data.getTemplate(s.slug); return { slug: s.slug, style: s.lineArt, name: t.name, blurb: t.blurb };
+    const t = IH.data.getTemplate(s.slug) || {}; return { slug: s.slug, style: s.lineArt, name: t.name, blurb: t.blurb };
   }));
   const tasks = [];
   if (only !== 'crests') for (const [style, flora] of Object.entries(FLORA)) for (const [piece, cfg] of Object.entries(PIECES)) {
@@ -172,7 +176,7 @@ function keyInPage([src, inks]) {
   for (const t of tasks) {
     n++;
     const rec = manifest.assets[t.name] || {};
-    const files = ['dark', 'light'].map(k => path.join(OUT, t.name + '-' + k + '.png'));
+    const files = ['dark', 'light'].map(k => path.join(OUT, t.name + '-' + k + '.webp')); // lossless WebP (2026-12-13)
     if (rec.ok && files.every(f => fs.existsSync(f)) && !redo.includes(t.name)) continue;
     fs.mkdirSync(path.dirname(files[0]), { recursive: true });
     let done = false;
@@ -185,8 +189,8 @@ function keyInPage([src, inks]) {
         // Line art, not a filled picture: some ink, but well under half the frame.
         // Crests are outline drawings too: a filled block (tile, cloth, poster) fails.
         if (!k.dark || k.coverage < 0.004 || k.coverage > (t.crest ? 0.26 : 0.42)) { Object.assign(rec, { ok: false, error: 'coverage ' + k.coverage.toFixed(3), seed }); continue; }
-        fs.writeFileSync(files[0], Buffer.from(k.dark.split(',')[1], 'base64'));
-        fs.writeFileSync(files[1], Buffer.from(k.light.split(',')[1], 'base64'));
+        saveWebp(files[0], k.dark);
+        saveWebp(files[1], k.light);
         Object.assign(rec, { ok: true, model: MODEL, seed, prompt: t.text, raw: path.relative(ROOT, raw).split(path.sep).join('/'), size: [k.w, k.h], coverage: +k.coverage.toFixed(3) });
         delete rec.error;
         done = true;

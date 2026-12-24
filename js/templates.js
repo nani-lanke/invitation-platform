@@ -33,6 +33,7 @@
     ['farewell', 'Farewell', 'users', 'Send-off invitations for colleagues, seniors and friends moving on.'],
     ['corporate', 'Corporate', 'briefcase', 'Structured, on-brand invites for launches, summits and annual meets.'],
     ['festival', 'Festival', 'flame', 'Diwali, Pongal, Eid, Christmas and Navratri greetings in full colour.'],
+    ['wishes', 'Wishes', 'heart', 'Raksha Bandhan, Karwa Chauth, Valentine’s, Mother’s, Father’s and Women’s Day wishes for the people you love.'],
     ['school-events', 'School Events', 'book-open', 'Annual days, sports meets and prize distributions made shareable.'],
     ['college-events', 'College Events', 'music', 'Fests, symposiums and cultural nights with bold campus energy.'],
     ['party', 'Party', 'party-popper', 'House parties, get-togethers and reunions — casual and fun.'],
@@ -50,8 +51,8 @@
      "tamil", "nikah" or "art deco" and reach the right design.
      ------------------------------------------------------------------ */
 
-  /* Categories whose gallery cards are rendered design-engine thumbnails (images/templates/<slug>.jpg). */
-  var JPG_CATEGORIES = { engagement: 1, graduation: 1, retirement: 1, farewell: 1, corporate: 1, festival: 1, 'school-events': 1,
+  /* Categories whose gallery cards are rendered design-engine thumbnails (images/templates/<slug>.webp). */
+  var JPG_CATEGORIES = { engagement: 1, graduation: 1, retirement: 1, farewell: 1, corporate: 1, festival: 1, wishes: 1, 'school-events': 1,
     'college-events': 1, party: 1, 'community-events': 1 };
 
   var TEMPLATE_ROWS = [
@@ -99,7 +100,7 @@
     ["Jewel of Jaipur", "jewel-of-jaipur", "wedding", "premium", "#FDF3F0", "#F5DDD4", "#3D1C1E", "#C04E58", "#D49B42", "jaipur-jharokha", 91,"2026-08-21", "Pink City Hawa Mahal splendor featuring carved stone jharokha lattice windows, royal peacocks, and emerald jewel filigree.", "jewel jaipur pink city jharokha window peacock rajasthan royal palace wedding"],
     ["Udaipur Romance", "udaipur-romance", "wedding", "premium", "#F5F7FB", "#DFE7F5", "#1C2638", "#2F4D77", "#C9934B", "udaipur-lake", 92,"2026-08-21", "Dreamy Lake Pichola sunset with the floating white marble palace silhouette, candlelit water ripples, and royal chhatri domes.", "udaipur romance lake pichola palace water reflection sunset rajasthan luxury wedding"],
     ["Traditional Wedding", "traditional-wedding", "wedding", "premium", "#7B1E22", "#B03A26", "#FCE8C2", "#FFF3DC", "#F0BE72", "diya", 93,"2026-01-20", "Kumkum red with lamp motifs for a classic South Indian Shubh Vivah."],
-    ["Royal Wedding", "royal-wedding", "wedding", "premium", "#4C1D3D", "#7A2E52", "#F7E6C8", "#FBEFD8", "#E8C27A", "mandala", 98,"2026-01-12", "A deep plum and gold mandala frame built for grand traditional weddings."],
+    ["Royal Wedding", "royal-wedding", "wedding", "premium", "#4C1D3D", "#7A2E52", "#F7E6C8", "#FBEFD8", "#E8C27A", "mandala", 98,"2026-01-12", "A deep wine and rose-gold lotus frame built for grand traditional weddings."],
     ["Golden Celebration", "golden-celebration", "wedding", "premium", "#2B2113", "#6E5220", "#F6DFA5", "#FBEFCB", "#E0B252", "mandala", 90,"2026-01-28", "Antique gold on espresso — reads beautifully on a phone at night."],
     ["Sangeet Night", "sangeet-night", "wedding", "free", "#2A0E38", "#701F63", "#FFD9F0", "#FFFFFF", "#E88FD0", "music", 86,"2026-04-05", "Magenta and gold for the music night before the wedding."],
     ["Mehendi Morning", "mehendi-morning", "wedding", "free", "#26380C", "#5E7A18", "#F2F7CE", "#FFFFFF", "#C4D468", "floral", 84,"2026-04-11", "Fresh henna green with paisley for the mehendi morning."],
@@ -206,7 +207,7 @@
     ["Digital Wedding", "digital-wedding", "wedding", "free", "#0A1220", "#12324E", "#DCEEFC", "#4EC9F0", "#8AA8C4", "screen-frame", 80,"2026-06-23", "A screen with a play mark and a signal arc, for the ceremony half the guest list will watch on a laptop.", "digital virtual online zoom livestream remote hybrid modern"],
     ["Story Card", "story-card", "wedding", "free", "#FDF2F6", "#F6DCE8", "#33203A", "#E0468A", "#B47ACE", "story-ring", 82,"2026-06-25", "A story ring with a heart inside it, built to be screenshot and reposted rather than printed.", "social media instagram story reels share screenshot modern"],
     ["Modern Romance", "modern-romance", "wedding", "free", "#FBF6F4", "#EEDCD8", "#2E2226", "#A8485A", "#C98A94", "soft-heart", 86,"2026-06-27", "A single unbroken line drawing a heart, with nothing else on the card to compete with it.", "modern romance heart line art simple contemporary love modern"],
-    ["Type Only", "type-only", "wedding", "free", "#F4F4F2", "#E2E2DE", "#141414", "#33332E", "#8A8A82", "type-bar", 83,"2026-06-29", "Three bars set like a masthead under enormous type — the whole design is the typography.", "typography type only text minimal swiss grotesk bold modern"],
+    ["Masthead Vows", "type-only", "wedding", "free", "#F4F4F2", "#E2E2DE", "#141414", "#33332E", "#8A8A82", "type-bar", 83,"2026-06-29", "Three bars set like a masthead under enormous type — the whole design is the typography.", "typography type only text minimal swiss grotesk bold modern"],
     ["Monogram Seal", "monogram-seal", "wedding", "free", "#F7F5F0", "#E8E4DA", "#2A2620", "#5A5044", "#A2957E", "mono-ring", 85,"2026-07-01", "A double ring broken for the initials, sized like a wax seal at the top of an otherwise empty card.", "monogram initials seal crest letters simple elegant modern"],
     ["Editorial Grid", "editorial-grid", "wedding", "free", "#F2F3F1", "#DEE0DC", "#16181A", "#2E3236", "#7A8288", "grid-marks", 84,"2026-07-03", "Crop marks and a visible baseline grid, left exactly as the designer set it.", "editorial grid contemporary swiss layout crop marks modern"],
     ["Modern Monogram", "modern-monogram", "wedding", "free", "#F8F7F5", "#E9E6E1", "#1E1D1B", "#48443E", "#968D7F", "duo-monogram", 87,"2026-09-01", "Striking contemporary monogram centerpiece enclosed in precision architectural lines and editorial negative space.", "modern monogram initials couple crest contemporary clean minimalist chic wedding"],
@@ -486,7 +487,7 @@
     ["Senior Celebration", "senior-celebration", "graduation", "premium", "#0E2A1E", "#1E5C40", "#E8DFB4", "#C9A85E", "#8AC4A6", "laurel", 83,"2027-03-20", "Deep green laurel and gold for honouring the seniors of the year.", "graduation senior celebration laurel deep green gold honour yearbook"],
     ["Academic Achievement", "academic-achievement", "graduation", "premium", "#101C30", "#1E3A5E", "#E8DCA8", "#C9A85E", "#8E9DD4", "book", 82,"2027-03-21", "First-class honours in navy and champagne — an editorial academic card.", "graduation academic achievement honours book navy champagne editorial distinction"],
     ["Journey Complete", "journey-complete", "graduation", "premium", "#FBF6EC", "#EFE2C8", "#4A3A1E", "#C9A85E", "#8A6A28", "scroll", 81,"2027-03-22", "An ivory and champagne scroll for a journey that ended exactly as planned.", "graduation journey complete scroll ivory champagne elegant complete"],
-    ["New Beginnings", "new-beginnings-grad", "graduation", "premium", "#EFF6F0", "#D9E8DD", "#24523E", "#3E8A5E", "#C9A85E", "arch", 79,"2027-03-23", "A sage arch and gold star for the fresh start that begins after graduation.", "graduation new beginnings arch sage green star fresh start botanical"],
+    ["New Beginnings Graduation", "new-beginnings-grad", "graduation", "premium", "#EFF6F0", "#D9E8DD", "#24523E", "#3E8A5E", "#C9A85E", "arch", 79,"2027-03-23", "A sage arch and gold star for the fresh start that begins after graduation.", "graduation new beginnings arch sage green star fresh start botanical"],
     ["Cheers to the Graduate", "cheers-to-the-graduate", "graduation", "premium", "#120D0A", "#2E2418", "#F3D9A0", "#DCB264", "#E8C0DA", "coupe", 77,"2027-03-24", "Two clinking coupe glasses on black and champagne — raise a glass.", "graduation cheers to the graduate coupe glasses champagne toast celebrate"],
     ["Diploma Day", "diploma-day", "graduation", "premium", "#0F1F3E", "#254878", "#DCE8FC", "#C9A85E", "#8AAAE0", "scroll", 76,"2027-03-25", "A formal navy and gold certificate card for the day the diploma arrives.", "graduation diploma day certificate navy gold formal official scroll"],
     ["Graduation Gala", "graduation-gala", "graduation", "premium", "#0B0B0F", "#2E2418", "#F3D9A0", "#DCB264", "#C9A6F5", "sparkle", 74,"2027-03-26", "Sparks and a gold seal on black for a black-tie graduation ball.", "graduation gala sparkle black gold black tie ball glamour evening"],
@@ -506,7 +507,7 @@
     ["Happy Retirement", "happy-retirement", "retirement", "premium", "#FBF6EC", "#EFE2C8", "#4A3A1E", "#B06A2E", "#C9A85E", "balloon", 88,"2027-04-07", "Warm beige balloons in terracotta and gold for a friendly, joyful send-off.", "retirement happy balloons warm beige terracotta party farewell cheerful"],
     ["Retirement Celebration", "retirement-celebration", "retirement", "premium", "#4A0E1E", "#8A1E34", "#FBE0C4", "#E8A85E", "#F0BE72", "laurel", 87,"2027-04-08", "A laurel-wreathed panel in burgundy and champagne for a formal retirement dinner.", "retirement celebration dinner laurel burgundy champagne formal elegant honour"],
     ["Farewell to Work", "farewell-to-work", "retirement", "premium", "#16324A", "#2E6285", "#DCEEF8", "#8CC2DE", "#C9A85E", "clock", 86,"2027-04-09", "A clock in slate blue for the office farewell and the last day of the working years.", "retirement farewell work office clock slate blue colleagues party"],
-    ["Golden Years", "golden-years-2026", "retirement", "premium", "#0F1F3E", "#254878", "#F3D9A0", "#C9A85E", "#8AAAE0", "sun", 85,"2027-04-10", "A gold sunburst and stars on deep blue for the golden years finally arriving.", "retirement golden years sun stars deep blue gold luxury new"],
+    ["Golden Sunburst", "golden-years-2026", "retirement", "premium", "#0F1F3E", "#254878", "#F3D9A0", "#C9A85E", "#8AAAE0", "sun", 85,"2027-04-10", "A gold sunburst and stars on deep blue for the golden years finally arriving.", "retirement golden years sun stars deep blue gold luxury new"],
     ["Time to Relax", "time-to-relax", "retirement", "premium", "#EFF6F0", "#D9E8DD", "#24523E", "#3E8A5E", "#C9A85E", "moon", 84,"2027-04-11", "A calm moon on sage green for the long rest that has been so well earned.", "retirement relax rest sage green moon calm quiet slow peaceful"],
     ["Freedom Begins", "freedom-begins", "retirement", "premium", "#0E3A4A", "#186478", "#F6E2B8", "#DFB05E", "#8AC4D8", "plane", 83,"2027-04-12", "A rising horizon with birds and a plane in teal and gold for freedom from the 9 to 5.", "retirement freedom travel adventure horizon plane birds teal gold"],
     ["Retirement Party", "retirement-party", "retirement", "premium", "#FFF0E5", "#FFD9BE", "#4A2E1E", "#B5401A", "#C9A85E", "confetti", 82,"2027-04-13", "Confetti and coupe glasses in coral and mustard for a bright retirement party.", "retirement party confetti coupe coral mustard fun celebration friends"],
@@ -517,7 +518,7 @@
     ["Retirement Brunch", "retirement-brunch", "retirement", "premium", "#F6F0FD", "#E4DAF2", "#3E2E6E", "#8A76C9", "#C9A85E", "coffee", 77,"2027-04-18", "A steaming coffee cup in lavender for a gentle Sunday-morning retirement brunch.", "retirement brunch coffee lavender pastel morning garden mimosas"],
     ["A Lifetime of Achievement", "a-lifetime-of-achievement", "retirement", "premium", "#12261E", "#28513E", "#DDF0E6", "#C9A85E", "#8AC4A6", "seal", 76,"2027-04-19", "A medal seal within laurel in emerald and gold for a career achievement celebrated.", "retirement career achievement lifetime medal laurel emerald gold honour"],
     ["Until We Meet", "until-we-meet", "farewell", "free", "#1B2440", "#3A4B7C", "#DFE5FA", "#FFFFFF", "#8E9DD4", "lights", 73,"2026-04-05", "Dusk blue and string lights for a last evening together."],
-    ["New Chapter", "new-chapter", "farewell", "free", "#2E1B0E", "#63401F", "#F6E2CE", "#FFFFFF", "#D9A86E", "book", 70,"2026-04-12", "Warm paper tones and an open book for someone moving on."],
+    ["On to New Pages", "new-chapter", "farewell", "free", "#2E1B0E", "#63401F", "#F6E2CE", "#FFFFFF", "#D9A86E", "book", 70,"2026-04-12", "Warm paper tones and an open book for someone moving on."],
     ["Send Off", "send-off", "farewell", "free", "#14302C", "#2C645C", "#D8F0EA", "#FFFFFF", "#84C6BA", "music", 68,"2026-04-18", "Teal and a soft melody line for a team send-off."],
     ["Until We Meet Again", "until-we-meet-again", "farewell", "premium", "#0A1128", "#1E2A54", "#E6E9FF", "#B9C4F0", "#C9A85E", "road", 95,"2027-04-20", "An open road beneath the stars in midnight blue and silver for a heartfelt farewell celebration.", "farewell until we meet again road stars midnight silver celebrate"],
     ["Goodbye With Love", "goodbye-with-love", "farewell", "premium", "#F7E4E2", "#E8C6C0", "#5A2E38", "#B06A7A", "#C9A85E", "heart", 94,"2027-04-21", "A minimal heart framed by blossom sprigs in dusty rose and warm beige for a loving gathering.", "farewell goodbye with love heart rose beige friends gathering"],
@@ -588,7 +589,7 @@
     ["Birthday Party", "birthday-party", "party", "premium", "#FFF3E0", "#FFD9A8", "#4A3010", "#E07A3E", "#C9A85E", "cake", 95,"2027-05-18", "Cake and candles in warm coral and peach for a joyful birthday bash.", "birthday bash cake candles celebration"],
     ["Surprise Party", "surprise-party", "party", "premium", "#2A1440", "#5C2A7A", "#EADDFF", "#C9A6F5", "#F2D9A8", "gift", 94,"2027-05-19", "Gifts and stars in plum and lavender for a surprise reveal.", "surprise reveal gift celebration"],
     ["Cocktail Party", "cocktail-party", "party", "premium", "#120D0A", "#2E2418", "#F3D9A0", "#DCB264", "#E8C0DA", "coupe", 93,"2027-05-20", "Coupe glasses and gold on black for a cocktail evening.", "cocktail drinks evening celebration"],
-    ["Garden Party", "garden-fete", "party", "premium", "#EFF6F0", "#D7E8DC", "#24523E", "#3E8A5E", "#C9A85E", "floral", 92,"2027-05-21", "Sun and botanical sprigs in emerald and cream for a garden fete.", "garden fete floral outdoor spring"],
+    ["Garden Fete", "garden-fete", "party", "premium", "#EFF6F0", "#D7E8DC", "#24523E", "#3E8A5E", "#C9A85E", "floral", 92,"2027-05-21", "Sun and botanical sprigs in emerald and cream for a garden fete.", "garden fete floral outdoor spring"],
     ["Beach Party", "beach-party", "party", "premium", "#0E3A4A", "#176476", "#F6E2B8", "#DFB05E", "#8AC4D8", "palm", 91,"2027-05-22", "Palms and a bright sun in teal and gold for a beach party.", "beach summer seaside celebration"],
     ["Family Party", "family-party", "party", "premium", "#F5E8DC", "#E4CFB8", "#3A2416", "#B06A2E", "#8A5A2E", "house", 90,"2027-05-23", "A home and hearts in terracotta and cream for a family gathering.", "family gathering home reunion"],
     ["Friends Party", "friends-party", "party", "premium", "#F7E4E2", "#E8C6C0", "#5A2E38", "#B06A7A", "#C9A85E", "balloons", 89,"2027-05-24", "Balloons and hearts in dusty rose for friends getting together.", "friends gathering celebration"],
@@ -606,18 +607,18 @@
     ["Dinner Celebration", "dinner-celebration", "party", "premium", "#4A0E1E", "#7A1E34", "#FBE0C4", "#E8A85E", "#F0BE72", "candle", 77,"2027-06-08", "Candles and gold in burgundy for a formal dinner celebration.", "dinner formal celebration elegant party"],
     ["Anniversary Party", "anniversary-party", "party", "premium", "#4A2033", "#8A4E5E", "#F6E0E8", "#DC92A8", "#E8C0A8", "heart", 76,"2027-06-09", "Coupes and hearts in rose and champagne for an anniversary party.", "anniversary love celebration years"],
     ["Engagement Party", "engagement-party", "party", "premium", "#0D2438", "#1A4C6B", "#F1D9A4", "#D9B463", "#8FB4E8", "ring", 75,"2027-06-10", "A ring and stars in navy and gold for an engagement party.", "engagement ring proposal love"],
-    ["Graduation Party", "graduation-bash", "party", "premium", "#101B33", "#26406E", "#E4D5A8", "#C9A85E", "#8AAAE0", "cap", 74,"2027-06-11", "A graduation cap and confetti in navy and gold for the graduate.", "graduation grad cap school"],
+    ["Graduation Bash", "graduation-bash", "party", "premium", "#101B33", "#26406E", "#E4D5A8", "#C9A85E", "#8AAAE0", "cap", 74,"2027-06-11", "A graduation cap and confetti in navy and gold for the graduate.", "graduation grad cap school"],
     ["Welcome Party", "welcome-party", "party", "premium", "#0C3A4A", "#1A6480", "#E6F4F8", "#8AC4D8", "#F2D9A8", "house", 73,"2027-06-12", "A house and sun in teal and ivory for welcoming someone new.", "welcome new housewarming family"],
     ["Farewell Party", "farewell-party", "party", "premium", "#1A150D", "#3A2E18", "#F3D9A0", "#DCB264", "#E8C0DA", "coupe", 72,"2027-06-13", "Coupes and stars in dark gold for a farewell party toast.", "farewell goodbye toast send off"],
     ["Welcome Home Party", "welcome-home-party", "party", "premium", "#F7EDE0", "#E8D4BC", "#3A2416", "#8A5A2E", "#C9A85E", "door", 71,"2027-06-14", "A door and hearts in warm brown for a welcome-home gathering.", "welcome home housewarming"],
     ["Holiday Party", "holiday-party", "party", "premium", "#0E2A22", "#1D5540", "#EDE0BC", "#D9B463", "#C08A3E", "lights", 70,"2027-06-15", "Fairy lights and a star in deep green and gold for a holiday party.", "holiday season festive"],
     ["Christmas Party", "christmas-party", "party", "premium", "#0B2A1E", "#1E5C3E", "#F4E8D0", "#D9B463", "#E87A6E", "tree", 69,"2027-06-16", "A tree and star in pine and gold for a festive Christmas party.", "christmas xmas festive tree"],
     ["New Year Party", "new-year-party", "party", "premium", "#0B0F26", "#1E2A5E", "#DCE4FF", "#C9A85E", "#9E8EE8", "firework", 68,"2027-06-17", "Fireworks and a coupe in midnight and silver for New Year.", "new year newyear countdown midnight"],
-    ["Halloween Party", "halloween-bash", "party", "premium", "#2A1206", "#7C3209", "#FFD79A", "#E8A94E", "#8A76C9", "pumpkin", 67,"2027-06-18", "A pumpkin and stars in orange and plum for a spooky Halloween night.", "halloween spooky costume october"],
+    ["Halloween Bash", "halloween-bash", "party", "premium", "#2A1206", "#7C3209", "#FFD79A", "#E8A94E", "#8A76C9", "pumpkin", 67,"2027-06-18", "A pumpkin and stars in orange and plum for a spooky Halloween night.", "halloween spooky costume october"],
     ["Masquerade Party", "masquerade-party", "party", "premium", "#1E0C34", "#4E1878", "#EEC8FF", "#C078E8", "#E8C86E", "mask", 66,"2027-06-19", "A mask and sparkle in plum and gold for a masquerade party.", "masquerade mask ball elegant"],
     ["Disco Party", "disco-party", "party", "premium", "#120B22", "#3A1060", "#C9F7EC", "#7DF9E0", "#F472B6", "disco", 65,"2027-06-20", "A disco ball in black and neon for getting your groove on.", "disco dance groove retro"],
-    ["Retro Party", "retro-bash", "party", "premium", "#F8EFE4", "#EADAC6", "#4A2E22", "#C06E2E", "#8A9E4E", "starburst", 64,"2027-06-21", "A retro starburst in mustard and teal for the 70s.", "retro 70s vintage starburst"],
-    ["Neon Party", "neon-bash", "party", "premium", "#120B22", "#2A0E4A", "#E0F7FF", "#39FFC0", "#F472B6", "geometric", 63,"2027-06-22", "Neon geometric shapes in violet-black and green for glowing after dark.", "neon glow glowing night"],
+    ["Retro Bash", "retro-bash", "party", "premium", "#F8EFE4", "#EADAC6", "#4A2E22", "#C06E2E", "#8A9E4E", "starburst", 64,"2027-06-21", "A retro starburst in mustard and teal for the 70s.", "retro 70s vintage starburst"],
+    ["Neon Glow Party", "neon-bash", "party", "premium", "#120B22", "#2A0E4A", "#E0F7FF", "#39FFC0", "#F472B6", "geometric", 63,"2027-06-22", "Neon geometric shapes in violet-black and green for glowing after dark.", "neon glow glowing night"],
     ["Elegant Black-Tie Party", "elegant-black-tie-party", "party", "premium", "#0B0B0B", "#26221A", "#F3D9A0", "#DCB264", "#E8E0D0", "bowtie", 62,"2027-06-23", "A bow tie and coupe in black and gold for an elegant black-tie party.", "black tie formal elegant luxury"],
     ["Luxury Celebration", "luxury-celebration", "party", "premium", "#33161C", "#6E3138", "#F8DEDF", "#DC9298", "#E8C86E", "coupe", 61,"2027-06-24", "Coupes and sparkle in burgundy and gold for a luxury celebration.", "luxury grand celebration elegant party"],
     ["Kids Party", "kids-party", "party", "premium", "#FFF6E5", "#FFE0B8", "#4A2410", "#E07A3E", "#5A82C4", "balloons", 60,"2027-06-25", "Balloons and confetti in bright multicolor for a kids party.", "kids children fun games"],
@@ -645,9 +646,9 @@
     ["Ganpati Bappa", "ganpati-bappa", "festival", "free", "#0E3A2E", "#1E6048", "#F8E2B8", "#FFF2D6", "#DFB055", "omSymbol", 92,"2026-08-31", "Marigold garlands and the sacred Om for Ganesh Chaturthi welcome.", "ganesh ganesh chaturthi ganpati om marigold festival india"],
     ["Ganesh Aarti", "ganesh-aarti", "festival", "free", "#5A1408", "#A83A12", "#FCE6BE", "#FFF2D8", "#EFBE68", "thali", 86,"2026-09-01", "An aarti thali with lamp and marigold for Ganesh Chaturthi puja.", "ganesh chaturthi aarti thali diya puja festival india"],
     ["Krishna Janmashtami", "krishna-janmashtami", "festival", "free", "#12304A", "#1E5C7E", "#F0E4C8", "#FBF2DC", "#C9AC6E", "peacock", 83,"2026-09-02", "A peacock feather among branches for the birthday of Lord Krishna.", "janmashtami krishna peacock birth festival india"],
-    ["Raksha Bandhan", "raksha-bandhan", "festival", "free", "#2A1230", "#6E1E5A", "#F6D8EC", "#FFF0F6", "#D9A8C8", "rakhi", 89,"2026-09-03", "A rakhi thread bracelet at the heart of a violet ring of protection.", "raksha bandhan rakhi sibling thread bond festival india"],
-    ["Rakhi Festoon", "rakhi-festoon", "festival", "free", "#3E0A1E", "#8A1E4A", "#FBD8E6", "#FFEEF6", "#E898B8", "rakhi", 81,"2026-09-04", "A decorated panel with the sacred thread at its centre for Rakhi.", "rakhi raksha bandhan thread rose festival india"],
-    ["Karwa Chauth", "karwa-chauth", "festival", "free", "#0E1434", "#1E2E6E", "#E4D9A8", "#FBF0D0", "#C9A85E", "crescentMoon", 84,"2026-09-05", "The crescent moon over a quiet night for Karwa Chauth wishes.", "karwa chauth karva moon fast festival india"],
+    ["Raksha Bandhan", "raksha-bandhan", "wishes", "free", "#2A1230", "#6E1E5A", "#F6D8EC", "#FFF0F6", "#D9A8C8", "rakhi", 89,"2026-09-03", "A rakhi thread bracelet at the heart of a violet ring of protection.", "raksha bandhan rakhi sibling thread bond festival india"],
+    ["Rakhi Festoon", "rakhi-festoon", "wishes", "free", "#3E0A1E", "#8A1E4A", "#FBD8E6", "#FFEEF6", "#E898B8", "rakhi", 81,"2026-09-04", "A decorated panel with the sacred thread at its centre for Rakhi.", "rakhi raksha bandhan thread rose festival india"],
+    ["Karwa Chauth", "karwa-chauth", "wishes", "free", "#0E1434", "#1E2E6E", "#E4D9A8", "#FBF0D0", "#C9A85E", "crescentMoon", 84,"2026-09-05", "The crescent moon over a quiet night for Karwa Chauth wishes.", "karwa chauth karva moon fast festival india"],
     ["Maha Shivratri", "maha-shivratri", "festival", "free", "#12261E", "#28513E", "#E8DFB4", "#FBF2D6", "#C9B063", "trishul", 85,"2026-09-06", "The trishul inside a temple arch for the great night of Shiva.", "maha shivratri shiva trishul night festival india"],
     ["Shivratri Trishul", "shivratri-trishul", "festival", "free", "#260A1E", "#6E1A4A", "#F6DCE8", "#FBEEF4", "#E0A8C0", "trishul", 78,"2026-09-07", "A mauve trishul emblem for Maha Shivratri vigils and pujas.", "maha shivratri shiva trishul om festival india"],
     ["Ram Navami", "ram-navami", "festival", "free", "#3E1A08", "#7A3A12", "#FBE0C4", "#FFF0DC", "#E0A868", "bow", 80,"2026-09-08", "Lord Ram’s bow framed between pillars for Ram Navami blessings.", "ram navami ram bow birth festival india"],
@@ -672,7 +673,7 @@
     ["Bihu Dance", "bihu-dance", "festival", "free", "#3E0A1E", "#8A1E46", "#FBE0C4", "#FFF0D8", "#E0A868", "musicNote", 76,"2026-09-27", "Bihu music notes over a peacock fan for the Assamese spring festival.", "bihu assam bohag dance music festival india northeast"],
     ["Chhath Puja", "chhath-puja", "festival", "free", "#2E1A08", "#7A4A10", "#FBE0A8", "#FFF0D0", "#E8B44E", "sun", 82,"2026-09-28", "The rising sun of Chhath Puja greeted on the riverbank at dawn.", "chhath puja sun bihar jharkhand river festival india"],
     ["Akshaya Tritiya", "akshaya-tritiya", "festival", "free", "#0E2A1E", "#1E5C40", "#E8E0B4", "#FBF4D8", "#C9B45E", "kalash", 80,"2026-09-29", "The kalash of plenty framed in green and gold for Akshaya Tritiya.", "akshaya tritiya kalash auspicious gold festival india"],
-    ["Teej Festival", "teej-festival", "festival", "free", "#0E2A1E", "#2A5E3E", "#F2E4BC", "#FBF4D6", "#D9B868", "blossom", 75,"2026-09-30", "Blossoms and monsoon greens for the women’s festival of Teej.", "teej monsoon swing women rajasthan festival india"],
+    ["Teej Festival", "teej-festival", "wishes", "free", "#0E2A1E", "#2A5E3E", "#F2E4BC", "#FBF4D6", "#D9B868", "blossom", 75,"2026-09-30", "Blossoms and monsoon greens for the women’s festival of Teej.", "teej monsoon swing women rajasthan festival india"],
     ["Mahavir Jayanti", "mahavir-jayanti", "festival", "free", "#F6F4EA", "#E8E2CE", "#3A3220", "#7A6A3A", "#B89A5E", "lotus", 74,"2026-10-01", "A calm ivory and gold panel with the lotus of ahimsa for Mahavir Jayanti.", "mahavir jayanti jain ahimsa lotus peace festival india"],
     ["Buddha Purnima", "buddha-purnima", "festival", "free", "#FDF6EC", "#F2E2C8", "#3A2A10", "#8A5A1E", "#B8892E", "lotus", 78,"2026-10-02", "The lotus and the Bodhi tree on warm paper for Vesak greetings.", "buddha purnima vesak buddhist lotus bodhi festival"],
     ["Rath Yatra", "rath-yatra", "festival", "free", "#0E2A3A", "#1E4E6E", "#F0E0BC", "#FBF2D6", "#D9B45E", "chariotWheel", 77,"2026-10-03", "The chariot wheel of Jagannath between temple pillars for Rath Yatra.", "rath yatra jagannath chariot puri festival india odisha"],
@@ -703,8 +704,8 @@
     ["Orthodox Easter", "orthodox-easter", "festival", "free", "#2E0A1E", "#6E1A42", "#F8DCE8", "#FBEFF4", "#E898B8", "egg", 75,"2026-10-28", "A red egg within a halo of light for Pascha — Orthodox Easter.", "orthodox easter pascha egg christos anesti"],
     ["Purim", "purim", "festival", "free", "#3E0A2E", "#8A1E5E", "#FBE0E8", "#FFF0F4", "#E8A0C4", "crown", 73,"2026-10-29", "A crown under festive bunting for the merry festival of Purim.", "purim jewish carnival crown megillah festive"],
     ["New Year Clock", "new-year-clock", "festival", "free", "#0B0F26", "#1E2A5E", "#DCE4FF", "#FFFFFF", "#8C9EE0", "clock", 88,"2026-10-30", "A midnight clock in a halo of light for New Year’s Eve greetings.", "new year clock midnight countdown celebration"],
-    ["Valentine Love", "valentine-love", "festival", "free", "#2E0A1E", "#8A1E4A", "#FCE0EC", "#FFF0F6", "#E8A0C0", "heart", 90,"2026-10-31", "A heart inside a ring of sparkles for Valentine’s Day greetings.", "valentine’s day love heart romantic celebration"],
-    ["Valentine Roses", "valentine-roses", "festival", "free", "#3E0A12", "#8A1E2A", "#FBE0D0", "#FFF0E8", "#E8A878", "rose", 86,"2026-11-01", "Roses and sprays for a romantic Valentine’s Day invitation.", "valentine’s day rose bouquet romantic love"],
+    ["Valentine Love", "valentine-love", "wishes", "free", "#2E0A1E", "#8A1E4A", "#FCE0EC", "#FFF0F6", "#E8A0C0", "heart", 90,"2026-10-31", "A heart inside a ring of sparkles for Valentine’s Day greetings.", "valentine’s day love heart romantic celebration"],
+    ["Valentine Roses", "valentine-roses", "wishes", "free", "#3E0A12", "#8A1E2A", "#FBE0D0", "#FFF0E8", "#E8A878", "rose", 86,"2026-11-01", "Roses and sprays for a romantic Valentine’s Day invitation.", "valentine’s day rose bouquet romantic love"],
     ["St Patrick’s Day", "st-patricks-day", "festival", "free", "#0E3A22", "#1E6B3E", "#E4F4C8", "#F6FFE0", "#7AB85E", "shamrock", 81,"2026-11-02", "A green shamrock emblem for St Patrick’s Day parades and pints.", "st patrick’s day shamrock irish green luck"],
     ["Halloween Pumpkin", "halloween-pumpkin", "festival", "free", "#120A1E", "#2E1A4E", "#F6E0C0", "#FFE8B0", "#E8A84E", "pumpkin", 87,"2026-11-03", "A carved jack-o’-lantern glowing against a midnight sky.", "halloween pumpkin jack o lantern spooky october"],
     ["Halloween Party", "halloween-party", "festival", "free", "#1E0A14", "#4A1E2E", "#FFD8C8", "#FFE8D8", "#E89068", "pumpkin", 83,"2026-11-04", "A pumpkin under a sky of stars for Halloween party invitations.", "halloween pumpkin party trick or treat"],
@@ -719,10 +720,10 @@
     ["Canada Day", "canada-day", "festival", "free", "#2E0A0E", "#8A1E22", "#FCE0DC", "#FFF0EE", "#E8A8A4", "mapleLeaf", 75,"2026-11-13", "The maple leaf in its flag red for Canada Day on the first of July.", "canada day maple leaf canadian celebration"],
     ["Independence Day", "independence-day", "festival", "free", "#0B1B3A", "#1E3E6E", "#F4E4B0", "#FFF0CC", "#E0BE4E", "star5", 83,"2026-11-14", "Stars and a fireworks burst for the Fourth of July celebrations.", "independence day july 4th usa america fireworks stars"],
     ["Boxing Day", "boxing-day", "festival", "free", "#2E0A1E", "#7A1A4A", "#FCE0F0", "#FFF0F8", "#E8A0CC", "giftStack", 73,"2026-11-15", "A stack of wrapped gifts for Boxing Day gatherings and sales.", "boxing day gifts presents christmas holiday"],
-    ["Mother’s Day", "mothers-day", "festival", "free", "#3E1428", "#8A2E52", "#FCE0E8", "#FFF0F4", "#E8A8BC", "rose", 82,"2026-11-16", "Roses for the mother who means the world on Mother’s Day.", "mother’s day mum rose flower love"],
-    ["Father’s Day", "fathers-day", "festival", "free", "#12261E", "#28513E", "#E8E0B4", "#FBF4D8", "#C9B45E", "heart", 78,"2026-11-17", "A heart in a shield for the father who is always there.", "father’s day dad father love gratitude"],
+    ["Mother’s Day", "mothers-day", "wishes", "free", "#3E1428", "#8A2E52", "#FCE0E8", "#FFF0F4", "#E8A8BC", "rose", 82,"2026-11-16", "Roses for the mother who means the world on Mother’s Day.", "mother’s day mum rose flower love"],
+    ["Father’s Day", "fathers-day", "wishes", "free", "#12261E", "#28513E", "#E8E0B4", "#FBF4D8", "#C9B45E", "heart", 78,"2026-11-17", "A heart in a shield for the father who is always there.", "father’s day dad father love gratitude"],
     ["Grandparents’ Day", "grandparents-day", "festival", "free", "#2E2410", "#6E5A20", "#F6E4B4", "#FBF0CE", "#DFB868", "tree", 74,"2026-11-18", "A family tree over a heart for Grandparents’ Day celebrations.", "grandparents’ day family tree love roots"],
-    ["Women’s Day", "womens-day", "festival", "free", "#3E0A2E", "#8A1E5E", "#FCE0F0", "#FFF0F6", "#E8A0CC", "blossom", 80,"2026-11-19", "Blossoms for International Women’s Day on the eighth of March.", "international women’s day blossom women celebration equality"],
+    ["Women’s Day", "womens-day", "wishes", "free", "#3E0A2E", "#8A1E5E", "#FCE0F0", "#FFF0F6", "#E8A0CC", "blossom", 80,"2026-11-19", "Blossoms for International Women’s Day on the eighth of March.", "international women’s day blossom women celebration equality"],
     ["Earth Day", "earth-day", "festival", "free", "#0E3A2E", "#1E6048", "#E8E8BC", "#FBF6D8", "#8AC4A6", "globe", 79,"2026-11-20", "The globe within a green ring for Earth Day awareness and action.", "earth day planet globe environment sustainability"],
     ["Environment Day", "environment-day", "festival", "free", "#0E2A1E", "#2A5C3E", "#E8E8B8", "#F8F6D8", "#8AC49A", "leaf", 75,"2026-11-21", "A single leaf rising like a tree for World Environment Day.", "environment day leaf green sustainability world"],
     ["Friendship Day", "friendship-day", "festival", "free", "#0E2A3A", "#1E5470", "#F0E4C0", "#FBF2D8", "#D9B868", "heart", 81,"2026-11-22", "A heart under bunting for Friendship Day greetings to your circle.", "friendship day friends heart bunting celebration"],
@@ -914,9 +915,9 @@
     ["Watercolour Crayons", "watercolor-crayons-school", "school-events", "premium", "#FAF5E7", "#F0EBDE", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 84,"2026-10-26", "A painted FLUX border of watercolour crayons around a plain warm cream centre.", "school events backdrop painted watercolour warm cream"],
     ["Chalkboard", "chalkboard-school-event", "school-events", "premium", "#07422C", "#084E34", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 86,"2026-10-26", "A painted FLUX border of white chalk drawings of stars around a plain dark green chalkboard centre.", "school events backdrop painted watercolour dark green chalkboard"],
     ["Sports Pennants", "sports-pennant-school", "school-events", "premium", "#F5F6F9", "#EBECEF", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 82,"2026-10-26", "A painted FLUX border of watercolour pennant flags around a plain soft white centre.", "school events backdrop painted watercolour soft white"],
-    ["Neon Fest", "neon-fest-college", "college-events", "premium", "#542277", "#63288C", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 90,"2026-10-26", "A painted FLUX border of glowing neon music notes around a plain deep purple centre.", "college events backdrop painted watercolour deep purple"],
-    ["Watercolour Campus", "watercolor-campus-college", "college-events", "premium", "#FCF9E9", "#F2EFE0", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 91,"2026-10-26", "A painted FLUX border of a watercolour university building around a plain warm cream centre.", "college events backdrop painted watercolour warm cream"],
-    ["Circuit Tech", "circuit-tech-college", "college-events", "premium", "#003A43", "#00444F", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 87,"2026-10-26", "A painted FLUX border of glowing teal circuit lines and metal gears around a plain deep dark teal centre.", "college events backdrop painted watercolour deep dark teal"],
+    ["Campus Fest", "neon-fest-college", "college-events", "premium", "#542277", "#63288C", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 90,"2026-10-26", "A painted FLUX border of glowing neon music notes around a plain deep purple centre.", "college events backdrop painted watercolour deep purple"],
+    ["Alumni Homecoming", "watercolor-campus-college", "college-events", "premium", "#FCF9E9", "#F2EFE0", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 91,"2026-10-26", "A painted FLUX border of a watercolour university building around a plain warm cream centre.", "college events backdrop painted watercolour warm cream"],
+    ["Tech Fest", "circuit-tech-college", "college-events", "premium", "#003A43", "#00444F", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 87,"2026-10-26", "A painted FLUX border of glowing teal circuit lines and metal gears around a plain deep dark teal centre.", "college events backdrop painted watercolour deep dark teal"],
     ["Watercolour Confetti", "watercolor-confetti-party", "party", "premium", "#F8F0DF", "#EEE6D6", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 87,"2026-10-26", "A painted FLUX border of watercolour balloons around a plain warm cream centre.", "party backdrop painted watercolour warm cream"],
     ["Disco Night", "disco-night-party", "party", "premium", "#0D0D0E", "#0F0F11", "#F6E7C8", "#F1D69A", "#C9A24D", "sparkle", 91,"2026-10-26", "A painted FLUX border of mirror disco balls around a plain deep black centre.", "party backdrop painted watercolour deep black"],
     ["Tropical Fiesta", "tropical-fiesta-party", "party", "premium", "#F9FAFC", "#EFF0F2", "#3A2A20", "#6E3A2A", "#A8803A", "floral", 87,"2026-10-26", "A painted FLUX border of watercolour palm leaves around a plain soft white centre.", "party backdrop painted watercolour soft white"],
@@ -928,7 +929,35 @@
     /* BACKDROP_ROWS END */
     // Wedding cards added after the generated block, so the engine's catalogue-order specs above stay as they are.
     ["Saffron Sunrise Vows", "saffron-sunrise-wedding", "wedding", "premium", "#5A1A0C", "#7A2A10", "#F8E6C8", "#F6D58E", "#E09A3C", "sun", 86,"2026-10-27", "A rising sun over a marigold mandap in deep saffron and warm gold, for a morning muhurtham.", "indian traditional saffron marigold sunrise mandap hindu ceremony muhurtham"],
-    ["Ivory Pearl Nuptials", "ivory-pearl-wedding", "wedding", "premium", "#FAF6EE", "#EFE6D6", "#2E2620", "#6A5240", "#B39A72", "pearl", 84,"2026-10-27", "Strings of pearls around a lace medallion on soft ivory, quiet and timeless.", "pearl ivory classic elegant timeless lace church christian"]
+    ["Ivory Pearl Nuptials", "ivory-pearl-wedding", "wedding", "premium", "#FAF6EE", "#EFE6D6", "#2E2620", "#6A5240", "#B39A72", "pearl", 84,"2026-10-27", "Strings of pearls around a lace medallion on soft ivory, quiet and timeless.", "pearl ivory classic elegant timeless lace church christian"],
+    // 27 cards added 2026-12-23 (861 -> 888), after every other row so no design shifts.
+    ["Bhai Dooj", "bhai-dooj", "wishes", "premium", "#4A1608", "#8A2E10", "#FCE6C8", "#FFF3E0", "#E8A860", "diya", 84, "2026-12-23", "Marigolds and a lit aarti thali for a brother on Bhai Dooj.", "bhai dooj bhaubeej brother sister tilak diya marigold"],
+    ["Daughters’ Day", "daughters-day", "wishes", "premium", "#FFF4F6", "#F8E0E6", "#5A2236", "#B8456A", "#E39AB0", "blossom", 83, "2026-12-23", "Pink peonies and daisies for a much-loved daughter.", "daughters day daughter love peony pink"],
+    ["Sisters’ Day", "sisters-day", "wishes", "premium", "#2E1446", "#5A2E86", "#F1E2FF", "#FBF3FF", "#C9A2F0", "flower", 81, "2026-12-23", "Lavender and lilac roses for a sister who is also a best friend.", "sisters day sister best friend lavender lilac"],
+    ["Brothers’ Day", "brothers-day", "wishes", "premium", "#0E2238", "#1F4468", "#E4EEF8", "#F4F8FC", "#E0B062", "star", 80, "2026-12-23", "Navy and gold stars for a brother who always has your back.", "brothers day brother sibling navy star"],
+    ["Doctors’ Day", "doctors-day", "wishes", "premium", "#F2FAF9", "#DDF0EE", "#133F3C", "#1F7A72", "#7CC4BC", "heart", 80, "2026-12-23", "A stethoscope and white lilies to thank a doctor on Doctors’ Day.", "doctors day doctor thank you stethoscope lily gratitude"],
+    ["Guru Purnima", "guru-purnima", "wishes", "premium", "#3C0E14", "#6E1E24", "#F8E4C0", "#FFF2DC", "#D8A84E", "lotus", 82, "2026-12-23", "A lamp and lotus under the full moon to honour a guru.", "guru purnima teacher guru moon lotus lamp reverence"],
+    ["Gone Fishing", "gone-fishing", "retirement", "premium", "#EEF6F8", "#D6E8EE", "#1E3A48", "#2F6E8A", "#C49A5A", "anchor", 82, "2026-12-23", "A rod, a reel and a quiet lake for a well-earned retirement.", "gone fishing retirement lake fishing relax"],
+    ["Garden Days Ahead", "garden-days-ahead", "retirement", "premium", "#F7F5EA", "#E8E8D0", "#2E3A1E", "#5A7A2E", "#C98A4A", "leaves", 81, "2026-12-23", "Sunflowers and terracotta pots for a retirement spent in the garden.", "garden days ahead retirement gardening sunflower plants"],
+    ["Retirement Tribute", "retirement-tribute", "retirement", "premium", "#1A1A2E", "#33334E", "#ECE4D0", "#FAF5E8", "#C8A860", "leaves", 84, "2026-12-23", "A gold trophy and laurels for a tribute to a great career.", "retirement tribute career honour trophy laurel"],
+    ["Blood Donation Camp", "blood-donation-camp", "community-events", "premium", "#FFF5F4", "#F6DEDC", "#5A1418", "#B8262E", "#E88A8E", "heart", 82, "2026-12-23", "Red hearts and white ribbons for a blood donation drive.", "blood donation camp donate save lives health community"],
+    ["Free Health Camp", "free-health-camp", "community-events", "premium", "#F1F8F4", "#DCEEE3", "#173A2A", "#2E7D55", "#8BC4A3", "leaves", 81, "2026-12-23", "A stethoscope and fresh green leaves for a free health check-up camp.", "free health camp check-up medical community wellness"],
+    ["Residents Association Meet", "residents-association-meet", "community-events", "premium", "#1E2E3E", "#34506A", "#E8EEF2", "#F6F9FB", "#D8A657", "sparkle", 80, "2026-12-23", "Warm lit homes and lanterns for a residents association meeting.", "residents association meet rwa apartment society meeting neighbours"],
+    ["School Book Fair", "school-book-fair", "school-events", "premium", "#FFF8EC", "#F6E6C8", "#3E2A16", "#C2502E", "#3E7A8C", "book", 82, "2026-12-23", "Stacks of colourful books for a school book fair.", "school book fair reading books library kids"],
+    ["School Yoga Day", "school-yoga-day", "school-events", "premium", "#F4F8EC", "#E2EDD2", "#24381A", "#4E7A2E", "#E0A040", "lotus", 81, "2026-12-23", "A yoga mat and a lotus for International Yoga Day at school.", "school yoga day international yoga day health wellness lotus"],
+    ["School Investiture Ceremony", "school-investiture-ceremony", "school-events", "premium", "#12203E", "#23406E", "#EAF0FA", "#F8FAFE", "#D6AE52", "star", 83, "2026-12-23", "A gold badge and navy ribbons for the student council investiture.", "school investiture ceremony student council badge prefect leaders"],
+    ["Kindergarten Graduation", "kindergarten-graduation", "graduation", "premium", "#FFF7E6", "#FFE7B8", "#3A2A12", "#E0662E", "#3A8AC8", "star", 85, "2026-12-23", "A tiny cap, crayons and balloons for a little graduate.", "kindergarten graduation preschool kids little graduate balloons"],
+    ["Masters Graduation", "masters-graduation", "graduation", "premium", "#2A0E16", "#4E1A28", "#F4E4D0", "#FBF2E6", "#D2A45A", "scroll", 83, "2026-12-23", "Burgundy and gold for a master’s degree celebration.", "masters graduation master degree postgraduate convocation"],
+    ["Doctoral Graduation", "doctoral-graduation", "graduation", "premium", "#0E2A22", "#1E4A3C", "#E6F0EA", "#F6FAF7", "#CDAA5E", "leaves", 82, "2026-12-23", "Emerald laurels and a bound thesis for a PhD convocation.", "doctoral graduation phd doctorate convocation thesis"],
+    ["Town Hall Meeting", "town-hall-meeting", "corporate", "premium", "#F4F6FA", "#E2E7F0", "#1C2638", "#2E4E86", "#8A9CC0", "sparkle", 81, "2026-12-23", "A clean stage and a microphone for a company town hall.", "town hall meeting all hands company quarterly update"],
+    ["Sales Kick-Off", "sales-kick-off", "corporate", "premium", "#101820", "#1E3040", "#E8EEF4", "#F7FAFC", "#F0A030", "star", 82, "2026-12-23", "A golden rocket and orange stage lights for the annual sales kick-off.", "sales kick-off sko annual sales meet targets team"],
+    ["Office Festive Celebration", "office-festive-celebration", "corporate", "premium", "#2E0A1E", "#5A1636", "#FCE6D8", "#FFF4EC", "#E8B04A", "diya", 84, "2026-12-23", "Marigolds, diyas and fairy lights for a festive office party.", "office festive celebration diwali office party festival team"],
+    ["Moving Abroad", "moving-abroad", "farewell", "premium", "#EEF5FB", "#D8E6F3", "#1A2E44", "#2E5C8A", "#D89A4A", "plane", 82, "2026-12-23", "A globe and paper planes for a friend moving abroad.", "moving abroad farewell relocation travel new country"],
+    ["Farewell Neighbours", "farewell-neighbours", "farewell", "premium", "#FBF4EA", "#F1E2CC", "#43301E", "#A05A2E", "#6E8A4E", "leaves", 80, "2026-12-23", "A cosy cottage and autumn leaves to say goodbye to dear neighbours.", "farewell neighbours neighbors moving goodbye home"],
+    ["Happy Trails", "happy-trails", "farewell", "premium", "#1E2A1A", "#34482C", "#EEF0E2", "#F8FAF0", "#E0A24A", "leaves", 81, "2026-12-23", "A compass and pine branches for a send-off into the next adventure.", "happy trails farewell adventure journey compass"],
+    ["College Fashion Show", "college-fashion-show", "college-events", "premium", "#1A0E1E", "#3A1A40", "#F6E8F4", "#FFF6FC", "#E0A0C8", "sparkle", 84, "2026-12-23", "Pink spotlights and a runway for the college fashion show.", "college fashion show runway ramp walk fest"],
+    ["Ethnic Day", "ethnic-day", "college-events", "premium", "#3A1208", "#6E2410", "#FBE8CC", "#FFF4E0", "#E8B04A", "floral", 83, "2026-12-23", "Marigolds, silk and brass bells for ethnic day on campus.", "ethnic day traditional day college saree kurta campus"],
+    ["Startup Pitch Day", "startup-pitch-day", "college-events", "premium", "#F3F7FB", "#DFE8F2", "#182434", "#2A62C8", "#F0A030", "sparkle", 82, "2026-12-23", "A light bulb and a rocket for a student startup pitch day.", "startup pitch day entrepreneurship innovation college ideas"]
   ];
 
   /* The tier column still sits in TEMPLATE_ROWS[3] so the rows keep their
@@ -965,17 +994,23 @@
       added: r[11],
       blurb: r[12],
       // Every wedding and reception card is a live-preview screenshot (generate-card-thumbs.js).
-      image: 'images/templates/' + r[1] + (RENDERED_THUMBS[r[1]] || r[2] === 'wedding' || r[2] === 'reception' || r[2] === 'birthday' || r[2] === 'baby-shower' || r[2] === 'house-warming' || r[2] === 'anniversary' || r[2] === 'naming-ceremony' || JPG_CATEGORIES[r[2]] ? '.jpg' : '.svg'),
+      image: 'images/templates/' + r[1] + (RENDERED_THUMBS[r[1]] || r[2] === 'wedding' || r[2] === 'reception' || r[2] === 'birthday' || r[2] === 'baby-shower' || r[2] === 'house-warming' || r[2] === 'anniversary' || r[2] === 'naming-ceremony' || JPG_CATEGORIES[r[2]] ? '.webp' : '.svg'),
       // Every design ships with every feature — nothing is held back per card.
       features: FEATURES_ALL,
       keywords: [r[0], cat ? cat.label : '', r[9], r[13] || ''].join(' ').toLowerCase()
     };
   });
 
+  /* Removed from the catalogue (user 2026-12-12): kept only in ALL_TEMPLATES so the design
+     engine still sees them in order and every other card keeps its design. */
+  var RETIRED = { 'bride-and-bride': 1, 'groom-and-groom': 1 };
+  var ALL_TEMPLATES = TEMPLATES;
+  TEMPLATES = ALL_TEMPLATES.filter(function (t) { return !RETIRED[t.slug]; });
+
   /* The Redesigned Collection (js/redesign-collection.js, rd-* ids) is kept
      out of TEMPLATES but its 100 wedding cards are counted in what is shown.
      Set this to 0 together with ENABLED = false in that file. */
-  var REDESIGNED = { wedding: 100 };
+  var REDESIGNED = {}; // collection hidden 2026-12-09 (was { wedding: 100 })
 
   // Count per category, derived rather than hard-coded so it can never drift.
   CATEGORIES.forEach(function (cat) {
@@ -993,6 +1028,7 @@
   IH.data = {
     categories: CATEGORIES,
     templates: TEMPLATES,
+    allTemplates: ALL_TEMPLATES,   // catalogue + retired cards, for the design engine only
 
     fetchCategories: function () { return Promise.resolve(CATEGORIES.slice()); },
     fetchTemplates: function () { return Promise.resolve(TEMPLATES.slice()); },
@@ -1057,45 +1093,45 @@
 
   var AI_BACKGROUND_MANIFEST = {
     "wedding": "images/generated-backgrounds/wedding/background.webp",
-    "engagement": "images/generated-backgrounds/engagement/background.png",
-    "reception": "images/generated-backgrounds/reception/background.png",
+    "engagement": "images/generated-backgrounds/engagement/background.webp",
+    "reception": "images/generated-backgrounds/reception/background.webp",
     "birthday": "images/generated-backgrounds/birthday/background.webp",
-    "baby-shower": "images/generated-backgrounds/baby-shower/background.png",
-    "naming-ceremony": "images/generated-backgrounds/naming-ceremony/background.png",
-    "house-warming": "images/generated-backgrounds/house-warming/background.png",
-    "anniversary": "images/generated-backgrounds/anniversary/background.png",
-    "graduation": "images/generated-backgrounds/graduation/background.png",
-    "retirement": "images/generated-backgrounds/retirement/background.png",
-    "farewell": "images/generated-backgrounds/farewell/background.png",
-    "corporate": "images/generated-backgrounds/corporate/background.png",
+    "baby-shower": "images/generated-backgrounds/baby-shower/background.webp",
+    "naming-ceremony": "images/generated-backgrounds/naming-ceremony/background.webp",
+    "house-warming": "images/generated-backgrounds/house-warming/background.webp",
+    "anniversary": "images/generated-backgrounds/anniversary/background.webp",
+    "graduation": "images/generated-backgrounds/graduation/background.webp",
+    "retirement": "images/generated-backgrounds/retirement/background.webp",
+    "farewell": "images/generated-backgrounds/farewell/background.webp",
+    "corporate": "images/generated-backgrounds/corporate/background.webp",
     "festival": "images/generated-backgrounds/festival/background.webp",
-    "school-events": "images/generated-backgrounds/school-events/background.png",
-    "college-events": "images/generated-backgrounds/college-events/background.png",
-    "party": "images/generated-backgrounds/party/background.png",
-    "community-events": "images/generated-backgrounds/community-events/background.png",
-    "other": "images/generated-backgrounds/other/background.png"
+    "school-events": "images/generated-backgrounds/school-events/background.webp",
+    "college-events": "images/generated-backgrounds/college-events/background.webp",
+    "party": "images/generated-backgrounds/party/background.webp",
+    "community-events": "images/generated-backgrounds/community-events/background.webp",
+    "other": "images/generated-backgrounds/other/background.webp"
   };
   IH.data.aiBackgroundManifest = AI_BACKGROUND_MANIFEST;
 
   var AI_ILLUSTRATION_MANIFEST = {
-    "wedding": "images/generated-backgrounds/wedding/illustration.png",
-    "engagement": "images/generated-backgrounds/engagement/illustration.png",
-    "reception": "images/generated-backgrounds/reception/illustration.png",
-    "birthday": "images/generated-backgrounds/birthday/illustration.png",
-    "baby-shower": "images/generated-backgrounds/baby-shower/illustration.png",
-    "naming-ceremony": "images/generated-backgrounds/naming-ceremony/illustration.png",
-    "house-warming": "images/generated-backgrounds/house-warming/illustration.png",
-    "anniversary": "images/generated-backgrounds/anniversary/illustration.png",
-    "graduation": "images/generated-backgrounds/graduation/illustration.png",
-    "retirement": "images/generated-backgrounds/retirement/illustration.png",
-    "farewell": "images/generated-backgrounds/farewell/illustration.png",
-    "corporate": "images/generated-backgrounds/corporate/illustration.png",
-    "festival": "images/generated-backgrounds/festival/illustration.png",
-    "school-events": "images/generated-backgrounds/school-events/illustration.png",
-    "college-events": "images/generated-backgrounds/college-events/illustration.png",
-    "party": "images/generated-backgrounds/party/illustration.png",
-    "community-events": "images/generated-backgrounds/community-events/illustration.png",
-    "other": "images/generated-backgrounds/other/illustration.png"
+    "wedding": "images/generated-backgrounds/wedding/illustration.webp",
+    "engagement": "images/generated-backgrounds/engagement/illustration.webp",
+    "reception": "images/generated-backgrounds/reception/illustration.webp",
+    "birthday": "images/generated-backgrounds/birthday/illustration.webp",
+    "baby-shower": "images/generated-backgrounds/baby-shower/illustration.webp",
+    "naming-ceremony": "images/generated-backgrounds/naming-ceremony/illustration.webp",
+    "house-warming": "images/generated-backgrounds/house-warming/illustration.webp",
+    "anniversary": "images/generated-backgrounds/anniversary/illustration.webp",
+    "graduation": "images/generated-backgrounds/graduation/illustration.webp",
+    "retirement": "images/generated-backgrounds/retirement/illustration.webp",
+    "farewell": "images/generated-backgrounds/farewell/illustration.webp",
+    "corporate": "images/generated-backgrounds/corporate/illustration.webp",
+    "festival": "images/generated-backgrounds/festival/illustration.webp",
+    "school-events": "images/generated-backgrounds/school-events/illustration.webp",
+    "college-events": "images/generated-backgrounds/college-events/illustration.webp",
+    "party": "images/generated-backgrounds/party/illustration.webp",
+    "community-events": "images/generated-backgrounds/community-events/illustration.webp",
+    "other": "images/generated-backgrounds/other/illustration.webp"
   };
   IH.data.aiIllustrationManifest = AI_ILLUSTRATION_MANIFEST;
 
@@ -1131,15 +1167,65 @@
       '</article>';
   }
 
+  /* Three of the category's best real designs, shown as a small fan of
+     cards over the category's soft background — so the tile previews what
+     "Browse <category>" actually opens, not an empty backdrop. */
+  /* Hand-picked showcase designs per category: [front, left, right]. Chosen
+     for the richest artwork and a mix of colours. A slug that no longer
+     exists is skipped and the most popular remaining design fills in. */
+  var CATEGORY_SHOWCASE = {
+    'wedding': ['tamil-thirumanam', 'telugu-pelli', 'midnight-gold-wedding'],
+    'festival': ['watercolor-diya-festival', 'diwali-lights', 'golden-eid-arch'],
+    'birthday': ['watercolor-balloons-birthday', 'golden-sparkle-birthday', 'kids-birthday'],
+    'reception': ['champagne-watercolor-reception', 'noir-gold-reception', 'traditional-celebration-reception'],
+    'engagement': ['watercolor-promise-engagement', 'starlit-velvet-engagement', 'marigold-roka'],
+    'anniversary': ['watercolor-roses-anniversary', 'golden-vines-anniversary', 'heritage-anniversary'],
+    'party': ['watercolor-confetti-party', 'disco-night-party', 'tropical-fiesta-party'],
+    'college-events': ['neon-fest-college', 'watercolor-campus-college', 'circuit-tech-college'],
+    'baby-shower': ['watercolor-clouds-shower', 'teddy-garden-shower', 'royal-heir'],
+    'naming-ceremony': ['golden-lotus-naming', 'starry-moon-naming', 'watercolor-cradle-naming'],
+    'house-warming': ['golden-toran-griha', 'watercolor-home-garden', 'shubh-griha-pravesh'],
+    'graduation': ['watercolor-laurel-graduation', 'navy-gold-convocation', 'maroon-scroll-graduation'],
+    'retirement': ['watercolor-sunset-retirement', 'golden-laurel-retirement', 'vintage-clock-retirement'],
+    'farewell': ['watercolor-paper-planes', 'starry-road-farewell', 'golden-toast-farewell'],
+    'corporate': ['navy-gold-gala-corporate', 'watercolor-skyline-corporate', 'emerald-geometric-corporate'],
+    'school-events': ['watercolor-crayons-school', 'chalkboard-school-event', 'sports-pennant-school'],
+    'community-events': ['watercolor-neighbourhood', 'green-earth-community', 'marigold-cultural-community'],
+    'wishes': ['raksha-bandhan', 'valentine-roses', 'mothers-day']
+  };
+
+  function categoryFanHTML(cat) {
+    var inCat = TEMPLATES.filter(function (t) { return t.category === cat.slug; });
+    var top = (CATEGORY_SHOWCASE[cat.slug] || []).map(function (slug) {
+      return inCat.filter(function (t) { return t.slug === slug; })[0];
+    }).filter(Boolean);
+    inCat.sort(function (a, b) { return b.popularity - a.popularity; }).forEach(function (t) {
+      if (top.length < 3 && top.indexOf(t) === -1) top.push(t);
+    });
+    if (!top.length) return '';
+    // First pick in the centre (front), the other two either side.
+    var order = top.length === 3 ? [top[1], top[0], top[2]] : top;
+    var pos = top.length === 3 ? ['l', 'c', 'r'] : (top.length === 2 ? ['l', 'r'] : ['c']);
+    return '<div class="category-fan" aria-hidden="true">' +
+      order.map(function (t, i) {
+        return '<img class="category-fan__card category-fan__card--' + pos[i] + '" src="' + escapeHtml(t.image) +
+          '" width="840" height="1122" loading="lazy" decoding="async" alt="">';
+      }).join('') +
+    '</div>';
+  }
+
   function categoryCardHTML(cat) {
     var countVal = cat.displayCount !== undefined ? cat.displayCount : cat.count;
     var bgImage = AI_BACKGROUND_MANIFEST[cat.slug] || cat.image;
+    var fan = categoryFanHTML(cat);
     return '' +
       '<article class="category-card" data-reveal="zoom">' +
-        '<div class="category-card__media">' +
+        '<div class="category-card__media' + (fan ? ' category-card__media--fan' : '') + '">' +
           '<img src="' + escapeHtml(bgImage) + '" width="640" height="440" loading="lazy" decoding="async" ' +
                'alt="' + escapeHtml(cat.label) + ' invitation designs" ' +
+               (fan ? 'class="category-card__backdrop" ' : '') +
                'onerror="this.onerror=null;this.src=\'' + escapeHtml(cat.image) + '\';">' +
+          fan +
           '<span class="category-card__count">' + countVal + ' template' + (countVal === 1 ? '' : 's') + '</span>' +
         '</div>' +
         '<div class="category-card__body">' +
@@ -1224,12 +1310,60 @@
         }
       });
 
+      /* Wedding's "Most popular" grid follows its themed rows (Royal first). */
+      /* Housewarming and Anniversary too, with their own hand-placed rows. */
+      if (state.sort === 'popular' && (state.category === 'wedding' || (IH.featuredDesigns && IH.featuredDesigns[state.category])) && IH.templateGroups) {
+        var wg = IH.templateGroups(state.category, list);
+        if (wg) list = [].concat.apply([], wg.map(function (g) { return g.items; }));
+        /* …opening with the hand-picked standout designs (js/template-groups.js). */
+        var feat = (IH.featuredDesigns && IH.featuredDesigns[state.category]) || (state.category === 'wedding' && IH.weddingFeatured) || [];
+        if (feat.length) list = list.filter(function (t) { return feat.indexOf(t.slug) >= 0; })
+          .sort(function (a, b) { return feat.indexOf(a.slug) - feat.indexOf(b.slug); })
+          .concat(list.filter(function (t) { return feat.indexOf(t.slug) < 0; }));
+      }
+
       return list;
+    }
+
+    /* One event chosen: after the usual two-row grid of all its designs,
+       the same designs again as themed rows that scroll sideways
+       (js/template-groups.js); Wedding too, with its own hand-placed rows. */
+    var groupsBox = null;
+    var groupsSection = null;
+    function groupedView(list) {
+      if (state.category === 'all' || !list.length || !IH.templateGroups) return null;
+      return IH.templateGroups(state.category, list);
+    }
+    function paintGroups(groups) {
+      /* Its own section after the gallery's, built like the Redesigned
+         Collection's: the same container width (side margins) and spacing. */
+      if (!groupsBox) {
+        var anchor = grid.closest('section') || grid.parentNode;
+        groupsSection = document.createElement('section');
+        groupsSection.className = 'section section--tight tpl-groups-section';
+        groupsSection.innerHTML = '<div class="container container--wide"><div class="tpl-groups" data-template-groups></div></div>';
+        anchor.parentNode.insertBefore(groupsSection, anchor.nextSibling);
+        groupsBox = groupsSection.querySelector('[data-template-groups]');
+      }
+      groupsSection.hidden = !groups;
+      groupsBox.hidden = !groups;
+      if (!groups) { groupsBox.innerHTML = ''; return; }
+      var n = 0;
+      groupsBox.innerHTML = groups.map(function (g) {
+        return '<h3 class="tpl-groups__title">' + dom.escapeHtml(g.label) +
+            ' <span class="muted">(' + g.items.length + ')</span></h3>' +
+          '<div class="template-grid rail rail--single" role="group" tabindex="0" aria-label="' +
+            dom.escapeHtml(g.label) + ' — scroll sideways to see more">' +
+          g.items.map(function (t) { return templateCardHTML(t, n++ < 4).replace(' data-reveal="zoom"', ''); }).join('') +
+          '</div>';
+      }).join('');
     }
 
     function paint() {
       var list = apply();
+      var groups = groupedView(list);
       var visible = list.slice(0, state.shown);
+      paintGroups(groups);
 
       if (!list.length) {
         grid.innerHTML =
@@ -1251,7 +1385,8 @@
           ? (state.category === 'all' ? DISPLAY_TOTAL - TEMPLATES.length : (catMeta ? catMeta.redesigned : 0)) : 0;
         countOut.innerHTML = list.length
           ? 'Showing <strong>' + visible.length + '</strong> of <strong>' + list.length + '</strong> template' + (list.length === 1 ? '' : 's') +
-            (rdBelow ? ' · plus <strong>' + rdBelow + '</strong> redesigned below' : '')
+            (rdBelow ? ' · plus <strong>' + rdBelow + '</strong> redesigned below' : '') +
+            (groups ? ' · sorted by theme below' : '')
           : 'No results';
       }
 

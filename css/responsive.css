@@ -29,7 +29,23 @@
    <= 1100px — collapse the desktop nav into the drawer
    -------------------------------------------------------------------------- */
 
+/* Tablets in landscape (touch screens up to iPad Pro width) get the same
+   compact Create-page stepper; mouse-driven laptops keep the full labels. */
+@media (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .stepper { padding: var(--space-3); gap: 4px; }
+  .step { flex: 0 0 auto; }
+  .step__text { display: none; }
+  .step.is-active .step__text { display: block; }
+}
+
 @media (max-width: 1100px) {
+  /* Create page stepper: compact (numbers + active step label only) on
+     tablets too — seven full labels do not fit below the desktop layout. */
+  .stepper { padding: var(--space-3); gap: 4px; }
+  .step { flex: 0 0 auto; }
+  .step__text { display: none; }
+  .step.is-active .step__text { display: block; }
+
   .nav__toggle { display: inline-flex; }
 
   /* THE reason the drawer was one item tall.
@@ -145,6 +161,9 @@
 
   .hero__inner { grid-template-columns: 1fr; gap: var(--space-7); text-align: center; }
   .hero__sub { margin-inline: auto; }
+  .hero__title .script { margin-inline: auto; }
+  .hero__title .script::after { left: 19%; }
+  .hero__title .script::before { left: 50%; }
   .hero__cta, .hero__ticker, .hero__stats { justify-content: center; }
   .hero__stats { border-top: none; padding-top: 0; }
   .hero__visual { min-height: 560px; order: -1; }
@@ -217,10 +236,6 @@
   .hero__float--3 { left: 0; bottom: 12%; }
   .hero__float--4 { right: 0; }
 
-  .stepper { padding: var(--space-3); gap: 4px; }
-  .step { flex: 0 0 auto; }
-  .step__text { display: none; }
-  .step.is-active .step__text { display: block; }
 
   .wizard-nav { flex-direction: column-reverse; align-items: stretch; }
   .wizard-nav .btn { width: 100%; }
@@ -447,4 +462,92 @@
   .btn--primary { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .template-card__overlay { background: Canvas; }
   .fav-btn[aria-pressed="true"] svg { fill: Highlight; }
+}
+
+/* Create page, every screen size (user 2026-12-06: "like the mobile view"):
+   the preview options sit in one menu bar. View tabs (Card / Host Page /
+   Motion Invite) form a pill switch, the Phone / Desktop icons a second one
+   (Motion Invite only), then a divider and the three "Open … ↗" links; the
+   bar scrolls sideways when it is wider than the column. !important beats
+   the inline button styles. */
+@media all {
+  .create-preview { min-width: 0; max-width: 100%; }
+  .create-preview .preview-toolbar {
+    max-width: 100%;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start;
+    gap: 8px !important;
+    padding: 8px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  /* The system scrollbar is hidden: overlay scrollbars (Windows 11 Chrome/
+     Edge, macOS) fade out after a moment, so the bar looked cut off. The
+     page draws its own always-visible bar below (.toolbar-scroll, create.js
+     initToolbarScroll). Trackpad / shift-wheel / touch scrolling still work. */
+  .create-preview .preview-toolbar { scrollbar-width: none; }
+  .create-preview .preview-toolbar::-webkit-scrollbar { display: none; }
+  .create-preview .preview-toolbar.has-scroll { padding-bottom: 18px; }
+  .create-preview .preview-toolbar.is-end { -webkit-mask-image: none; mask-image: none; } /* no fade once nothing is left to the right */
+  .create-preview .toolbar-scroll {
+    position: relative;
+    z-index: 1;
+    height: 6px;
+    margin: -12px 14px 6px;
+    border-radius: var(--r-pill);
+    background: var(--border);
+    cursor: pointer;
+    touch-action: none;
+  }
+  .create-preview .toolbar-scroll[hidden] { display: none; }
+  .create-preview .toolbar-scroll__thumb {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    width: 40px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--primary) 60%, var(--fg-faint));
+    cursor: grab;
+    transition: background-color var(--t-base) var(--ease);
+  }
+  .create-preview .toolbar-scroll:hover .toolbar-scroll__thumb,
+  .create-preview .toolbar-scroll.is-dragging .toolbar-scroll__thumb { background: var(--primary); }
+  .create-preview .toolbar-scroll.is-dragging .toolbar-scroll__thumb { cursor: grabbing; }
+  .create-preview .preview-toolbar__label { display: none; }
+  .create-preview .view-switch,
+  .create-preview .preview-open-links { flex: 0 0 auto; flex-wrap: nowrap !important; align-items: center; }
+  .create-preview .view-switch {
+    gap: 2px !important;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+  }
+  .create-preview .preview-toolbar .btn {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px !important;
+    border-radius: var(--r-pill) !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap;
+  }
+  .create-preview .view-switch .btn.is-active {
+    background: var(--grad-brand);
+    border-color: transparent;
+    color: var(--on-primary);
+  }
+  /* The screen-size switch is secondary to the view tabs: a soft tint, not the brand fill. */
+  .create-preview .motion-device-switch .btn { padding: 0 11px !important; }
+  .create-preview .motion-device-switch .btn.is-active {
+    background: color-mix(in srgb, var(--primary) 14%, transparent);
+    color: var(--primary);
+  }
+  .create-preview .motion-device-switch[hidden] { display: none; }
+  .create-preview .preview-open-links {
+    gap: 2px !important;
+    padding: 0 28px 0 8px;   /* right padding clears the edge fade at the end */
+    border-left: 1px solid var(--border);
+  }
 }

@@ -143,24 +143,32 @@ a verified ₹99 payment — the client's `hostingPaid` flag alone is not truste
 
 ## Where hosted invitations live
 
-Every published invitation is committed to the repository under `invitation_card/`
+Every published invitation is committed to the repository under `invite/`
 and served from there by `api/invite` (via the `vercel.json` rewrites):
 
 ```
-invitation_card/
+invite/
 ├── index.json                  the hosted-invitation registry
-├── rahul-priya-a8f42c.html     the page — <slug>-<unique-id>.html
-├── main_image/…_image.jpg      media sits beside the page
+├── rahul-priya-a8f42c.html     Motion Invite (templates that have one) — <slug>-<unique-id>.html
+├── card/rahul-priya-a8f42c.html    the card
+├── cards/rahul-priya-a8f42c.html   the host page
+├── main_image/…_image.jpg      media, shared by all three pages
 ├── background_image/…_background.jpg
-├── sample_images/…
+├── photos/…                    gallery photos
 └── background_music/…_music.mp3
 ```
+
+Invitations published before this layout sit in `invitation_card/` (host page at
+the top, card in `invitations/`, its own `index.json`); they are still served and
+expire on their normal date.
 
 The public URL is generated once, in `api/publish.js`, and returned to the
 browser as `publicUrl`:
 
 ```
-https://<domain>/invitation_card/rahul-priya-a8f42c.html
+https://<domain>/invite/card/rahul-priya-a8f42c.html     (card, the default)
+https://<domain>/invite/cards/rahul-priya-a8f42c.html    (host page)
+https://<domain>/invite/rahul-priya-a8f42c.html          (Motion Invite)
 ```
 
 The domain is the request's own host on Vercel (a custom domain if one is
@@ -176,5 +184,5 @@ repository) records hosted invitations.
 | | Where it lives | Works on | Photos | Link preview |
 |---|---|---|---|---|
 | Link (`i.html#…`) | the URL itself | anywhere | no | no |
-| **Publish it now** | `invitation_card/<name>-<id>.html` | Vercel only | yes | yes |
+| **Publish it now** | `invite/…/<name>-<id>.html` | Vercel only | yes | yes |
 | Download page folder | `invitation_card/<Names>/<Date>/` | anywhere, after you push | yes | yes |

@@ -13,6 +13,7 @@
    Usage: node scripts/generate-engagement-decor.js [slug ...] [--force=piece,...] */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const { saveWebp, saveWebpPhoto } = require('./save-webp');
 const { generate } = require('../redesign-100/work/flux');
 /* --set=reception (etc.) uses scripts/<set>-briefs.js and images/<set>/. */
 const SET = (process.argv.find(a => a.startsWith('--set=')) || '--set=engagement').slice(6);
@@ -56,7 +57,7 @@ const { keyFree } = require('./key-free');
       const piece = key.split('/')[1].replace('.png', '');
       const k = await page.evaluate(keyFree, ['data:image/png;base64,' + fs.readFileSync(path.join(ROOT, rec.raw)).toString('base64'), piece === 'crest' ? 0.03 : 0.06]);
       if (!k.png) { console.log('rekey FAIL', key); continue; }
-      fs.writeFileSync(path.join(OUT, key), Buffer.from(k.png.split(',')[1], 'base64'));
+      saveWebp(path.join(OUT, key), k.png);
       console.log('rekeyed', key);
     }
     await b.close(); return;
@@ -66,19 +67,19 @@ const { keyFree } = require('./key-free');
     const style = B.STYLES[slug];
     const flora = brief[1] + (style === 'luxury' ? ', with gold-dipped leaves and fine gold accents' : '');
     // The venue photo (a full scene, no keying) when the card has none yet.
-    const venueDest = path.join(OUT, slug, 'venue.jpg');
+    const venueDest = path.join(OUT, slug, 'venue.webp');
     if (!fs.existsSync(venueDest) && brief[2]) {
       const seed = seedOf(slug + 'venue' + text0(brief[2]), 0), raw = path.join(RAW, slug + '__venue__' + seed + '.png');
       const text = 'Wide photograph of ' + brief[2] + ', celebration venue decor, no people, warm inviting light, ' + REAL;
       if (!fs.existsSync(raw)) { const out = await generate({ prefix: 'ENG_' + slug, w: 1152, h: 864, seed, text }); fs.copyFileSync(out, raw); try { fs.unlinkSync(out); } catch (e) {} }
       const jpg = await page.evaluate(async s => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/jpeg', 0.88); }, 'data:image/png;base64,' + fs.readFileSync(raw).toString('base64'));
       fs.mkdirSync(path.dirname(venueDest), { recursive: true });
-      fs.writeFileSync(venueDest, Buffer.from(jpg.split(',')[1], 'base64'));
-      log[slug + '/venue.jpg'] = { model: 'flux-2-klein-4b.safetensors', seed, prompt: text, raw: path.relative(ROOT, raw).split(path.sep).join('/') };
-      save(); console.log('ok', slug + '/venue.jpg');
+      saveWebpPhoto(venueDest, jpg);
+      log[slug + '/venue.webp'] = { model: 'flux-2-klein-4b.safetensors', seed, prompt: text, raw: path.relative(ROOT, raw).split(path.sep).join('/') };
+      save(); console.log('ok', slug + '/venue.webp');
     }
     for (const piece of STYLE_PIECES[style].concat(B.EXTRA || ['crest', 'sprig'])) {
-      const key = slug + '/' + piece + '.png', dest = path.join(OUT, slug, piece + '.png');
+      const key = slug + '/' + piece + '.png', dest = path.join(OUT, slug, piece + '.webp'); // manifest keeps its .png names; the file is WebP (2026-12-13)
       const rec = log[key];
       if (rec && rec.free && fs.existsSync(dest) && !force.includes(piece)) continue;
       const cfg = PIECES[piece];
@@ -96,7 +97,7 @@ const { keyFree } = require('./key-free');
         const k = await page.evaluate(keyFree, ['data:image/png;base64,' + fs.readFileSync(raw).toString('base64'), piece === 'crest' ? 0.03 : 0.06]);
         if (!k.ok) { console.log('retry', key, JSON.stringify({ coverage: k.coverage, touch: k.touch, bgOk: k.bgOk })); continue; }
         fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, Buffer.from(k.png.split(',')[1], 'base64'));
+        saveWebp(dest, k.png);
         log[key] = { model: 'flux-2-klein-4b.safetensors', seed: old ? rec.seed : seed, prompt: old ? rec.prompt : text,
           raw: path.relative(ROOT, raw).split(path.sep).join('/'), coverage: k.coverage, edgeTouch: k.touch, free: true, style };
         save(); console.log('ok', key, old ? '(re-keyed)' : '');

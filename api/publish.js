@@ -1,14 +1,16 @@
 /* ====================================================================
    api/publish.js — POST an invitation, get back its public address
 
-   Publishes an invitation page and its assets into invitation_card/ through
+   Publishes an invitation's pages and assets into invite/ through
    the GitHub API, then verifies the committed file reads back before a
    URL is ever returned.
 
    The public URL is generated once, here, and returned to the browser as
    publicUrl. Nothing in the browser builds it for the hosted route:
 
-       https://<domain>/invitation_card/<slug>-<id>.html
+       https://<domain>/invite/cards/<slug>-<id>.html   (host page)
+       https://<domain>/invite/card/<slug>-<id>.html    (card)
+       https://<domain>/invite/<slug>-<id>.html         (Motion Invite)
 
    A ₹99 Razorpay payment must be verified before anything is hosted. The
    browser already verifies it against api/verify and sends the Razorpay
@@ -26,7 +28,16 @@ const github = require('./_github');
 const paymentGate = require('./_payment').gate;
 const expiry = require('./_expiry');
 
-const FOLDER = 'invitation_card';
+/* Paid invitations live in invite/ (short links for guests):
+     invite/<name>.html          Motion Invite (templates that have one)
+     invite/card/<name>.html     Card
+     invite/cards/<name>.html    Host Page
+     invite/main_image/, photos/, background_image/, background_music/
+   Pages published before this sit in invitation_card/ and keep working
+   (api/invite serves both; api/cleanup expires both). */
+const FOLDER = 'invite';
+const CARD_DIR = 'card';
+const HOST_DIR = 'cards';
 const INDEX = FOLDER + '/index.json';
 const MAIN_DIR = 'main_image';
 const MUSIC_DIR = 'background_music';
@@ -274,15 +285,24 @@ module.exports = async function handler(req, res) {
     );
 
     const file = slug + '-' + id + '.html';
-    const path = FOLDER + '/' + file;
+    const path = FOLDER + '/' + HOST_DIR + '/' + file;
     const hostUrl = root + path;
     /* The link the customer gets (email, success screen) is the page they
-       previewed: the card (the editor's default view) or the host page. */
-    const cardUrl =
-      root + FOLDER + '/' + IH.exportPage.CARD_DIR + '/' + file;
+       previewed: the card (the editor's default view), the host page or
+       the Motion Invite. */
+    const cardPath = FOLDER + '/' + CARD_DIR + '/' + file;
+    const cardUrl = root + cardPath;
+    /* Motion Invite (animated page), for the templates that have one;
+       at the top of invite/, the shortest link. */
+    const hasMotion = !!(IH.exportPage.motionSupported &&
+      IH.exportPage.motionSupported(state));
+    const motionPath = FOLDER + '/' + file;
+    const motionUrl = hasMotion ? root + motionPath : '';
     const publicUrl = state.previewMode === 'host'
       ? hostUrl
-      : cardUrl;
+      : state.previewMode === 'motion' && hasMotion
+        ? motionUrl
+        : cardUrl;
 
     const split =
       IH.exportPage.extractAssets(
@@ -348,9 +368,10 @@ module.exports = async function handler(req, res) {
 
     const html =
       IH.exportPage.buildHtml(
-        split.state,
+        IH.exportPage.cardAssetState(split.state),
         {
-          up: '../',
+          /* invite/cards/ is one folder below the media, as the card is. */
+          up: '../../',
 
           // Paid (the gate above passed): the page gets the download button.
           download: true,
@@ -379,11 +400,9 @@ module.exports = async function handler(req, res) {
             .toString('base64')
       },
 
-      /* The card page, with its own download button, under
-         invitation_card/invitations/ beside the host page. */
+      /* The card page, with its own download button, in invite/card/. */
       {
-        path:
-          FOLDER + '/' + IH.exportPage.CARD_DIR + '/' + file,
+        path: cardPath,
 
         content:
           Buffer
@@ -412,6 +431,25 @@ module.exports = async function handler(req, res) {
             .toString('base64')
       }
     ];
+
+    /* At the top of invite/, beside the media folders, so its asset
+       paths need no nesting; the site's css/js are one folder up. */
+    if (hasMotion) {
+      files.push({
+        path: motionPath,
+        content: Buffer.from(
+          IH.exportPage.buildMotionHtml(
+            split.state,
+            {
+              up: '../',
+              canonical: motionUrl,
+              image: mainPhoto ? root + FOLDER + '/' + mainPhoto.path : ''
+            }
+          ),
+          'utf8'
+        ).toString('base64')
+      });
+    }
 
     split.assets
       .concat(
@@ -530,6 +568,7 @@ module.exports = async function handler(req, res) {
             /* The host page; send-email adds its card page beside it, so
                the mail always carries both, whichever view was previewed. */
             invitationUrl: hostUrl,
+            motionUrl: motionUrl,
             invitationName: invitationName,
             customerName: customerName,
             expiresAt: expiresAt,
@@ -592,6 +631,13 @@ module.exports = async function handler(req, res) {
       filename: file,
 
       publicUrl: publicUrl,
+
+      /* All three pages, so the success screen can list every link. */
+      hostUrl: hostUrl,
+
+      cardUrl: cardUrl,
+
+      motionUrl: motionUrl,
 
       path: path,
 

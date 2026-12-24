@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const comfy = require('./tools/ai-background/comfy');
+const { saveWebpPhoto } = require('./scripts/save-webp');
 
 const PROMPT = "Create an ultra-realistic professional architectural photograph of a luxurious Indian wedding venue, a grand traditional Indian wedding palace or premium wedding mahal in Chennai, Tamil Nadu. Show a magnificent palace entrance with detailed traditional Indian architecture, elegant carved pillars, a beautiful grand entrance, warm golden architectural lighting, tasteful floral decorations, landscaped gardens, and a welcoming wedding atmosphere. Capture the venue during golden hour transitioning into early evening, with realistic shadows, natural colors, intricate architectural details, and professional high-end wedding photography quality. Wide horizontal composition, straight architectural perspective, realistic photography, cinematic but natural lighting, premium luxury wedding venue, exceptionally detailed and photorealistic.";
 
@@ -44,8 +45,8 @@ async function run() {
       fs.mkdirSync(outDir, { recursive: true });
     }
 
-    const outPath = path.join(outDir, 'venue-default.jpg');
-    fs.writeFileSync(outPath, buffer);
+    const outPath = path.join(outDir, 'venue-default.webp');
+    saveWebpPhoto(outPath, buffer); // WebP q85 (2026-12-16)
     console.log('Success! Saved default venue image to:', outPath);
   } catch (err) {
     console.error('Generation failed:', err);

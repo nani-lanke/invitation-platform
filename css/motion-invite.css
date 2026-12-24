@@ -1,0 +1,2285 @@
+/* ==========================================================================
+   Motion Invite (motion.html + js/motion-invite.js)
+   First design: Tamil Thirumanam — maroon Kanchipuram silk, gold zari.
+   Motion rules: transform/opacity (plus clip-path for the venue photo),
+   reveals fire once, everything gentler under prefers-reduced-motion.
+   ========================================================================== */
+
+@font-face{font-family:InvDigits;src:url('../fonts/dm-sans-digits.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+30-39}
+@font-face{font-family:InvLower;src:url('../fonts/marcellus-latin.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+61-7A,U+DF-F6,U+F8-FF}
+
+:root {
+  /* Same curve as --ease-out in css/style.css; in-out for on-screen movement. */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --mi-maroon: #7A1428;
+  --mi-maroon-deep: #4A0915;
+  --mi-night: #22040A;
+  --mi-gold: #E6BE62;
+  --mi-gold-deep: #B8862F;
+  --mi-ivory: #FBF1DC;
+  --mi-ink: #F6E7C8;
+  /* Theme colours: these defaults are Tamil Thirumanam's. Other cards set
+     them on <html> from their own palette (js/motion-invite.js applyTheme). */
+  --mi-maroon-mid: #6E1224;
+  --mi-maroon-mid2: #6A1022;
+  --mi-deep: #3a0811;
+  --mi-on-gold: #3B0710;
+  --mi-gold-lt: #F3D58A;
+  --mi-gold-hi: #FFF0B8;
+  --mi-bronze: #8A5A1C;
+  --mi-ivory-hi: #FFF8E8;
+  --mi-shade: #2A0610;
+  --mi-env-glow: #5A0F1E;
+  --mi-shade2: #2A050C;
+  --mi-shade3: #3A0610;
+  --mi-flap: #5B0D1D;
+  --mi-sheet-end: #3E0812;
+  --mi-night-rgb: 34, 4, 10;
+  --mi-deep-rgb: 58, 8, 18;
+  --mi-maroon-rgb: 122, 20, 40;
+  --mi-gold-rgb: 230, 190, 98;
+  --mi-gold-lt-rgb: 243, 213, 138;
+  --mi-col: 460px;
+  --mi-serif: InvDigits, 'Cormorant Garamond', Georgia, serif;
+  --mi-caps: InvDigits, InvLower, 'Cinzel', Georgia, serif;
+  --mi-script: 'Great Vibes', cursive;
+  --mi-sans: InvDigits, 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html.mi-locked, html.mi-locked body { overflow: hidden; }
+body.mi-body {
+  margin: 0;
+  background: radial-gradient(120% 80% at 50% 0%, var(--mi-deep), var(--mi-night) 70%);
+  color: var(--mi-ink);
+  font-family: var(--mi-serif);
+  -webkit-font-smoothing: antialiased;
+}
+.mi-loading { text-align: center; padding: 30vh 20px; font-family: var(--mi-sans); color: var(--mi-gold); }
+img { max-width: 100%; }
+
+/* ---------- page column: silk + zari borders ---------- */
+.mi-page {
+  position: relative;
+  width: min(100%, var(--mi-col));
+  margin: 0 auto;
+  overflow: hidden; overflow: clip; /* clip, not hidden: hidden made .mi-page a scroll box, so the screens never snapped to the window (user 2026-12-19: a swipe left page 1's foot above Save the Date) */
+  background:
+    radial-gradient(130% 40% at 50% 0%, rgba(255, 190, 120, .16), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 214, 140, .045) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgba(255, 214, 140, .045) 0 1px, transparent 1px 12px),
+    linear-gradient(180deg, var(--mi-maroon) 0%, var(--mi-maroon-mid2) 45%, var(--mi-maroon-deep) 100%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, .55);
+}
+.mi-page::before, .mi-page::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; width: 12px; z-index: 3; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(var(--mi-maroon-rgb), .55) 10px 12px),
+    linear-gradient(90deg, var(--mi-gold-deep), var(--mi-gold) 45%, var(--mi-gold-hi) 55%, var(--mi-gold-deep));
+}
+.mi-page::before { left: 0; }
+.mi-page::after { right: 0; }
+
+.mi-s { position: relative; padding: 44px 34px; text-align: center; }
+.mi-heading, .mi-closing__script, .mi-lead, .mi-message, .mi-venue__name { text-wrap: balance; }
+.mi-venue__label { margin: 0 0 6px; font-family: var(--mi-sans); font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--mi-ivory); opacity: .85; }
+.mi-venue__when { margin: 0 0 6px; font-size: 16px; font-style: italic; }
+
+/* ---------- scroll reveal (one entrance per section) ---------- */
+.mi-r {
+  opacity: 0;
+  transform: translateY(var(--y, 18px));
+  transition: opacity 700ms var(--ease-out) var(--d, 0ms), transform 900ms var(--ease-out) var(--d, 0ms);
+}
+.mi-r--fade { --y: 0px; }
+.is-in .mi-r { opacity: 1; transform: none; }
+.mi-r--clip { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round 200px 200px 14px 14px); transition: clip-path 1000ms var(--ease-in-out) var(--d, 0ms); }
+.is-in .mi-r--clip { clip-path: inset(0 0 0 0 round 200px 200px 14px 14px); }
+
+/* ---------- hero entrance (played when the doors open) ---------- */
+.mi-h {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 700ms var(--ease-out) var(--d, 0ms), transform 900ms var(--ease-out) var(--d, 0ms);
+}
+.mi-h--lead { transform: translateY(24px) scale(.97); transition-duration: 900ms, 1100ms; }
+.mi-h--fade { transform: none; }
+.mi-hero.is-in .mi-h { opacity: 1; transform: none; }
+
+/* ---------- hero ---------- */
+.mi-hero {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  /* --lamp: the oil lamp width, by screen width AND height; the lamp is ~1.73x as tall
+     as wide, so the bottom padding always clears it. */
+  --lamp: min(18vw, 83px, 20vh);
+  padding: 120px 30px calc(var(--lamp) * 1.73 + 56px);
+}
+.mi-hero__toran { position: absolute; top: -4px; left: -3%; width: 106%; z-index: 2; pointer-events: none; }
+.mi-hero__bells { position: absolute; top: 18px; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.mi-bell { position: absolute; top: 0; width: 24%; transform-origin: 50% 0; animation: mi-sway 4.6s ease-in-out infinite; }
+.mi-bell--left { left: 8%; }
+.mi-bell--right { right: 8%; animation-delay: -2.1s; }
+@keyframes mi-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.mi-hero__inner { position: relative; z-index: 2; }
+.mi-crest { display: block; width: 74px; margin: 0 auto 10px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .4)); }
+.mi-greeting { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; font-family: 'Noto Serif Tamil', serif; font-size: 13px; font-weight: 600; color: var(--mi-gold); }
+.mi-kicker { margin: 0; font-family: var(--mi-caps); font-size: 13px; letter-spacing: .28em; color: var(--mi-gold); }
+.mi-kicker-sub { margin: 6px 0 0; font-style: italic; font-size: 16px; color: var(--mi-ink); opacity: .9; }
+.mi-names { margin: 18px 0 14px; display: flex; flex-direction: column; align-items: center; font-weight: 400; }
+.mi-name {
+  display: block;
+  font-family: var(--mi-caps); font-weight: 700;
+  font-size: clamp(32px, 10vw, 46px); line-height: 1.08; letter-spacing: .04em;
+  /* Fit the name to its own width: ~0.8em per letter (Cinzel caps), never below 22px. */
+  font-size: max(22px, min(46px, 10vw, calc(100cqi / (var(--len, 8) * .8))));
+  background: linear-gradient(100deg, var(--mi-gold-deep) 20%, var(--mi-gold-hi) 50%, var(--mi-gold) 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.mi-amp { font-family: var(--mi-script); font-size: 46px; line-height: 1; color: var(--mi-ivory); margin: 4px 0; }
+.mi-tagline { margin: 6px 0 0; font-size: 17px; font-style: italic; color: var(--mi-ink); }
+/* Wishes: the person the wish is for, a clear script line under the greeting (user 2026-12-24). */
+.mi-wish-for { margin: 4px 0 2px; font-family: var(--mi-script); font-size: 34px; line-height: 1.2; color: var(--mi-gold); text-wrap: balance; }
+/* Wishes, screen 2 (user 2026-12-24): the host page's "A Wish For You" - a framed wish with the photo in a gold ring. */
+.mi-wishcard .mi-heading { margin-bottom: 18px; }
+.mi-wishcard__panel { position: relative; width: min(100%, 560px); margin: 0 auto; padding: 30px 22px 26px; border: 1px solid rgba(var(--mi-gold-rgb), .55); background: rgba(var(--mi-maroon-rgb), .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.mi-wishcard__corner { position: absolute; width: 38px; height: 38px; border: 0 solid var(--mi-gold); pointer-events: none; }
+.mi-wishcard__corner--tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
+.mi-wishcard__corner--tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; }
+.mi-wishcard__corner--bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; }
+.mi-wishcard__corner--br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
+.mi-wishcard__photo { display: block; width: 132px; height: 132px; margin: 0 auto 14px; border-radius: 50%; object-fit: cover; border: 3px solid var(--mi-gold); box-shadow: 0 0 0 6px rgba(var(--mi-gold-rgb), .18), 0 10px 26px rgba(0, 0, 0, .35); }
+.mi-wishcard__crest { display: block; width: 110px; height: auto; max-height: 110px; object-fit: contain; margin: 0 auto 12px; }
+.mi-wishcard__intro { margin: 0; font-family: var(--mi-caps); font-size: 13px; letter-spacing: .18em; color: var(--mi-gold); }
+.mi-wishcard__title { margin: 6px 0 0; font-family: var(--mi-script); font-size: 38px; line-height: 1.15; color: var(--mi-ink); text-wrap: balance; }
+.mi-wishcard__for { margin: 4px 0 0; font-family: var(--mi-script); font-size: 30px; line-height: 1.2; color: var(--mi-gold); text-wrap: balance; }
+.mi-wishcard__msg { margin: 14px 0 0; font-size: 17px; line-height: 1.6; font-style: italic; color: var(--mi-ink); }
+.mi-wishcard__rule { display: block; width: 120px; height: 1px; margin: 16px auto 12px; background: rgba(var(--mi-gold-rgb), .6); position: relative; }
+.mi-wishcard__rule i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--mi-gold); transform: translate(-50%, -50%) rotate(45deg); }
+.mi-wishcard__from { margin: 0; font-size: 14px; font-style: italic; color: var(--mi-ink); opacity: .9; }
+.mi-wishcard__from b { display: block; margin-top: 2px; font-family: var(--mi-script); font-size: 30px; font-style: normal; font-weight: 400; color: var(--mi-gold); opacity: 1; }
+@media (min-width: 768px) { .mi-wishcard__title { font-size: 52px; } .mi-wishcard__for { font-size: 40px; } .mi-wishcard__photo { width: 160px; height: 160px; } .mi-wishcard__panel { padding: 40px 40px 32px; } }
+.mi-hero .mi-eyebrow { margin: 18px 0 6px; }
+.mi-hero .mi-lead { margin: 0; font-size: 17px; }
+.mi-person { display: flex; flex-direction: column; align-items: center; align-self: stretch; container-type: inline-size; }
+.mi-parents { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--mi-ink); }
+.mi-parents em { display: block; font-family: var(--mi-caps); font-style: normal; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--mi-gold); opacity: .9; }
+/* Pasupu (turmeric) and kumkuma dots, as on the Card and Host Page tagline. */
+.mi-pk { display: inline-flex; gap: .3em; margin: 0 .45em; vertical-align: .05em; }
+.mi-pk i { width: .55em; height: .55em; border-radius: 50%; display: block; }
+.mi-pk__pasupu { background: radial-gradient(circle at 35% 35%, #FFE27A, #E8A317); }
+.mi-pk__kumkuma { background: radial-gradient(circle at 35% 35%, #FF5A6E, #B3001E); }
+
+.mi-lamp { position: absolute; bottom: 28px; width: var(--lamp); z-index: 1; pointer-events: none; }
+.mi-lamp--left { left: 4%; }
+.mi-lamp--right { right: 4%; }
+.mi-glow {
+  position: absolute; bottom: 120px; width: 110px; height: 110px; margin-left: -55px; z-index: 0; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 100, .45), transparent 70%);
+  animation: mi-flicker 3.4s ease-in-out infinite;
+}
+.mi-glow--left { left: calc(4% + var(--lamp) / 2); }
+.mi-glow--right { left: calc(96% - var(--lamp) / 2); animation-delay: -1.3s; }
+.mi-glow { width: calc(var(--lamp) * 1.4); height: calc(var(--lamp) * 1.4); margin-left: calc(var(--lamp) * -.7); bottom: calc(28px + var(--lamp) * .95); }
+@keyframes mi-flicker { 0%, 100% { opacity: .75; } 40% { opacity: 1; } 60% { opacity: .6; } }
+
+
+/* Falling petals: decoration, hero only, paused off screen. */
+.mi-petals { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.mi-petal {
+  position: absolute; top: -20px;
+  width: var(--size); height: calc(var(--size) * .7);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0;
+  animation: mi-fall var(--dur) linear var(--delay) infinite;
+}
+.mi-petal--marigold { background: radial-gradient(circle at 30% 30%, #FFC24A, #E37A12); }
+.mi-petal--jasmine { background: radial-gradient(circle at 30% 30%, #FFFFFF, #EFE6CF); }
+.mi-petal--rose { background: radial-gradient(circle at 30% 30%, #FF6E7F, #B3123A); }
+@keyframes mi-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: .9; }
+  85% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(40px, 105vh, 0) rotate(320deg); }
+}
+.is-offscreen .mi-petal, .is-offscreen .mi-bell, .is-offscreen .mi-glow { animation-play-state: paused; }
+
+/* ---------- shared pieces ---------- */
+.mi-divider__img { display: block; width: 62%; margin: 0 auto 26px; }
+.mi-heading { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 22px; font-family: var(--mi-script); font-weight: 400; font-size: 36px; line-height: 1.1; color: var(--mi-gold); }
+.mi-heading__line { flex: 0 0 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--mi-gold)); }
+.mi-heading__line:last-child { transform: scaleX(-1); }
+.mi-btn {
+  cursor: pointer;
+  display: inline-block; margin-top: 18px; padding: 11px 26px;
+  border-radius: 999px; border: 1px solid var(--mi-gold);
+  background: linear-gradient(180deg, #F3D27E, var(--mi-gold-deep));
+  color: var(--mi-on-gold); font-family: var(--mi-sans); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none;
+  transition: transform 140ms var(--ease-out);
+}
+.mi-btn:active { transform: scale(.97); }
+.mi-btn--ghost { background: transparent; color: var(--mi-gold); margin: 0 5px; }
+.mi-link { margin-top: 14px; background: none; border: 0; color: var(--mi-gold); font-family: var(--mi-sans); font-size: 12px; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.mi-link[hidden] { display: none; }
+.mi-note { margin: -8px 0 22px; font-size: 16px; font-style: italic; }
+
+/* ---------- invitation words ---------- */
+.mi-eyebrow { margin: 0 0 8px; font-family: var(--mi-caps); font-size: 12px; letter-spacing: .3em; color: var(--mi-gold); }
+.mi-lead { margin: 0 0 26px; font-size: 19px; line-height: 1.5; }
+.mi-families { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+.mi-families--one { grid-template-columns: 1fr; max-width: 260px; margin-left: auto; margin-right: auto; }
+.mi-family { padding: 16px 10px; border: 1px solid rgba(var(--mi-gold-rgb), .45); border-radius: 12px; background: rgba(0, 0, 0, .14); display: flex; flex-direction: column; gap: 4px; }
+.mi-family__name { font-family: var(--mi-caps); font-size: 15px; font-weight: 700; color: var(--mi-gold); overflow-wrap: anywhere; }
+.mi-family__rel { font-size: 13px; font-style: italic; opacity: .85; }
+.mi-family__parents { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.mi-message { margin: 0; font-size: 18px; line-height: 1.6; font-style: italic; }
+.mi-info__card { box-sizing: border-box; width: 100%; padding: 20px 18px; border: 1px solid rgba(var(--mi-gold-rgb), .5); border-radius: 12px; background: rgba(0, 0, 0, .18); }   /* same box + width as the countdown (user 2026-12-20) */
+.mi-info__card p { margin: 0; font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+.mi-info__sep { display: block; width: 6px; height: 6px; margin: 10px auto; background: var(--mi-gold); transform: rotate(45deg); opacity: .8; }
+.mi-blessings .mi-divider__img { margin: 4px auto 18px; }
+
+/* ---------- petal burst (Save the Date scroll) ---------- */
+.mi-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.mi-burst__petal {
+  position: absolute; width: 10px; height: 7px; margin: -3px 0 0 -5px; border-radius: 60% 40% 60% 40%;
+  animation: mi-burst 1100ms var(--ease-out) var(--d) both;
+}
+@keyframes mi-burst {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.9); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+
+/* ---------- countdown ---------- */
+/* Markup comes from IH.countdown.markup (js/countdown.js), shared with Card and Host. */
+.mi-cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+/* The section heading already swaps to "Happily married for", so the caption stays hidden. */
+.mi-cd .cd-caption { display: none; }
+.mi-cd .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 4px 10px; border: 1px solid rgba(var(--mi-gold-rgb), .5); border-radius: 12px; background: rgba(0, 0, 0, .18); }
+.mi-cd .cd-value { font-family: var(--mi-sans); font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--mi-ivory); font-variant-numeric: tabular-nums; }
+.mi-cd.is-since .cd-value { color: #FFC2CF; }
+.mi-cd .cd-label { font-family: var(--mi-sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mi-gold); }
+.mi-cd .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- venue ---------- */
+.mi-venue__photo { width: 76%; aspect-ratio: 3 / 4; margin: 0 auto 18px; border: 3px solid var(--mi-gold); border-radius: 200px 200px 14px 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.mi-venue__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mi-venue__name { margin: 0 0 4px; font-family: var(--mi-caps); font-size: 18px; font-weight: 700; color: var(--mi-gold); }
+.mi-venue__address { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* ---------- Moments: 3D ring of gold frames on a gold stage ----------
+   setupGallery (motion-invite.js) places each frame round the ring and turns it.
+   --cw is the frame width; --r (set by JS) is the ring radius. */
+.mi-carousel {
+  --cw: min(40vw, 172px); --ch: calc(var(--cw) * 1.32);
+  position: relative; width: 100%; height: calc(var(--ch) + var(--cw) * .3 + 64px); margin: 4px auto 0;
+  overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.mi-carousel__stage { position: absolute; left: 0; right: 0; top: 14px; height: calc(var(--ch) + 20px); perspective: 1000px; perspective-origin: 50% 22%; cursor: grab; z-index: 1; }
+.mi-carousel.is-dragging .mi-carousel__stage { cursor: grabbing; }
+.mi-carousel__ring { position: absolute; left: 50%; top: 0; width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2); transform-style: preserve-3d; }
+.mi-carousel__card {
+  position: absolute; inset: 0; margin: 0; padding: 5px; border: 0; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(135deg, #FBE7AE 0%, #C9993F 30%, var(--mi-gold-lt) 55%, #9A6E22 80%, #E9C877 100%);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .45), 0 0 16px rgba(var(--mi-gold-lt-rgb), .22);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.mi-carousel__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; pointer-events: none; -webkit-user-drag: none; }
+/* A fine inner gold line, like the frames in the reference. */
+.mi-carousel__card::after { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(255, 240, 200, .7); border-radius: 4px; pointer-events: none; }
+.mi-carousel__shade { position: absolute; inset: 0; border-radius: 10px; background: var(--mi-shade); opacity: 0; pointer-events: none; }
+.mi-carousel__card:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 4px; }
+/* The stage: a glowing gold plinth the frames stand on. */
+.mi-carousel__base {
+  position: absolute; left: 50%; top: calc(14px + var(--ch) - var(--cw) * .17);
+  width: min(100%, calc(var(--r, 200px) * 1.55 + var(--cw) * 1.1)); height: calc(var(--cw) * .38);
+  transform: translateX(-50%); border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 232, 176, .62), rgba(var(--mi-gold-rgb), .3) 42%, rgba(120, 30, 40, .2) 64%, transparent 72%);
+  border: 2px solid rgba(var(--mi-gold-lt-rgb), .75);
+  box-shadow: 0 0 34px rgba(var(--mi-gold-lt-rgb), .35), inset 0 0 26px rgba(255, 220, 150, .4), 0 10px 0 -2px rgba(201, 153, 63, .55);
+}
+/* Warm light behind the frames, as in a lit mandapam. */
+.mi-carousel::before { content: ''; position: absolute; left: 50%; top: 4%; width: min(110%, calc(var(--cw) * 4)); height: 92%; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 55%, rgba(255, 210, 140, .22), transparent 65%); pointer-events: none; }
+.mi-carousel__base::after { content: ''; position: absolute; inset: 16% 10%; border-radius: 50%; border: 1px solid rgba(255, 236, 190, .55); }
+.mi-carousel__hint { position: absolute; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font-family: var(--mi-caps); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--mi-gold); opacity: .85; }
+.mi-carousel--single .mi-carousel__stage { cursor: default; }
+
+/* Full-size photo viewer. */
+.mi-lightbox { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 64px 16px 28px; background: rgba(22, 3, 8, .9); opacity: 0; transition: opacity 220ms var(--ease-out); }
+.mi-lightbox[hidden] { display: none; }
+.mi-lightbox.is-open { opacity: 1; }
+.mi-lightbox__img { max-width: min(92vw, 960px); max-height: 100%; border-radius: 12px; border: 3px solid var(--mi-gold); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); transform: scale(.96); transition: transform 260ms var(--ease-out); }
+.mi-lightbox.is-open .mi-lightbox__img { transform: none; }
+.mi-lightbox__close { position: absolute; top: 14px; right: 14px; }
+/* Guest controls: previous, pause / play, next. */
+.mi-gallery__controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 18px; }
+.mi-gbtn {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--mi-gold); background: rgba(var(--mi-night-rgb), .55); color: var(--mi-gold); cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
+}
+.mi-gbtn--toggle { width: 50px; height: 50px; background: var(--mi-gold); color: var(--mi-maroon-deep); }
+.mi-gbtn:active { transform: scale(.94); }
+.mi-gbtn:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .mi-gbtn:hover { background: rgba(var(--mi-gold-rgb), .22); }
+  .mi-gbtn--toggle:hover { background: var(--mi-ivory); }
+}
+.mi-gbtn__play, .is-paused .mi-gbtn__pause { display: none; }
+.is-paused .mi-gbtn__play { display: block; margin-left: 2px; }
+.mi-gallery__controls.is-static .mi-gbtn--toggle { display: none; }
+
+/* ---------- closing ---------- */
+.mi-closing { padding-bottom: 0; }
+.mi-closing__script { margin: 0 0 8px; font-family: var(--mi-script); font-size: 34px; line-height: 1.2; color: var(--mi-gold); }
+.mi-closing__names { margin: 0 0 18px; font-family: var(--mi-caps); font-size: 16px; letter-spacing: .14em; }
+.mi-closing__sub { margin: -2px 0 12px; font-size: 17px; font-style: italic; }
+.mi-credit { position: relative; z-index: 2; margin: 0; padding: 10px 0 66px; font-family: var(--mi-sans); font-size: 11px; letter-spacing: .06em; color: var(--mi-ink); background: var(--mi-maroon-deep); }
+.mi-credit a { color: var(--mi-gold); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }   /* border, not underline: the credit's text-shadow doubled the underline (2026-12-23) */
+.mi-credit--clear { background: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 12px rgba(0, 0, 0, .6); }
+.mi-contact { margin-bottom: 10px; }
+.mi-landscape { position: relative; margin: 24px -34px 0; height: 240px; }
+.mi-landscape__lake { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }
+.mi-elephant { position: absolute; bottom: 6px; width: 30%; opacity: 0; transition: opacity 800ms var(--ease-out) 200ms, transform 1100ms var(--ease-out) 200ms; }
+.mi-elephant--left { left: 2%; transform: translateX(-28px); }
+.mi-elephant--right { right: 2%; transform: translateX(28px) scaleX(-1); }
+.is-in .mi-elephant--left { opacity: 1; transform: none; }
+.is-in .mi-elephant--right { opacity: 1; transform: scaleX(-1); }
+
+/* ---------- floating controls ---------- */
+.mi-music, .mi-replay {
+  position: fixed; z-index: 40; bottom: 16px;
+  border: 1px solid var(--mi-gold); background: rgba(var(--mi-night-rgb), .82); color: var(--mi-gold);
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 300ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.is-open .mi-music, .is-open .mi-replay { opacity: 1; pointer-events: auto; }
+.mi-music { right: max(16px, calc(50% - var(--mi-col) / 2 + 20px)); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.mi-music.is-playing svg { animation: mi-spin 6s linear infinite; }
+@keyframes mi-spin { to { transform: rotate(360deg); } }
+.mi-replay { left: max(16px, calc(50% - var(--mi-col) / 2 + 20px)); padding: 8px 14px; border-radius: 999px; font-family: var(--mi-sans); font-size: 12px; }
+.mi-music:active, .mi-replay:active { transform: scale(.97); }
+/* Auto-play button (Tamil Thirumanam): the music button's twin, just above it. */
+.mi-auto {
+  position: fixed; z-index: 40; bottom: 70px; right: max(16px, calc(50% - var(--mi-col) / 2 + 20px));
+  width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--mi-gold); background: rgba(var(--mi-night-rgb), .82); color: var(--mi-gold);
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity 300ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.mi-auto--solo { bottom: 16px; }
+.is-open .mi-auto { opacity: 1; pointer-events: auto; }
+.mi-auto:active { transform: scale(.97); }
+.mi-auto .mi-auto__play, .mi-auto.is-paused .mi-auto__pause { display: none; }
+.mi-auto.is-paused .mi-auto__play { display: block; }
+/* Up / down arrows: a pair at the bottom centre, between Replay and music.
+   On the first screen the down arrow bobs now and then (it replaces the
+   old "Scroll" hint); press feedback is a quick scale. */
+.mi-pager {
+  position: fixed; z-index: 40; bottom: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease-out);
+}
+.is-open .mi-pager { opacity: 1; pointer-events: auto; }
+.mi-pager__btn {
+  width: 40px; height: 40px; padding: 0; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--mi-gold); background: rgba(var(--mi-night-rgb), .82); color: var(--mi-gold);
+  transition: transform 140ms var(--ease-out), opacity 200ms var(--ease-out), background-color 200ms ease;
+}
+.mi-pager__btn:active:not(:disabled) { transform: scale(.94); }
+.mi-pager__btn:disabled { opacity: .35; cursor: default; }
+.mi-pager__btn:focus-visible { outline: 2px solid var(--mi-gold-hi); outline-offset: 2px; }
+.mi-pager.is-top .mi-pager__btn--next svg { animation: mi-nudge 4s var(--ease-in-out) 2.5s infinite; }
+@keyframes mi-nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(4px); } 90% { transform: translateY(0); } 95% { transform: translateY(2px); } }
+@media (hover: hover) and (pointer: fine) { .mi-pager__btn:not(:disabled):hover { background: rgba(var(--mi-maroon-rgb), .95); } }
+
+/* ---------- wide screens: fill the screen like the Host Page ----------
+   Phones keep the single column above. From 768px the page spans the
+   full width; content blocks get their own comfortable widths, the venue
+   sits beside its photo and the ceremonies line up as cards. */
+@media (min-width: 768px) {
+  :root { --mi-col: 100%; }
+  .mi-page { box-shadow: none; }
+  .mi-page::before, .mi-page::after { width: 14px; }
+  .mi-s { padding: 72px 7vw; }
+
+  .mi-hero {
+    --lamp: clamp(64px, min(11vw, 20vh), 150px);
+    --toran: clamp(70px, 17vh, 130px);
+    --bell: clamp(40px, 9vh, 70px);
+    padding: calc(34px + var(--bell) * 2 + 16px) 7vw calc(var(--lamp) * 1.73 + 60px);
+  }
+  .mi-hero__inner { width: 100%; max-width: 1040px; margin: 0 auto; }
+  /* The thoranam repeats as a garland strip at a fixed height instead of
+     stretching to the full width (it would grow ~260px tall and cover the crest). */
+  .mi-hero__toran { display: none; }
+  .mi-hero::before {
+    content: ''; position: absolute; top: -4px; left: 0; right: 0; height: var(--toran); z-index: 2; pointer-events: none;
+    background: url('../images/invitation-assets/tamil-thirumanam/tp-toran.webp') center top / auto 100% repeat-x;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35));
+  }
+  .mi-hero__bells { top: calc(var(--toran) * .5); }   /* all three bells hang below the thoranam */
+  .mi-bell { width: calc(var(--bell) * 1.9); }   /* bigger bells; the hero padding still uses --bell */
+  .mi-bell--left { left: 9%; }
+  .mi-bell--right { right: 9%; }
+  .mi-crest { width: 96px; }
+  .mi-greeting { font-size: 16px; gap: 16px; }
+  .mi-kicker { font-size: 15px; }
+  .mi-kicker-sub, .mi-hero .mi-lead { font-size: 20px; }
+  .mi-names { flex-direction: row; justify-content: center; align-items: flex-start; gap: 28px; margin: 28px 0 18px; }
+  .mi-person { flex: 1 1 0; min-width: 0; }
+  /* Long names stack (one above the other) rather than squeeze side by side. */
+  .mi-names--long { flex-direction: column; align-items: center; gap: 0; }
+  .mi-names--long .mi-person { flex: none; }
+  .mi-names--long .mi-name { overflow-wrap: anywhere; }
+  .mi-name { font-size: clamp(38px, 4.2vw, 62px); font-size: max(26px, min(62px, 4.6vw, calc(100cqi / (var(--len, 8) * .8)))); overflow-wrap: normal; word-break: normal; }
+  .mi-amp { font-size: 64px; margin-top: 6px; padding: 0 14px 0 6px; } /* the script & swashes to the right */
+  .mi-parents { font-size: 17px; }
+  .mi-tagline { font-size: 20px; }
+  .mi-wish-for { font-size: 46px; }
+  .mi-lamp--left { left: 6%; }
+  .mi-lamp--right { left: auto; right: 6%; }
+  .mi-glow--left { left: calc(6% + var(--lamp) / 2); }
+  .mi-glow--right { left: calc(94% - var(--lamp) / 2); }
+  /* Blocks with max-width + auto margins would shrink to their content inside the
+     flex screen (four ceremony cards then refuse to wrap): make them full width. */
+  .mi-count, .mi-info__card, .mi-families, .mi-carousel { width: 100%; }
+
+  .mi-heading { font-size: 50px; }
+  .mi-heading__line { flex-basis: 70px; }
+  .mi-note { font-size: 19px; max-width: 640px; margin-left: auto; margin-right: auto; }
+  .mi-message { font-size: 21px; max-width: 680px; margin-left: auto; margin-right: auto; }
+  .mi-divider__img { width: min(62%, 380px); }
+
+  .mi-count { max-width: 680px; margin: 0 auto; }
+  .mi-cd { gap: 18px; }
+  .mi-cd .cd-unit { padding: 22px 6px 16px; border-radius: 16px; }
+  .mi-cd .cd-value { font-size: 44px; }
+  .mi-cd .cd-label { font-size: 12px; }
+
+  /* Venue: photo left, details right (centred), like the Card and Host. */
+  .mi-venue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: center; max-width: 1040px; margin: 0 auto; }
+  .mi-venue > .mi-heading { grid-column: 1 / -1; }
+  .mi-venue__photo { width: 100%; max-width: 380px; margin: 0 auto; }
+  .mi-venue__name { font-size: 24px; }
+  .mi-venue__when, .mi-venue__address { font-size: 18px; }
+
+  .mi-info__card { max-width: 680px; margin: 0 auto; padding: 26px 24px; border-radius: 16px; }
+  .mi-info__card p { font-size: 19px; }
+  .mi-families { max-width: 760px; margin-left: auto; margin-right: auto; gap: 22px; }
+  .mi-family { padding: 22px 16px; }
+  .mi-family__name { font-size: 18px; }
+  .mi-family__parents { font-size: 18px; }
+
+  .mi-carousel { --cw: clamp(190px, 17vw, 260px); max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .mi-carousel__stage { perspective: 1500px; }
+
+  .mi-closing__script { font-size: 50px; }
+  .mi-closing__sub { font-size: 20px; }
+  .mi-closing__names { font-size: 20px; }
+  .mi-landscape { margin: 40px -7vw 0; height: clamp(320px, 34vw, 520px); }
+  .mi-elephant { width: min(26%, 300px); }
+}
+
+@media (min-width: 1100px) {
+  .mi-s { padding: 88px 8vw; }
+  /* Restate the hero's own room (thoranam + bells on top, lamps below); the .mi-s rule above would override it. */
+  .mi-hero { padding: calc(34px + var(--bell) * 2 + 16px) 8vw calc(var(--lamp) * 1.73 + 60px); }
+  .mi-landscape { margin-left: -8vw; margin-right: -8vw; }
+}
+
+/* ---------- screens: every section fills the screen, each with its own entrance ----------
+   One entrance per screen; the styles differ so no two screens move alike.
+   Each starting state has a matching ".is-in" end state of higher specificity. */
+html { scroll-snap-type: y proximity; }
+html.mi-paging { scroll-snap-type: none; scroll-behavior: auto; }   /* an arrow press is moving the page: no snapping pulls it back (motion-invite.js pageTo) */
+.mi-s { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; }
+.mi-info, .mi-words { min-height: 0; scroll-snap-align: end; }   /* short notes ride with the screen before */
+.mi-closing > .mi-divider, .mi-closing > .mi-landscape { margin-top: auto; }
+
+/* 2. Save the Date — the heading drops in; the arch rises (rules with the scroll below). */
+.mi-reveal-date .mi-heading { --y: -22px; }
+
+/* 3. Countdown — flip: each box flips down like a calendar card, gaps shrinking. */
+.mi-countdown .mi-cd { perspective: 700px; }
+.mi-countdown .cd-unit { opacity: 0; transform: rotateX(-88deg); transform-origin: 50% 0; transition: opacity 400ms var(--ease-out) var(--fd, 0ms), transform 900ms var(--ease-out) var(--fd, 0ms); }
+.mi-countdown .cd-unit:nth-child(2) { --fd: 160ms; }
+.mi-countdown .cd-unit:nth-child(3) { --fd: 250ms; }
+.mi-countdown .cd-unit:nth-child(4) { --fd: 320ms; }
+.mi-countdown .cd-unit:nth-child(5) { --fd: 370ms; }
+.mi-countdown.is-in .cd-unit { opacity: 1; transform: none; }
+
+/* 2+3 on one screen: Save the Date above, the countdown below it.
+   The boxes flip once the medallion has bloomed, so the screen reads top to bottom. */
+.mi-countblock { width: 100%; margin-top: clamp(18px, 4vh, 34px); }
+.mi-heading--sub { font-size: 30px; margin-bottom: 8px; }
+.mi-countblock .mi-note { margin-bottom: 14px; }
+.mi-reveal-date.mi-countdown .cd-unit:nth-child(2) { --fd: 520ms; }
+.mi-reveal-date.mi-countdown .cd-unit:nth-child(3) { --fd: 600ms; }
+.mi-reveal-date.mi-countdown .cd-unit:nth-child(4) { --fd: 660ms; }
+.mi-reveal-date.mi-countdown .cd-unit:nth-child(5) { --fd: 700ms; }
+.mi-reveal-date.mi-countdown > .mi-heading:first-child { margin-bottom: 10px; }
+/* Narrow phones: keep both headings on one line each. */
+@media (max-width: 400px) {
+  .mi-reveal-date.mi-countdown > .mi-heading:first-child { font-size: clamp(29px, 9.4vw, 36px); }
+  .mi-heading--sub { font-size: clamp(22px, 7vw, 30px); }
+  .mi-reveal-date.mi-countdown .mi-heading { gap: 8px; }
+  .mi-reveal-date.mi-countdown .mi-heading__line { flex-basis: 16px; }
+}
+@media (max-width: 400px) and (max-height: 600px) {
+  .mi-reveal-date.mi-countdown { padding-top: 30px; padding-bottom: 30px; }
+}
+/* Short laptop screens: less padding so the whole screen fits. */
+@media (min-width: 768px) and (max-height: 800px) {
+  .mi-reveal-date.mi-countdown { padding-top: 48px; padding-bottom: 48px; }
+}
+
+/* 4. Venue — arch wipe: the photo rises into its arch, the details slide in from the side. */
+.mi-venue .mi-heading { --y: 0px; }
+.mi-venue__body .mi-r { transform: translateX(32px); }
+.mi-venue.is-in .mi-venue__body .mi-r { transform: none; }
+/* Venue & Details: the photo sits beside the details on every screen
+   (.mi-s.mi-venue beats the flex column every screen gets above). */
+.mi-s.mi-venue { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 18px; align-items: center; align-content: center; text-align: left; }
+.mi-venue > .mi-heading { grid-column: 1 / -1; }
+.mi-s.mi-venue .mi-venue__photo { width: 100%; margin: 0; }
+.mi-venue__body { min-width: 0; overflow-wrap: break-word; }
+.mi-venue__body .mi-btn { margin-top: 14px; }
+/* No photo (it failed to load): the details take the whole width again. */
+.mi-venue__photo[style*="none"] + .mi-venue__body { grid-column: 1 / -1; text-align: center; }
+@media (max-width: 400px) {
+  .mi-s.mi-venue { column-gap: 12px; padding-left: 20px; padding-right: 20px; }
+  .mi-venue__name { font-size: 15px; letter-spacing: 0; }
+  .mi-venue__when, .mi-venue__address { font-size: 14px; }
+  .mi-venue__body .mi-btn { padding: 10px 18px; font-size: 12px; }
+}
+@media (min-width: 768px) {
+  .mi-s.mi-venue { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+  .mi-s.mi-venue .mi-venue__photo { max-width: 380px; margin-left: auto; }
+}
+
+/* 6. Additional Information — focus: the note sharpens from a soft blur. */
+.mi-info .mi-r { --y: 0px; filter: blur(10px); transition: opacity 800ms var(--ease-out) var(--d, 0ms), transform 900ms var(--ease-out) var(--d, 0ms), filter 900ms var(--ease-out) var(--d, 0ms); }
+.mi-info.is-in .mi-r { filter: none; }
+
+/* 7. Moments — stage rise: the whole gold stage rises and settles; the ring then starts turning. */
+.mi-gallery .mi-carousel { transform: translateY(40px) scale(.94); transition: opacity 900ms var(--ease-out) var(--d, 0ms), transform 1300ms var(--ease-out) var(--d, 0ms); }
+.mi-gallery.is-in .mi-carousel { transform: none; }
+
+/* 8. With the Blessings of — meet: the two families come in from opposite sides. */
+.mi-blessings .mi-family:first-child { transform: translateX(-44px); }
+.mi-blessings .mi-family:last-child { transform: translateX(44px); }
+.mi-blessings.is-in .mi-family { transform: none; }
+
+/* 9. Closing — rise: the words grow in, the lake scene rises (the elephants walk in, above). */
+.mi-closing .mi-closing__script { transform: scale(.9); }
+.mi-closing.is-in .mi-closing__script { transform: none; }
+.mi-landscape__lake { opacity: 0; transform: translateY(50px); transition: opacity 1000ms var(--ease-out) 150ms, transform 1500ms var(--ease-out) 150ms; }
+.is-in .mi-landscape__lake { opacity: 1; transform: none; }
+
+@media (min-width: 768px) {
+  .mi-venue { min-height: 100vh; min-height: 100svh; align-content: center; }
+}
+
+/* Screen dots */
+.mi-dots {
+  position: fixed; z-index: 40; top: 50%; right: max(14px, calc(50% - var(--mi-col) / 2 + 14px));
+  display: flex; flex-direction: column; gap: 2px;
+  transform: translateY(-50%);
+  opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease-out);
+}
+.is-open .mi-dots { opacity: 1; pointer-events: auto; }
+.mi-dots__dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.mi-dots__dot::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  border: 1px solid var(--mi-gold); background: rgba(var(--mi-night-rgb), .5);
+  transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.mi-dots__dot.is-current::before { background: var(--mi-gold); transform: scale(1.35); }
+.mi-dots__dot:focus-visible { outline: 2px solid var(--mi-gold); outline-offset: 1px; border-radius: 50%; }
+/* Phones: the dots sit on the right zari border like beads, so they never touch the content. */
+@media (max-width: 767px) {
+  .mi-dots { right: max(0px, calc(50% - var(--mi-col) / 2)); gap: 0; }
+  /* Taller dots, and a tap area reaching 14px into the screen; the bead stays on the border (user 2026-12-19: taps hit the dot above). */
+  .mi-dots__dot { width: 26px; height: 28px; justify-content: flex-end; padding-right: 2.5px; box-sizing: border-box; }
+  .mi-dots__dot::before { width: 7px; height: 7px; border-color: var(--mi-gold-hi); background: var(--mi-maroon-deep); }
+  .mi-dots__dot.is-current::before { background: var(--mi-gold-hi); border-color: var(--mi-maroon-deep); }
+}
+@media (min-width: 768px) { .mi-dots { right: 26px; } }
+@media (min-width: 768px) and (pointer: coarse) { .mi-dots__dot { width: 30px; height: 32px; } }   /* tablets: finger-sized dots */
+@media (hover: hover) and (pointer: fine) { .mi-dots__dot:hover::before { transform: scale(1.25); } }
+
+/* Very large screens (full HD and up): scale the opening screen and headings up. */
+@media (min-width: 1600px) {
+  .mi-hero__inner { max-width: 1320px; }
+  .mi-crest { width: 120px; }
+  .mi-greeting { font-size: 19px; }
+  .mi-kicker { font-size: 18px; }
+  .mi-kicker-sub, .mi-hero .mi-lead { font-size: 25px; }
+  .mi-name { font-size: max(26px, min(86px, 4.6vw, calc(100cqi / (var(--len, 8) * .8)))); }
+  .mi-amp { font-size: 84px; }
+  .mi-parents { font-size: 21px; }
+  .mi-tagline { font-size: 25px; }
+  .mi-heading { font-size: 60px; }
+  .mi-note { font-size: 21px; max-width: 760px; }
+  .mi-message { font-size: 23px; max-width: 800px; }
+}
+
+/* Save the Date + countdown screen on tablets and laptops (after the scale-ups so these win). */
+@media (min-width: 768px) {
+  .mi-heading--sub { font-size: 38px; }
+}
+@media (min-width: 1600px) {
+  .mi-heading--sub { font-size: 44px; }
+}
+
+/* =====================================================================
+   Reel style (2026-12-06): envelope opening, scroll date reveal and the
+   functions path, in the Tamil Thirumanam maroon + gold.
+   Every starting state has a higher-specificity end state.
+   ===================================================================== */
+
+/* ---------- 1. Envelope opening ----------
+   Timeline (setupDoors): 0 seal + flowers fade | 120 flap lifts 650ms ease-in-out
+   | 560 card rises 700ms ease-out | 900 warm flash | 1250 envelope fades out. */
+.mi-env {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(70% 60% at 50% 45%, var(--mi-env-glow), var(--mi-night) 78%);
+  transition: opacity 500ms var(--ease-out);
+}
+.mi-env.is-gone { opacity: 0; pointer-events: none; }
+.mi-env__wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.mi-env__body {
+  --w: min(86vw, 58vh, 440px);
+  position: relative; width: var(--w); height: calc(var(--w) * 1.38); cursor: pointer;
+  perspective: 1300px; border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 0 1px rgba(var(--mi-gold-rgb), .35);
+}
+@media (min-aspect-ratio: 1/1) {
+  .mi-env__body { --w: min(76vw, 96vh, 820px); height: calc(var(--w) * .64); }
+}
+.mi-env__inside { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(180deg, var(--mi-shade2), var(--mi-maroon-deep)); box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .4); }
+.mi-env__letter {
+  position: absolute; left: 7%; right: 7%; top: 5%; bottom: 9%; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 8px; border: 2px solid var(--mi-gold);
+  background: radial-gradient(120% 90% at 50% 20%, var(--mi-ivory-hi), #F3E2BD);
+  box-shadow: inset 0 0 0 5px var(--mi-ivory-hi), inset 0 0 0 6px rgba(184, 134, 47, .6), 0 -6px 20px rgba(0, 0, 0, .25);
+  color: var(--mi-maroon); text-align: center;
+  transition: transform 700ms var(--ease-out) 560ms;
+}
+.mi-env__letter-kicker { font-family: 'Noto Serif Tamil', serif; font-size: calc(var(--w) * .045); font-weight: 600; color: var(--mi-bronze); }
+.mi-env__letter-ini { font-family: var(--mi-caps); font-weight: 700; font-size: calc(var(--w) * .13); line-height: 1.1; color: var(--mi-maroon); }
+.mi-env__letter-ini em { font-family: var(--mi-script); font-style: normal; font-weight: 400; margin: 0 .12em; color: var(--mi-gold-deep); }
+.mi-env__letter-line { font-family: var(--mi-caps); font-size: calc(var(--w) * .035); letter-spacing: .2em; text-transform: uppercase; color: var(--mi-bronze); }
+.mi-env__pocket { position: absolute; inset: 0; z-index: 2; background: var(--paper) center / 420px auto, var(--mi-maroon-mid); }
+.mi-env__pocket::after { content: ''; position: absolute; inset: 0; }
+.mi-env__pocket--l { clip-path: polygon(0 0, 50% 52%, 0 100%); }
+.mi-env__pocket--l::after { background: linear-gradient(90deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .22)); }
+.mi-env__pocket--r { clip-path: polygon(100% 0, 50% 52%, 100% 100%); }
+.mi-env__pocket--r::after { background: linear-gradient(270deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .22)); }
+.mi-env__pocket--b { clip-path: polygon(0 100%, 50% 52%, 100% 100%); }
+.mi-env__pocket--b::after { background: linear-gradient(0deg, rgba(255, 220, 160, .06), rgba(0, 0, 0, .12)); }
+.mi-env__seams, .mi-env__flap-face svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mi-env__seams { z-index: 3; }
+.mi-env__seams path, .mi-env__flap-face path { fill: none; stroke: rgba(var(--mi-gold-lt-rgb), .85); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mi-env__body::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 10px; border: 2px solid rgba(var(--mi-gold-rgb), .8); pointer-events: none; }
+.mi-env__flap {
+  position: absolute; inset: 0; z-index: 4; transform-origin: 50% 0; transform-style: preserve-3d;
+  transition: transform 650ms var(--ease-in-out) 120ms;
+}
+.mi-env__flap-face, .mi-env__flap-back { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-env__flap-face { clip-path: polygon(0 0, 100% 0, 50% 58%); background: linear-gradient(180deg, rgba(255, 225, 170, .08), rgba(0, 0, 0, .08)), var(--paper) center / 420px auto, var(--mi-maroon); }
+.mi-env__flap-back { transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 50% 42%); background: linear-gradient(0deg, var(--mi-shade3), var(--mi-flap)); }
+.mi-env__flowers {
+  position: absolute; left: 50%; top: 53%; z-index: 5; width: 50%; height: auto; pointer-events: none;
+  transform: translate(-50%, -50%); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45));
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.mi-env__seal {
+  position: absolute; left: 50%; top: 53%; z-index: 6; width: 30%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5));
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.mi-env__seal:active { transform: translate(-50%, -50%) scale(.96); }
+.mi-env__seal:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+.mi-env__seal-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mi-env__ini {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: var(--mi-caps); font-weight: 700; font-size: calc(var(--w) * .07); color: #5A1A0A;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, .7), 0 -1px 0 rgba(60, 20, 0, .35);
+}
+.mi-env__ini em { font-family: var(--mi-script); font-style: normal; font-weight: 400; margin: 0 .08em; }
+/* Attention loop: a soft gold ring every few seconds, first after 2.5s. */
+.mi-env__seal::after {
+  content: ''; position: absolute; inset: -6%; border-radius: 50%; border: 2px solid rgba(var(--mi-gold-lt-rgb), .9);
+  opacity: 0; animation: mi-seal-ring 5s var(--ease-out) 2.5s infinite;
+}
+@keyframes mi-seal-ring { 0% { opacity: 0; transform: scale(.92); } 8% { opacity: .9; } 30%, 100% { opacity: 0; transform: scale(1.3); } }
+.mi-env__hint { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--mi-sans); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mi-gold); transition: opacity 250ms var(--ease-out); }
+.mi-env__hint span { font-family: 'Noto Serif Tamil', serif; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--mi-ivory); }
+.mi-env__flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 246, 222, .95), rgba(var(--mi-gold-lt-rgb), .55) 40%, rgba(var(--mi-maroon-rgb), 0) 75%); }
+/* Opening. The flap drops behind the card halfway through its swing. */
+.mi-env.is-opening .mi-env__seal { opacity: 0; transform: translate(-50%, -50%) scale(.9); pointer-events: none; }
+.mi-env.is-opening .mi-env__seal::after { animation: none; }
+.mi-env.is-opening .mi-env__flowers { opacity: 0; transform: translate(-50%, -50%) scale(.94); }
+.mi-env.is-opening .mi-env__hint { opacity: 0; }
+.mi-env.is-opening .mi-env__flap { transform: rotateX(180deg); animation: mi-flap-z 650ms linear 120ms both; }
+@keyframes mi-flap-z { 0%, 49% { z-index: 4; } 50%, 100% { z-index: 0; } }
+.mi-env.is-opening .mi-env__letter { transform: translateY(-48%); }
+.mi-env.is-opening .mi-env__flash { animation: mi-flash 800ms var(--ease-out) 900ms both; }
+@keyframes mi-flash { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- 2. Save the Date: scroll in a gold arch ---------- */
+.mi-arch {
+  position: relative; width: min(100%, 340px); margin: 0 auto; padding: 24px 20px 20px;
+  display: flex; flex-direction: column; align-items: center;
+  border-radius: 170px 170px 16px 16px / 150px 150px 16px 16px; border: 2px solid var(--mi-gold);
+  background: radial-gradient(120% 80% at 50% 10%, rgba(255, 214, 140, .16), transparent 60%), linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep));
+  box-shadow: inset 0 0 0 5px rgba(var(--mi-deep-rgb), .9), inset 0 0 0 6.5px rgba(var(--mi-gold-rgb), .6), 0 18px 40px rgba(0, 0, 0, .35);
+}
+.mi-arch::before, .mi-arch::after {
+  content: ''; position: absolute; bottom: -16px; width: 78px; height: 78px; pointer-events: none;
+  background: var(--mi-arch-flowers, url('../images/invitation-assets/tamil-thirumanam/motion-env-flowers.webp')) center / contain no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .4));
+}
+.mi-arch::before { left: -22px; }
+.mi-arch::after { right: -22px; }
+.mi-arch__title { margin: 12px 0 0; font-family: var(--mi-script); font-size: 36px; line-height: 1.1; color: var(--mi-gold); }
+.mi-arch__note { margin: 2px 0 12px; font-size: 14px; font-style: italic; opacity: .9; }
+.mi-scroll { --ph: clamp(112px, 18vh, 176px); position: relative; width: min(80%, 230px); cursor: pointer; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+.mi-scroll:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+.mi-scroll.is-unrolled { cursor: default; }
+.mi-scroll__rod { position: relative; z-index: 2; display: block; width: 114%; max-width: none; height: auto; margin-left: -7%; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .45)); }
+.mi-scroll__rod--top { margin-bottom: -5px; }
+.mi-scroll__rod--bottom { margin-top: -5px; transform: translateY(calc(-1 * var(--ph))); transition: transform 900ms var(--ease-in-out); }
+.mi-scroll__paper {
+  position: relative; z-index: 1; height: var(--ph); margin: 0 3%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: var(--parch) center / cover, #F6E9CC; box-shadow: inset 0 0 18px rgba(120, 80, 30, .35);
+  color: var(--mi-maroon-deep); clip-path: inset(0 0 100% 0); transition: clip-path 900ms var(--ease-in-out);
+}
+.mi-scroll__paper > span { opacity: 0; transition: opacity 400ms var(--ease-out) 520ms; }
+.mi-scroll.is-unrolled .mi-scroll__paper { clip-path: inset(0); }
+.mi-scroll.is-unrolled .mi-scroll__rod--bottom { transform: none; }
+.mi-scroll.is-unrolled .mi-scroll__paper > span { opacity: 1; }
+.mi-scroll.is-instant .mi-scroll__paper, .mi-scroll.is-instant .mi-scroll__rod--bottom, .mi-scroll.is-instant .mi-scroll__paper > span { transition: none; }
+.mi-scroll__weekday { font-family: var(--mi-caps); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--mi-bronze); }
+.mi-scroll__day { font-family: var(--mi-sans); font-weight: 700; font-size: calc(var(--ph) * .34); line-height: 1; color: var(--mi-maroon); }
+.mi-scroll__month { font-family: var(--mi-caps); font-size: 15px; letter-spacing: .1em; color: var(--mi-maroon-deep); }
+.mi-scroll__time { margin-top: 3px; font-size: 14px; font-style: italic; color: #6A3A10; }
+.mi-arch__btn { margin-top: 14px; }
+.mi-arch__btn[hidden] { display: none; }
+/* Entrance: the arch rises into place. */
+.mi-reveal-date .mi-arch { transform: translateY(26px) scale(.95); transition: opacity 800ms var(--ease-out) var(--d, 0ms), transform 1100ms var(--ease-out) var(--d, 0ms); }
+.mi-reveal-date.is-in .mi-arch { transform: none; }
+@media (max-width: 400px) {
+  .mi-arch { padding: 18px 16px 16px; }
+  .mi-arch__title { font-size: 30px; margin-top: 8px; }
+  .mi-arch__note { font-size: 13px; margin-bottom: 8px; }
+  .mi-arch__btn { margin-top: 10px; }
+}
+
+/* ---------- 3. Functions path ---------- */
+.mi-path { position: relative; width: 100%; max-width: 420px; margin: 6px auto 0; padding: 10px 0 16px; }
+.mi-path__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.mi-path__glow, .mi-path__line { fill: none; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); transition: stroke-dashoffset 1500ms var(--ease-in-out) 250ms; }
+.mi-path__glow { stroke: rgba(var(--mi-gold-lt-rgb), .2); stroke-width: 16; }
+.mi-path__line { stroke: var(--mi-gold-lt); stroke-width: 3; }
+.mi-fns.is-in .mi-path__glow, .mi-fns.is-in .mi-path__line { stroke-dashoffset: 0; }
+/* One function: no road to draw. */
+.mi-path--1 .mi-path__svg { display: none; }
+.mi-path__stops { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.mi-stop { width: 60%; }
+.mi-stop:nth-child(odd) { justify-self: start; }
+.mi-stop:nth-child(even) { justify-self: end; }
+.mi-stop__btn { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mi-stop__btn:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; border-radius: 16px; }
+.mi-stop__arch {
+  display: block; width: 100%; aspect-ratio: 4 / 3.3; overflow: hidden; background: var(--mi-deep);
+  border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px; border: 3px solid var(--mi-gold);
+  box-shadow: 0 0 0 4px rgba(var(--mi-deep-rgb), .9), 0 0 0 5.5px rgba(var(--mi-gold-rgb), .55), 0 12px 26px rgba(0, 0, 0, .45), 0 0 26px rgba(var(--mi-gold-lt-rgb), .18);
+}
+.mi-stop__arch img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .mi-stop__btn:hover .mi-stop__arch img { transform: scale(1.05); } }
+.mi-stop__pin { position: absolute; top: -4px; right: 8%; line-height: 0; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); }
+.mi-stop__label {
+  position: relative; margin-top: -14px; padding: 5px 16px; border-radius: 999px; border: 1px solid var(--mi-gold);
+  background: linear-gradient(180deg, var(--mi-maroon), var(--mi-maroon-deep)); box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+  font-family: var(--mi-caps); font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--mi-gold-lt); white-space: nowrap;
+}
+.mi-stop__when { margin-top: 6px; font-size: 14px; color: var(--mi-ink); }
+.mi-path__hint { margin: 10px 0 0; font-family: var(--mi-caps); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--mi-gold); text-align: center; }
+/* Entrance: the road draws itself; each stop arrives as the road reaches it (--sd from JS). */
+.mi-fns .mi-stop { opacity: 0; transform: translateY(16px) scale(.94); transition: opacity 500ms var(--ease-out) calc(var(--sd, 0ms) + 250ms), transform 700ms var(--ease-out) calc(var(--sd, 0ms) + 250ms); }
+.mi-fns.is-in .mi-stop { opacity: 1; transform: none; }
+/* Phones: a staggered timeline. The functions sit in two columns, the right
+   column dropped by --mi-stagger, and the gold road winds down the gap
+   between them (setupPath, --mi-path-mode: corridor), touching each arch:
+   Haldi left, Mehndi right, Ceremony left, Reception right. The whole
+   programme fits on one screen; the old one-per-row zigzag was ~1100px
+   tall and ran under the Replay / up / down controls. */
+@media (max-width: 767px) {
+  .mi-fns { padding-top: 26px; padding-bottom: 70px; }   /* clear the floating controls */
+  .mi-fns .mi-heading { font-size: 30px; margin-bottom: 12px; }
+  .mi-fns .mi-note { margin: -4px auto 8px; max-width: 32ch; font-size: 14px; }
+  .mi-path { --mi-path-mode: corridor; --mi-stagger: 64px; max-width: 340px; padding: 14px 0 calc(var(--mi-stagger) + 6px); }
+  .mi-path__stops { grid-template-columns: 1fr 1fr; column-gap: 36px; row-gap: 14px; }
+  .mi-stop, .mi-stop:nth-child(odd), .mi-stop:nth-child(even) { width: 100%; justify-self: stretch; }
+  .mi-stop:nth-child(even) { margin: var(--mi-stagger) 0 calc(var(--mi-stagger) * -1); }
+  .mi-path--2 .mi-stop:nth-child(even) { margin-bottom: 0; }
+  .mi-path--2 { padding-bottom: 8px; }
+  .mi-stop__arch { aspect-ratio: 1 / 1.05; border-width: 2px; }
+  .mi-stop__pin { top: -6px; right: 4%; }
+  .mi-stop__pin svg { width: 18px; height: 18px; }
+  .mi-stop__label { margin-top: -12px; padding: 4px 10px; max-width: 100%; font-size: 12px; line-height: 1.2; white-space: normal; }
+  .mi-stop__when { margin-top: 4px; font-size: 12px; }
+  .mi-path__hint { margin-top: 4px; font-size: 10px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .mi-fns { padding-top: 18px; }
+  .mi-fns .mi-heading { font-size: 26px; margin-bottom: 8px; }
+  .mi-fns .mi-note { font-size: 13px; }
+  .mi-path { --mi-stagger: 48px; max-width: 280px; }
+  .mi-path__stops { column-gap: 28px; row-gap: 10px; }
+}
+@media (min-width: 768px) {
+  .mi-path { max-width: 1040px; padding: 24px 0 30px; }
+  .mi-path__stops { grid-auto-flow: column; grid-auto-columns: minmax(0, 230px); justify-content: center; column-gap: clamp(20px, 4vw, 60px); align-items: start; }
+  .mi-stop, .mi-stop:nth-child(odd), .mi-stop:nth-child(even) { width: 100%; justify-self: stretch; }
+  .mi-stop:nth-child(even) { margin-top: 90px; }
+  .mi-stop__label { font-size: 15px; }
+  .mi-stop__when { font-size: 15px; }
+}
+
+/* ---------- details sheet (bottom sheet on phones, centred card on wide) ---------- */
+.mi-sheet { position: fixed; inset: 0; z-index: 85; display: flex; align-items: flex-end; justify-content: center; background: rgba(22, 3, 8, 0); transition: background-color 260ms var(--ease-out); }
+.mi-sheet[hidden] { display: none; }
+.mi-sheet.is-open { background: rgba(22, 3, 8, .72); }
+.mi-sheet__panel {
+  position: relative; width: min(100%, 460px); max-height: 88vh; overflow: auto;
+  border: 1px solid var(--mi-gold); border-bottom: 0; border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-sheet-end)); box-shadow: 0 -10px 40px rgba(0, 0, 0, .5);
+  transform: translateY(100%); transition: transform 320ms cubic-bezier(.32, .72, 0, 1);
+  color: var(--mi-ink); font-family: var(--mi-serif);
+}
+.mi-sheet.is-open .mi-sheet__panel { transform: none; }
+.mi-sheet__art { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 21px 21px 0 0; }
+.mi-sheet__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mi-sheet__body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 24px 26px; text-align: center; }
+.mi-sheet__icon { position: relative; display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin-top: -38px; border-radius: 50%; border: 2px solid var(--mi-gold); background: radial-gradient(circle, #FFF6DE, #F1DCA8); box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
+.mi-sheet__icon .mi-event__img { width: 52px; height: 52px; object-fit: contain; }
+.mi-sheet__title { margin: 6px 0 0; font-family: var(--mi-caps); font-size: 22px; color: var(--mi-gold-lt); }
+.mi-sheet__when { margin: 0; font-size: 17px; }
+.mi-sheet__time { margin: 0; font-size: 16px; font-style: italic; color: var(--mi-gold); }
+.mi-sheet__close { position: absolute; top: 12px; right: 12px; background: rgba(var(--mi-night-rgb), .72); }
+@media (min-width: 768px) {
+  .mi-sheet { align-items: center; padding: 24px; }
+  .mi-sheet__panel { border-bottom: 1px solid var(--mi-gold); border-radius: 22px; opacity: 0; transform: scale(.96); transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out); }
+  .mi-sheet.is-open .mi-sheet__panel { opacity: 1; transform: none; }
+}
+
+/* ---------- still mode + reduced motion for the reel pieces ---------- */
+.mi--still .mi-path__glow, .mi--still .mi-path__line, .mi--still .mi-stop, .mi--still .mi-arch { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-env__flap, .mi-env__letter, .mi-env__seal, .mi-env__flowers { transition: none; }
+  .mi-env.is-opening .mi-env__flap, .mi-env.is-opening .mi-env__letter { transform: none; animation: none; }
+  .mi-env.is-opening .mi-env__flash, .mi-env__seal::after { animation: none; }
+  .mi-env { transition: opacity 300ms var(--ease-out); }
+  .mi-scroll__paper, .mi-scroll__rod--bottom, .mi-scroll__paper > span { transition: none; }
+  .mi-reveal-date .mi-arch, .mi-fns .mi-stop { transform: none !important; }
+  .mi-fns .mi-stop { transition: opacity 400ms var(--ease-out); }
+  .mi-path__glow, .mi-path__line { stroke-dashoffset: 0; transition: none; }
+  .mi-sheet__panel { transform: none; transition: opacity 200ms var(--ease-out); opacity: 0; }
+  .mi-sheet.is-open .mi-sheet__panel { opacity: 1; }
+}
+
+/* ---------- painted scenes behind every screen (reels 1-3) ----------
+   Each screen sits on its own FLUX painting (carved arch, silk drapes,
+   flowers, warm glow); portrait art on phones, landscape art on wide
+   screens. A scrim keeps the centre calm so the words stay readable.
+   Motion: the scene settles from a slight zoom when its screen arrives
+   (decoration, once per visit, no movement under reduced motion). */
+.mi-s { isolation: isolate; }
+.mi-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mi-bg::before { content: ''; position: absolute; inset: 0; background: var(--bg-p) center / cover no-repeat; transform: scale(1.06); transition: transform 2400ms var(--ease-out); }
+.mi-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(72% 52% at 50% 50%, rgba(var(--mi-night-rgb), .6), rgba(var(--mi-night-rgb), .32) 78%, rgba(var(--mi-night-rgb), .18)),
+    linear-gradient(180deg, rgba(var(--mi-night-rgb), .4), transparent 22%, transparent 78%, rgba(var(--mi-night-rgb), .5));
+}
+.is-in > .mi-bg::before { transform: none; }
+@media (min-aspect-ratio: 1/1) { .mi-bg::before { background-image: var(--bg-l); } }
+/* The venue screen is a 1040px grid on wide screens; its scene still spans the screen. */
+@media (min-width: 768px) { .mi-venue > .mi-bg { left: calc(50% - 50vw); right: calc(50% - 50vw); } }
+/* The envelope sits on silk drapes; darker so the envelope stays the subject. */
+.mi-env { isolation: isolate; }
+.mi-env .mi-bg::before { transform: none; transition: none; }
+.mi-env .mi-bg::after { background: radial-gradient(60% 50% at 50% 48%, rgba(var(--mi-night-rgb), .25), rgba(var(--mi-night-rgb), .72)); }
+
+/* ---------- velvet curtains between the envelope and the hero ---------- */
+.mi-curtain { position: fixed; inset: 0; z-index: 49; pointer-events: none; }
+.mi-curtain__half { position: absolute; top: 0; bottom: 0; width: 50.5%; overflow: hidden; transition: transform 1600ms var(--ease-in-out); }
+.mi-curtain__half--l { left: 0; transform-origin: left center; }
+.mi-curtain__half--r { right: 0; transform-origin: right center; }
+.mi-curtain__half::before { content: ''; position: absolute; top: 0; bottom: 0; width: 198%; background: var(--cur-p) center / cover no-repeat; }
+.mi-curtain__half--l::before { left: 0; }
+.mi-curtain__half--r::before { right: 0; }
+.mi-curtain__half::after { content: ''; position: absolute; top: 0; bottom: 0; width: 28px; }
+.mi-curtain__half--l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .4)); }
+.mi-curtain__half--r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(0, 0, 0, .4)); }
+@media (min-aspect-ratio: 1/1) { .mi-curtain__half::before { background-image: var(--cur-l); } }
+/* Parting: each half slides to its side and gathers a little, like fabric. */
+.mi-curtain.is-parting .mi-curtain__half--l { transform: translateX(-100%) scaleX(.75); }
+.mi-curtain.is-parting .mi-curtain__half--r { transform: translateX(100%) scaleX(.75); }
+
+.mi--still .mi-bg::before { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-bg::before { transform: none; transition: none; }
+  .mi-curtain { display: none; }
+}
+
+/* ---------- not yet supported design ---------- */
+.mi-unsupported { max-width: 380px; margin: 18vh auto; padding: 28px 24px; text-align: center; border: 1px solid var(--mi-gold); border-radius: 16px; background: rgba(var(--mi-maroon-rgb), .5); font-family: var(--mi-sans); font-size: 14px; line-height: 1.6; }
+.mi-unsupported__title { margin: 0 0 8px; font-family: var(--mi-script); font-size: 34px; color: var(--mi-gold); }
+
+/* ---------- still mode (editor re-render after an edit) ---------- */
+.mi--still .mi-r, .mi--still .mi-h, .mi--still .mi-elephant, .mi--still .mi-r--clip,
+.mi--still .cd-unit, .mi--still .mi-carousel, .mi--still .mi-landscape__lake { transition: none !important; }
+
+/* ---------- reduced motion: fewer, gentler; opacity only, no delays ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mi-r, .mi-h, .mi-h--lead { transform: none; transition: opacity 400ms var(--ease-out); }
+  .mi-r--clip { clip-path: none; transition: none; }
+  .mi-elephant--left { transform: none; }
+  .mi-elephant--right { transform: scaleX(-1); }
+  .mi-petals, .mi-burst { display: none; }
+  .mi-bell, .mi-glow, .mi-pager.is-top .mi-pager__btn--next svg, .mi-music.is-playing svg { animation: none; }
+  /* Screens: keep the fades, drop every spin, flip, slide, zoom and blur. */
+  .mi-countdown .cd-unit, .mi-venue__body .mi-r,
+  .mi-gallery .mi-carousel, .mi-lightbox__img, .mi-blessings .mi-family,
+  .mi-closing .mi-closing__script, .mi-landscape__lake { transform: none !important; }
+  .mi-info .mi-r { filter: none !important; }
+  .mi-countdown .cd-unit { transition: opacity 400ms var(--ease-out); }
+}
+
+/* ==========================================================================
+   Other wedding cards (html.mi-theme-card): each card's own FLUX art in
+   images/motion/<slug>/ and its palette set on <html> by applyTheme().
+   html.mi-theme-light: ivory / pastel cards — pale surfaces, dark text.
+   ========================================================================== */
+/* Hero: crest, words, names, then the couple (as in the royal reel); no lamps. */
+.mi-theme-card .mi-hero { padding-bottom: 76px; }
+.mi-theme-card .mi-glow { display: none; }
+/* The desktop thoranam strip and bell space belong to the Tamil card only. */
+@media (min-width: 768px) {
+  .mi-theme-card .mi-hero::before { content: none; }
+  .mi-theme-card .mi-hero { padding-top: 72px; }
+}
+.mi-crest--card { width: 92px; }
+/* Blush Watercolour Wedding: its heart crest reads small, so it is drawn larger. */
+/* Blush Watercolour Wedding and the four cards restyled like it (2026-12-13): the crest is drawn larger. */
+.mi-crest--card:is([src$="wedding-motifs/watercolor-blush-wedding.svg"], [src$="wedding-motifs/midnight-gold-wedding.svg"], [src$="wedding-motifs/jasmine-temple-wedding.svg"], [src$="wedding-motifs/saffron-sunrise-wedding.svg"], [src$="wedding-motifs/ivory-pearl-wedding.svg"]) { width: clamp(140px, 36vw, 172px); margin-bottom: 4px; }
+/* Uploaded main photo in place of the crest (HERO_PHOTO cards in motion-invite.js) */
+.mi-hero-photo { display: block; width: clamp(150px, 42vw, 210px); height: clamp(150px, 42vw, 210px); margin: 0 auto 16px; object-fit: cover; border-radius: 50%; border: 3px solid var(--mi-gold, #D4A54C); box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+@media (max-width: 700px) { .mi-hero.mi-hero--photo { padding-top: 48px; } }
+.mi-couple {
+  position: relative; z-index: 2; display: block;
+  width: min(44%, 180px); max-height: 30vh; object-fit: contain; margin: 14px auto 0;
+  filter: drop-shadow(0 6px 14px rgba(var(--mi-night-rgb), .45));
+}
+@media (min-width: 768px) { .mi-couple { width: 190px; max-height: 34vh; } }
+.mi-pk--gold i { background: radial-gradient(circle at 35% 35%, var(--mi-gold-hi), var(--mi-gold-deep)); }
+
+/* The couple walking into the arch: the camera moves through it after the
+   envelope (replaces the velvet curtains). */
+.mi-curtain__arch {
+  position: absolute; inset: 0;
+  background: var(--cur-p) center / cover no-repeat;
+  transition: transform 1700ms var(--ease-in-out), opacity 700ms var(--ease-out) 950ms;
+}
+@media (min-aspect-ratio: 1/1) { .mi-curtain__arch { background-image: var(--cur-l); } }
+.mi-curtain--arch.is-parting .mi-curtain__arch { transform: scale(1.45); opacity: 0; }
+
+/* Buttons read on every palette: light-to-deep accent, text in the surface tone. */
+.mi-theme-card .mi-btn:not(.mi-btn--ghost) { background: linear-gradient(180deg, var(--mi-gold-lt), var(--mi-gold-deep)); }
+/* Seal initials: pressed into whatever colour the card's wax is. */
+.mi-theme-card .mi-env__ini { color: rgba(0, 0, 0, .55); text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+
+/* Light cards */
+.mi-theme-light .mi-name { background-image: linear-gradient(100deg, var(--mi-gold-deep) 15%, var(--mi-gold) 50%, var(--mi-gold-deep) 85%); }
+.mi-theme-light .mi-cd.is-since .cd-value { color: var(--mi-gold); }
+/* --mi-maroon is the pale surface on light cards: the scroll's parchment needs the accent + ink. */
+.mi-theme-light .mi-scroll__day { color: var(--mi-gold); }
+.mi-theme-light .mi-scroll__month { color: var(--mi-ink); }
+.mi-theme-light .mi-scroll__paper,
+.mi-theme-light .mi-env__letter { color: var(--mi-ink); }
+.mi-theme-light .mi-env__letter-ini { color: var(--mi-gold); }
+.mi-theme-light .mi-crest { filter: drop-shadow(0 2px 6px rgba(255, 255, 255, .6)); }
+.mi-theme-light .mi-heading__line { opacity: .7; }
+.mi-theme-light .mi-bg::after {
+  background:
+    radial-gradient(72% 52% at 50% 50%, rgba(var(--mi-night-rgb), .72), rgba(var(--mi-night-rgb), .42) 78%, rgba(var(--mi-night-rgb), .22)),
+    linear-gradient(180deg, rgba(var(--mi-night-rgb), .45), transparent 22%, transparent 78%, rgba(var(--mi-night-rgb), .55));
+}
+
+
+/* ==========================================================================
+   Per-card styles (scripts/motion-fx.js -> T.fx): so the wedding cards don't
+   all open, reveal their date and show their photos the same way.
+   ========================================================================== */
+
+/* ---------- opening: carved doors swing into the hall ----------
+   One painting of closed double doors, split at the seam; each leaf turns on
+   its outer hinge, away from the guest, while the view moves in a little.
+   Light spills through the opening gap. (drapes reuse the curtain halves
+   above with the card's own silk.) */
+.mi-curtain--doors { perspective: 1500px; transition: transform 1700ms var(--ease-in-out); }
+.mi-curtain--doors .mi-curtain__half { transition: transform 1600ms var(--ease-in-out); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-curtain--doors .mi-curtain__half::after { top: 0; bottom: 0; left: 0; right: 0; width: auto; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity 1600ms var(--ease-in-out); }
+.mi-curtain--doors.is-parting { transform: scale(1.1); }
+.mi-curtain--doors.is-parting .mi-curtain__half--l { transform: rotateY(100deg); }
+.mi-curtain--doors.is-parting .mi-curtain__half--r { transform: rotateY(-100deg); }
+.mi-curtain--doors.is-parting .mi-curtain__half::after { opacity: 1; }
+.mi-curtain__light {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(40% 70% at 50% 50%, rgba(255, 246, 220, .95), rgba(255, 222, 160, .45) 45%, transparent 75%);
+}
+.mi-curtain--doors.is-parting .mi-curtain__light { animation: mi-door-light 1700ms var(--ease-out) both; }
+@keyframes mi-door-light { 0% { opacity: 0; transform: scaleX(.12); } 30% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.5); } }
+
+/* ---------- opening: strings of flowers and pearls part ---------- */
+.mi-curtain--strands { --sw-w: clamp(14px, 2.4vw, 26px); overflow: hidden; }
+.mi-strands__back { position: absolute; inset: 0; background: var(--cur-p) center / cover no-repeat; }
+.mi-strands__back::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 50%, rgba(var(--mi-night-rgb), .2), rgba(var(--mi-night-rgb), .6)); }
+@media (min-aspect-ratio: 1/1) { .mi-strands__back { background-image: var(--cur-l); } }
+.mi-strands__top {
+  position: absolute; left: 0; right: 0; top: 0; height: 16px;
+  background: linear-gradient(180deg, var(--mi-gold-hi), var(--mi-gold) 45%, var(--mi-gold-deep));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+}
+.mi-strand {
+  --b1: var(--mi-gold-hi); --b2: var(--mi-gold); --b3: var(--mi-gold-deep);
+  position: absolute; top: 6px; bottom: -12px; left: calc(var(--x) * 1%); width: var(--sw-w); margin-left: calc(var(--sw-w) / -2);
+  transform-origin: 50% 0;
+  background:
+    radial-gradient(circle at 40% 36%, var(--b1) 0 18%, var(--b2) 46%, var(--b3) 64%, transparent 68%) 0 var(--o) / 100% calc(var(--sw-w) * 1.08) repeat-y,
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(var(--mi-gold-rgb), .8) 0 calc(50% + .5px), transparent 0);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35));
+  transition: transform 1300ms var(--ease-in-out) calc(var(--dl) * 1ms);
+}
+.mi-strand--1 { --b1: #FFFFFF; --b2: #F4EFE2; --b3: #C9BFA6; }
+.mi-curtain--strands.is-parting .mi-strand { transform: translateX(calc(var(--move) * 1vw)) rotate(calc(var(--sw) * 1deg)); }
+.mi-strands__back { transition: opacity 900ms var(--ease-out) 300ms; }
+.mi-curtain--strands.is-parting .mi-strands__back { opacity: 0; }
+.mi-curtain--strands.is-parting { opacity: 0; transition: opacity 600ms var(--ease-out) 1500ms; }
+
+/* ---------- Save the Date: calendar, sealed card, scratch circles ---------- */
+.mi-dbox {
+  --mi-face-ink: var(--mi-maroon-deep); --mi-face-accent: var(--mi-maroon);
+  position: relative; width: min(100%, 340px); margin: 0 auto; padding: 18px 18px 20px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.mi-theme-light .mi-dbox { --mi-face-ink: var(--mi-ink); --mi-face-accent: var(--mi-gold); }
+.mi-dbox .mi-arch__title { margin-top: 0; }
+.mi-dbox__line { margin: 12px 0 0; font-size: 16px; font-style: italic; line-height: 1.45; opacity: 0; transition: opacity 500ms var(--ease-out) 450ms; }
+.mi-dbox.is-revealed .mi-dbox__line { opacity: 1; }
+.mi-dbox.is-instant *, .mi-dbox.is-instant *::before, .mi-dbox.is-instant *::after { transition: none !important; animation: none !important; }
+.mi-reveal-date .mi-dbox { transform: translateY(26px) scale(.95); transition: opacity 800ms var(--ease-out) var(--d, 0ms), transform 1100ms var(--ease-out) var(--d, 0ms); }
+.mi-reveal-date.is-in .mi-dbox { transform: none; }
+.mi-cal__card:focus-visible, .mi-gate__card:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+
+/* Calendar: the month on paper; the day is ringed by hand when tapped. */
+.mi-cal__card {
+  position: relative; width: min(100%, 262px); padding: 0 12px 12px; border-radius: 12px; cursor: pointer;
+  background: var(--parch) center / cover, #F6E9CC; color: var(--mi-face-ink);
+  box-shadow: inset 0 0 18px rgba(120, 80, 30, .3), 0 14px 28px rgba(0, 0, 0, .35);
+  -webkit-tap-highlight-color: transparent;
+}
+.mi-cal.is-revealed .mi-cal__card { cursor: default; }
+.mi-cal__head {
+  margin: 0 -12px 8px; padding: 9px 10px 8px; border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, var(--mi-gold-lt), var(--mi-gold-deep)); color: var(--mi-on-gold);
+  font-family: var(--mi-caps); font-size: 15px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+}
+.mi-cal__head span { font-family: var(--mi-sans); letter-spacing: .06em; }
+.mi-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 1px; font-family: var(--mi-sans); font-size: 13px; }
+.mi-cal__wd { padding-bottom: 3px; font-size: 10px; font-weight: 700; opacity: .6; }
+.mi-cal__day { position: relative; line-height: 27px; }
+.mi-cal__day--on { font-weight: 700; transition: color 300ms ease 600ms; }
+.mi-cal.is-revealed .mi-cal__day--on { color: var(--mi-face-accent); }
+.mi-cal__ring { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; overflow: visible; pointer-events: none; }
+.mi-cal__ring path { fill: none; stroke: var(--mi-face-accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 800ms var(--ease-in-out) 150ms; }
+.mi-cal.is-revealed .mi-cal__ring path { stroke-dashoffset: 0; }
+
+/* Sealed card: two paper leaves held by the card's wax seal open outward. */
+.mi-gate__card { position: relative; width: min(78%, 236px); aspect-ratio: 4 / 5; perspective: 900px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mi-gate.is-revealed .mi-gate__card { cursor: default; }
+.mi-gate__inside {
+  position: absolute; inset: 0; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--parch) center / cover, #F6E9CC; color: var(--mi-face-ink);
+  box-shadow: inset 0 0 20px rgba(120, 80, 30, .35), 0 14px 28px rgba(0, 0, 0, .35);
+}
+.mi-gate__inside > span { opacity: 0; transition: opacity 500ms var(--ease-out) 550ms; }
+.mi-gate.is-revealed .mi-gate__inside > span { opacity: 1; }
+.mi-face__weekday { font-family: var(--mi-caps); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; }
+.mi-face__day { font-family: var(--mi-sans); font-weight: 700; font-size: 60px; line-height: 1; color: var(--mi-face-accent); }
+.mi-face__month { font-family: var(--mi-caps); font-size: 15px; letter-spacing: .1em; }
+.mi-face__time { margin-top: 4px; font-size: 14px; font-style: italic; }
+.mi-gate__door {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2;
+  background: var(--gpaper) center / cover, var(--mi-maroon-mid);
+  border: 1.5px solid var(--mi-gold); box-shadow: 0 10px 22px rgba(0, 0, 0, .3);
+  transition: transform 1000ms var(--ease-in-out) 200ms;
+}
+.mi-gate__door::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(var(--mi-gold-rgb), .7); border-radius: 6px; pointer-events: none; }
+.mi-gate__door--l { left: 0; transform-origin: left center; border-radius: 10px 0 0 10px; }
+.mi-gate__door--r { right: 0; transform-origin: right center; border-radius: 0 10px 10px 0; }
+.mi-gate.is-revealed .mi-gate__door--l { transform: rotateY(-150deg); }
+.mi-gate.is-revealed .mi-gate__door--r { transform: rotateY(150deg); }
+.mi-gate__seal { position: absolute; left: 50%; top: 50%; z-index: 3; width: 76px; height: 76px; margin: -38px 0 0 -38px; transition: transform 350ms var(--ease-out), opacity 300ms var(--ease-out); }
+.mi-gate__seal-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+.mi-gate__ini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mi-caps); font-size: 15px; font-weight: 700; color: rgba(0, 0, 0, .55); text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+.mi-gate__ini em { font-style: normal; font-size: .8em; margin: 0 1px; }
+.mi-gate.is-revealed .mi-gate__seal { transform: scale(1.3); opacity: 0; }
+.mi-gate__card > .mi-burst { z-index: 4; }
+
+/* Scratch: three gold foil circles over the day, month and year. */
+.mi-scratch__row { position: relative; display: flex; justify-content: center; gap: 14px; margin: 4px 0 2px; }
+.mi-scratch__spot {
+  position: relative; width: 84px; height: 84px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--parch) center / cover, #F6E9CC; color: var(--mi-face-ink);
+  box-shadow: 0 0 0 2px var(--mi-gold), 0 0 0 5px rgba(var(--mi-gold-rgb), .25), 0 10px 20px rgba(0, 0, 0, .35);
+}
+.mi-scratch__val { font-family: var(--mi-sans); font-weight: 700; font-size: 25px; line-height: 1; color: var(--mi-face-accent); }
+.mi-scratch__lbl { margin-top: 4px; font-family: var(--mi-caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.mi-scratch__foil { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: pointer; transition: opacity 450ms var(--ease-out); }
+.mi-scratch__foil.is-clear { opacity: 0; pointer-events: none; }
+@media (max-width: 360px) { .mi-scratch__spot { width: 74px; height: 74px; } .mi-scratch__val { font-size: 22px; } }
+
+/* ---------- Moments: print stack, film strip, arched frames ---------- */
+.mi-moments__hint { margin: 14px 0 0; font-family: var(--mi-caps); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--mi-gold); }
+.mi-gallery--stack .mi-gallery__controls, .mi-gallery--film .mi-gallery__controls { margin-top: 14px; }
+.mi-stack__card:focus-visible, .mi-film__frame:focus-visible, .mi-archph:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 4px; }
+
+/* Stack: prints in white borders, fanned a little; the top one is dealt away. */
+.mi-stack { position: relative; width: min(62vw, 240px); aspect-ratio: 4 / 5; margin: 10px auto 0; touch-action: pan-y; }
+.mi-stack__card {
+  position: absolute; inset: 0; margin: 0; padding: 8px 8px 30px; border: 0; border-radius: 4px; cursor: pointer;
+  background: #FBF7EE; box-shadow: 0 12px 26px rgba(0, 0, 0, .4);
+  transform: translate(calc(var(--k) * 4px), calc(var(--k) * 6px)) rotate(calc(var(--tilt) * min(var(--k), 1) * 1deg)) scale(calc(1 - var(--k) * .03));
+  transition: transform 600ms var(--ease-out);
+}
+.mi-stack__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; pointer-events: none; -webkit-user-drag: none; }
+.mi-stack__card.is-out { transform: translateX(118%) rotate(12deg); transition-duration: 380ms; }
+.mi-stack__card.is-jump { transition: none; }
+
+/* Film: a tilted strip drifting sideways; hover or the button pauses it. */
+.mi-gallery--film { overflow-x: clip; }
+.mi-film {
+  --fh: clamp(120px, 22vh, 170px);
+  position: relative; width: calc(100% + 68px); margin: 14px -34px 0; padding: 18px 0; overflow: hidden;
+  background: #17110D; transform: rotate(-3deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+}
+.mi-film::before, .mi-film::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 244, 220, .85) 7px 17px, transparent 17px 24px);
+}
+.mi-film::before { top: 5px; }
+.mi-film::after { bottom: 5px; }
+.mi-film__track { display: flex; width: max-content; animation: mi-film calc(var(--frames) * 4.2s) linear infinite; }
+.mi-film.is-paused .mi-film__track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .mi-film:hover .mi-film__track { animation-play-state: paused; } }
+.mi-film__frame { flex: none; width: calc(var(--fh) * .8); height: var(--fh); margin: 0 5px; padding: 0; border: 0; border-radius: 3px; overflow: hidden; cursor: pointer; background: #000; }
+.mi-film__frame img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+@keyframes mi-film { to { transform: translateX(-50%); } }
+
+/* Arches: arched gold frames; the middle column sits a little higher. */
+.mi-arches { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; width: min(100%, 520px); margin: 14px auto 0; }
+.mi-arches > .mi-archph { width: calc((100% - (var(--cols) - 1) * 12px) / var(--cols)); }
+.mi-arches--1 { --cols: 1; width: min(62%, 230px); }
+.mi-arches--2, .mi-arches--4 { --cols: 2; width: min(100%, 360px); }
+.mi-archph {
+  aspect-ratio: 3 / 4; margin: 0; padding: 4px; border: 0; border-radius: 999px 999px 12px 12px; cursor: pointer;
+  background: linear-gradient(135deg, var(--mi-gold-hi), var(--mi-gold-deep) 35%, var(--mi-gold-lt) 60%, var(--mi-gold-deep));
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .4);
+}
+.mi-archph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 9px 9px; pointer-events: none; -webkit-user-drag: none; }
+.mi-archph.is-mid { translate: 0 -14px; }
+@media (min-width: 768px) { .mi-arches--7, .mi-arches--8 { --cols: 4; width: min(100%, 640px); } .mi-arches--7 .mi-archph, .mi-arches--8 .mi-archph { translate: none !important; } }
+
+/* ---------- still mode + reduced motion for the per-card styles ---------- */
+.mi--still .mi-dbox, .mi--still .mi-archph { transition: none !important; }
+.mi--still .mi-film__track { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-reveal-date .mi-dbox { transform: none !important; }
+  .mi-gate__door, .mi-cal__ring path, .mi-stack__card { transition: none; }
+  .mi-gate.is-revealed .mi-gate__door { opacity: 0; }
+  .mi-film__track { animation: none; }
+  .mi-film { transform: none; overflow-x: auto; }
+}
+
+/* ---------- openings, set two ---------- */
+.mi-curtain__back { position: absolute; inset: 0; background: var(--cur-p) center / cover no-repeat; }
+.mi-curtain__back::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 50%, rgba(var(--mi-night-rgb), .2), rgba(var(--mi-night-rgb), .62)); }
+@media (min-aspect-ratio: 1/1) { .mi-curtain__back { background-image: var(--cur-l); } }
+.mi-curtain__back { transition: opacity 900ms var(--ease-out) 300ms; }
+.mi-curtain.is-parting .mi-curtain__back { opacity: 0; }
+
+/* Shutters: like the doors, but they swing out toward the guest. */
+.mi-curtain--shutters { perspective: 1300px; }
+.mi-curtain--shutters .mi-curtain__half { transition: transform 1500ms var(--ease-in-out); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-curtain--shutters .mi-curtain__half::after { top: 0; bottom: 0; left: 0; right: 0; width: auto; background: rgba(255, 240, 210, .5); opacity: 0; transition: opacity 1500ms var(--ease-in-out); }
+.mi-curtain--shutters.is-parting .mi-curtain__half--l { transform: rotateY(-100deg); }
+.mi-curtain--shutters.is-parting .mi-curtain__half--r { transform: rotateY(100deg); }
+.mi-curtain--shutters.is-parting .mi-curtain__half::after { opacity: 1; }
+.mi-curtain--shutters.is-parting .mi-curtain__light,
+.mi-curtain--portal.is-parting .mi-curtain__light { animation: mi-door-light 1700ms var(--ease-out) both; }
+
+/* Portal: the carved doorway rushes toward the guest, then light. */
+.mi-curtain--portal.is-parting .mi-curtain__arch { transform: scale(2.6); opacity: 0; transition: transform 1700ms var(--ease-in-out), opacity 650ms var(--ease-out) 1000ms; }
+.mi-curtain--portal .mi-curtain__arch { transform-origin: 50% 54%; }
+
+/* Lotus: petals around a glowing heart open outward, the inner ring first. */
+.mi-lotus__petal {
+  position: absolute; left: 50%; top: 50%; width: 36vmax; height: 74vmax; margin-left: -18vmax; margin-top: -74vmax;
+  transform-origin: 50% 100%; transform: rotate(var(--a));
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(60% 80% at 50% 92%, var(--mi-gold-hi), var(--mi-gold) 45%, var(--mi-gold-deep) 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .25), 0 0 18px rgba(0, 0, 0, .3);
+  transition: transform 1400ms var(--ease-in-out) var(--dl), opacity 700ms var(--ease-out) calc(var(--dl) + 650ms);
+}
+.mi-lotus__petal--in { width: 26vmax; height: 44vmax; margin-left: -13vmax; margin-top: -44vmax; background: radial-gradient(60% 80% at 50% 92%, #FFFFFF, var(--mi-ivory-hi) 50%, var(--mi-gold-lt) 100%); }
+.mi-lotus__core { position: absolute; left: 50%; top: 50%; width: 16vmax; height: 16vmax; margin: -8vmax 0 0 -8vmax; border-radius: 50%; background: radial-gradient(circle, #FFF8E4, var(--mi-gold-hi) 40%, rgba(var(--mi-gold-rgb), 0) 70%); transition: transform 1300ms var(--ease-in-out), opacity 600ms var(--ease-out) 700ms; }
+.mi-curtain--lotus.is-parting .mi-lotus__petal { transform: rotate(calc(var(--a) + 24deg)) translateY(-26vmax) scale(1.35, .55); opacity: 0; }
+.mi-curtain--lotus.is-parting .mi-lotus__core { transform: scale(5); opacity: 0; }
+
+/* Petal shower: petals sweep down the screen as the silk fades. */
+.mi-fall {
+  position: absolute; left: var(--x); top: 0; width: var(--s); height: calc(var(--s) * .72); opacity: 0;
+  border-radius: 70% 0 70% 0; transform: translate(0, var(--y0)) rotate(0deg);
+  background: linear-gradient(135deg, var(--mi-gold-hi), var(--mi-gold) 60%, var(--mi-gold-deep));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3));
+}
+.mi-fall--1 { background: linear-gradient(135deg, #FFFFFF, #F4EAD8 60%, #D8C9AA); }
+.mi-fall--2 { background: linear-gradient(135deg, #FFD3DC, #E8798F 55%, #B8405A); }
+.mi-curtain--petals.is-parting .mi-fall { animation: mi-fall-sweep 1500ms cubic-bezier(.45, .05, .55, .95) var(--dl) both; }
+@keyframes mi-fall-sweep {
+  0% { opacity: 0; transform: translate(0, var(--y0)) rotate(0deg); }
+  6% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 118vh) rotate(var(--r)); }
+}
+.mi-curtain--petals .mi-curtain__back { transition: opacity 1000ms var(--ease-in-out) 350ms; }
+
+/* Glow: an arch of warm light opens out to fill the screen, then fades. */
+.mi-glowarch {
+  position: absolute; left: 50%; top: 50%; width: 34vmin; height: 50vmin; margin: -25vmin 0 0 -17vmin;
+  border-radius: 50% 50% 4% 4% / 38% 38% 4% 4%; border: 2px solid var(--mi-gold-lt);
+  background: radial-gradient(70% 60% at 50% 60%, #FFF9EC, rgba(255, 236, 196, .9) 45%, rgba(var(--mi-gold-rgb), .55));
+  box-shadow: 0 0 40px 10px rgba(255, 226, 170, .55), inset 0 0 30px rgba(255, 255, 255, .7);
+  transition: transform 1300ms cubic-bezier(.6, 0, .4, 1);
+}
+.mi-curtain--glow.is-parting .mi-glowarch { transform: scale(7); }
+.mi-curtain--glow.is-parting .mi-curtain__back { opacity: 1; }
+.mi-curtain--glow.is-parting { opacity: 0; transition: opacity 600ms var(--ease-out) 1150ms; }
+
+/* ---------- Save the Date, set two ---------- */
+.mi-flipd__tap, .mi-ringd__tap, .mi-diya__tap, .mi-stamp__tap, .mi-tagd__tap { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px; }
+.mi-dbox.is-revealed [data-mi-datebox] { cursor: default; }
+.mi-flipd__tap:focus-visible, .mi-ringd__tap:focus-visible, .mi-diya__tap:focus-visible, .mi-stamp__tap:focus-visible, .mi-tagd__tap:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+.mi-dbox [data-mi-datebox] > .mi-burst { z-index: 5; }
+
+/* Flip: three tiles turn over in turn. */
+.mi-flipd__tap { display: flex; justify-content: center; gap: 12px; padding: 4px; }
+.mi-flipd__tile { display: flex; flex-direction: column; align-items: center; perspective: 600px; }
+.mi-flipd__card { position: relative; display: block; width: 78px; height: 92px; transform-style: preserve-3d; transition: transform 800ms var(--ease-in-out) calc(var(--i) * 170ms); }
+.mi-flipd__side {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  font-family: var(--mi-sans); font-weight: 700; font-size: 27px; box-shadow: 0 10px 20px rgba(0, 0, 0, .35);
+}
+.mi-flipd__side::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .25); }
+.mi-flipd__side--front { background: linear-gradient(180deg, var(--mi-gold-lt), var(--mi-gold-deep)); color: var(--mi-on-gold); font-size: 30px; }
+.mi-flipd__side--back { background: var(--parch) center / cover, #F6E9CC; color: var(--mi-face-accent); transform: rotateX(180deg); }
+.mi-flipd.is-revealed .mi-flipd__card { transform: rotateX(180deg); }
+.mi-flipd__lbl { margin-top: 7px; font-family: var(--mi-caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--mi-gold); }
+@media (max-width: 360px) { .mi-flipd__card { width: 70px; height: 84px; } .mi-flipd__side { font-size: 24px; } }
+
+/* Ring box: the lid lifts up and over; the date is engraved inside it. */
+.mi-ringd__tap { display: block; width: 210px; padding-top: 96px; perspective: 700px; }
+.mi-ringd__lid { position: absolute; left: 0; right: 0; top: 96px; height: 96px; z-index: 2; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform 1000ms var(--ease-in-out) 100ms; }
+.mi-ringd__out, .mi-ringd__in { position: absolute; inset: 0; border-radius: 16px 16px 6px 6px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-ringd__out { background: radial-gradient(80% 90% at 50% 20%, rgba(255, 255, 255, .22), transparent 60%), linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); border: 2px solid var(--mi-gold); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .18); }
+.mi-ringd__out::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--mi-gold-lt); }
+.mi-ringd__in {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transform: rotateX(180deg);
+  border-radius: 6px 6px 16px 16px; background: radial-gradient(90% 90% at 50% 50%, #FFFDF6, #EFE4CF); border: 2px solid var(--mi-gold); color: var(--mi-face-ink);
+}
+.mi-ringd__date { font-family: var(--mi-caps); font-size: 19px; font-weight: 700; letter-spacing: .08em; color: var(--mi-gold-deep); text-shadow: 0 1px 0 rgba(255, 255, 255, .8), 0 -1px 0 rgba(0, 0, 0, .15); }
+.mi-theme-light .mi-ringd__date { color: var(--mi-gold); }
+.mi-ringd__base {
+  position: relative; display: flex; align-items: center; justify-content: center; height: 96px; padding-top: 16px; border-radius: 6px 6px 16px 16px;
+  background: linear-gradient(180deg, var(--mi-maroon-deep), var(--mi-maroon-mid)); border: 2px solid var(--mi-gold); box-shadow: 0 14px 26px rgba(0, 0, 0, .4);
+}
+.mi-ringd__slot { position: relative; width: 130px; height: 46px; border-radius: 24px; background: linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .2)); box-shadow: inset 0 4px 10px rgba(0, 0, 0, .5); }
+.mi-ringd__band { position: absolute; left: 50%; top: -22px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; border: 7px solid var(--mi-gold); border-bottom-color: var(--mi-gold-deep); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+.mi-ringd__gem { position: absolute; left: 50%; top: -38px; width: 22px; height: 22px; margin-left: -11px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFFFF, #CDE8FF 45%, #8FB8E0); box-shadow: 0 0 12px rgba(255, 255, 255, .8); }
+.mi-ringd.is-revealed .mi-ringd__lid { transform: rotateX(180deg); }
+.mi-ringd__band, .mi-ringd__gem { opacity: 0; transition: opacity 400ms var(--ease-out) 450ms, box-shadow 600ms ease 900ms; }
+.mi-ringd.is-revealed .mi-ringd__band, .mi-ringd.is-revealed .mi-ringd__gem { opacity: 1; }
+.mi-ringd.is-revealed .mi-ringd__gem { box-shadow: 0 0 22px 6px rgba(255, 255, 255, .9); }
+
+/* Diya: a tap lights the lamp; the date warms up in its glow. */
+.mi-diya__tap { display: block; width: 150px; height: 120px; }
+.mi-diya__bowl {
+  position: absolute; left: 50%; bottom: 8px; width: 120px; height: 46px; margin-left: -60px;
+  border-radius: 6px 60px 60px 60px / 6px 46px 46px 46px;
+  background: radial-gradient(70% 90% at 40% 20%, #F7D38A, #C9862F 55%, #8A4E12); box-shadow: 0 8px 14px rgba(0, 0, 0, .45), inset 0 6px 0 rgba(90, 40, 0, .35);
+}
+.mi-diya__bowl::before { content: ''; position: absolute; left: -18px; top: 2px; width: 34px; height: 16px; border-radius: 50% 0 0 50%; background: linear-gradient(180deg, #E8B25E, #A8651D); transform: skewY(-12deg); }
+.mi-diya__wick { position: absolute; left: calc(50% - 64px); bottom: 50px; width: 4px; height: 12px; border-radius: 2px; background: #3A2410; transform: rotate(-20deg); }
+.mi-diya__flame {
+  position: absolute; left: calc(50% - 78px); bottom: 56px; width: 26px; height: 46px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(50% 60% at 50% 70%, #FFFFFF, #FFE27A 35%, #FF9A1F 70%, rgba(255, 80, 0, 0) 100%);
+  transform-origin: 50% 90%; transform: scale(0); opacity: 0;
+  transition: transform 500ms var(--ease-out) 150ms, opacity 300ms var(--ease-out) 150ms;
+}
+.mi-diya__glow { position: absolute; left: calc(50% - 65px); bottom: 70px; width: 300px; height: 300px; margin: 0 0 -150px -150px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 130, .55), rgba(255, 190, 90, .16) 45%, transparent 70%); opacity: 0; transform: scale(.4); transition: opacity 800ms var(--ease-out) 250ms, transform 1200ms var(--ease-out) 250ms; pointer-events: none; }
+.mi-diya.is-revealed .mi-diya__flame { transform: scale(1); opacity: 1; animation: mi-diya-flicker 1600ms ease-in-out 700ms infinite; }
+.mi-diya.is-revealed .mi-diya__glow { opacity: 1; transform: scale(1); }
+@keyframes mi-diya-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.06, .95) rotate(2deg); } 60% { transform: scale(.96, 1.05) rotate(-1deg); } }
+.mi-diya__date { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 6px; color: var(--mi-ink); opacity: .1; filter: blur(2px); transition: opacity 900ms var(--ease-out) 450ms, filter 900ms var(--ease-out) 450ms; }
+.mi-diya__date .mi-face__day { font-size: 54px; color: var(--mi-gold); text-shadow: 0 0 18px rgba(255, 200, 110, .55); }
+.mi-diya.is-revealed .mi-diya__date { opacity: 1; filter: none; }
+
+/* Stamp: the stamp comes down, presses, lifts away; the date is inked. */
+.mi-stamp__tap {
+  display: flex; align-items: center; justify-content: center; width: 230px; height: 170px;
+  background: var(--parch) center / cover, #F6E9CC; box-shadow: inset 0 0 18px rgba(120, 80, 30, .3), 0 14px 28px rgba(0, 0, 0, .35);
+}
+.mi-stamp__ink {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 128px; height: 128px; border-radius: 50%;
+  border: 3px double var(--mi-face-accent); outline: 2px solid var(--mi-face-accent); outline-offset: 4px; color: var(--mi-face-accent);
+  transform: rotate(-9deg) scale(1.08); opacity: 0; transition: opacity 120ms linear 560ms, transform 260ms var(--ease-out) 560ms;
+}
+.mi-stamp__top { font-family: var(--mi-caps); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.mi-stamp__day { font-family: var(--mi-sans); font-weight: 700; font-size: 44px; line-height: 1; }
+.mi-stamp__my { font-family: var(--mi-caps); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.mi-stamp.is-revealed .mi-stamp__ink { opacity: .88; transform: rotate(-9deg); }
+.mi-stamp__tool { position: absolute; left: 50%; top: 50%; width: 120px; height: 150px; margin: -150px 0 0 -60px; opacity: 0; pointer-events: none; z-index: 3; }
+.mi-stamp__knob { position: absolute; left: 50%; top: 0; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--mi-gold-hi), var(--mi-gold-deep)); box-shadow: 0 4px 8px rgba(0, 0, 0, .4); }
+.mi-stamp__neck { position: absolute; left: 50%; top: 40px; width: 22px; height: 62px; margin-left: -11px; background: linear-gradient(90deg, #5A3A1E, #9A6A3C 50%, #5A3A1E); }
+.mi-stamp__foot { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; border-radius: 10px; background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); border: 2px solid var(--mi-gold); box-shadow: 0 10px 18px rgba(0, 0, 0, .45); }
+.mi-stamp.is-revealed .mi-stamp__tool { animation: mi-stamp-press 1300ms var(--ease-in-out) both; }
+@keyframes mi-stamp-press {
+  0% { opacity: 0; transform: translateY(-70px); }
+  20% { opacity: 1; transform: translateY(-50px); }
+  42% { transform: translateY(25px) scale(1); }
+  50% { transform: translateY(25px) scale(.96, .92); }
+  62% { opacity: 1; transform: translateY(18px); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+
+/* Tag: the bow comes undone and the tag drops down on its string, swinging. */
+.mi-tagd__tap { display: block; width: 220px; height: 250px; }
+.mi-tagd__knot { position: absolute; left: 50%; top: 14px; width: 18px; height: 16px; margin-left: -9px; border-radius: 6px; background: linear-gradient(180deg, var(--mi-gold-lt), var(--mi-gold-deep)); z-index: 2; }
+.mi-tagd__loop { position: absolute; top: 2px; width: 46px; height: 32px; border: 7px solid var(--mi-gold); border-radius: 50%; transition: transform 500ms var(--ease-out), opacity 400ms var(--ease-out); }
+.mi-tagd__loop--l { left: calc(50% - 50px); transform: rotate(-12deg); }
+.mi-tagd__loop--r { left: calc(50% + 4px); transform: rotate(12deg); }
+.mi-tagd__tail { position: absolute; top: 26px; width: 8px; height: 40px; background: var(--mi-gold-deep); border-radius: 0 0 3px 3px; transition: transform 500ms var(--ease-out), opacity 400ms var(--ease-out); }
+.mi-tagd__tail--l { left: calc(50% - 14px); transform: rotate(18deg); transform-origin: 50% 0; }
+.mi-tagd__tail--r { left: calc(50% + 6px); transform: rotate(-18deg); transform-origin: 50% 0; }
+.mi-tagd.is-revealed .mi-tagd__loop--l { transform: translate(-26px, 10px) rotate(-60deg) scale(.6); opacity: 0; }
+.mi-tagd.is-revealed .mi-tagd__loop--r { transform: translate(26px, 10px) rotate(60deg) scale(.6); opacity: 0; }
+.mi-tagd.is-revealed .mi-tagd__tail { opacity: 0; transform: translateY(20px); }
+.mi-tagd__string { position: absolute; left: 50%; top: 24px; width: 2px; height: 46px; margin-left: -1px; background: var(--mi-gold); transform-origin: 50% 0; transform: scaleY(0); transition: transform 350ms var(--ease-out) 250ms; }
+.mi-tagd.is-revealed .mi-tagd__string { transform: none; }
+.mi-tagd__tag {
+  position: absolute; left: 50%; top: 66px; width: 150px; height: 170px; margin-left: -75px; padding-top: 22px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--mi-face-ink);
+  background: var(--parch) center / cover, #F6E9CC; border: 1.5px solid var(--mi-gold);
+  clip-path: polygon(24% 0, 76% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+  transform-origin: 50% -40px; opacity: 0; transform: translateY(-40px);
+}
+.mi-tagd__tag .mi-face__day { font-size: 46px; }
+.mi-tagd__hole { position: absolute; left: 50%; top: 10px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: rgba(var(--mi-deep-rgb), .8); box-shadow: 0 0 0 2px var(--mi-gold); }
+.mi-tagd.is-revealed .mi-tagd__tag { animation: mi-tag-swing 1600ms var(--ease-out) 450ms both; }
+@keyframes mi-tag-swing {
+  0% { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+  20% { opacity: 1; transform: translateY(0) rotate(14deg); }
+  45% { transform: rotate(-9deg); }
+  65% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
+}
+.mi-dbox.is-instant .mi-tagd__tag, .mi-dbox.is-instant .mi-stamp__tool { animation: none !important; }
+.mi-dbox.is-instant .mi-tagd__tag { opacity: 1; transform: none; }
+.mi-dbox.is-instant .mi-stamp__tool { opacity: 0; }
+
+/* ---------- Moments, set two ---------- */
+/* Lights: prints clipped to a sagging string of twinkling bulbs. */
+.mi-lights { width: min(100%, 520px); margin: 8px auto 0; }
+.mi-lights__row { --wh: 34px; position: relative; height: calc(var(--wh) + min(30vw, 150px) * 1.3 + 16px); }
+.mi-lights__wire { position: absolute; left: 0; top: 0; width: 100%; height: var(--wh); overflow: visible; }
+.mi-lights__wire path { fill: none; stroke: rgba(var(--mi-gold-rgb), .85); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.mi-lights__bulb { position: absolute; top: calc(var(--sy) * var(--wh)); width: 8px; height: 11px; margin: -2px 0 0 -4px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: #FFF4C8; box-shadow: 0 0 8px 3px rgba(255, 220, 140, .75); animation: mi-twinkle 2400ms ease-in-out var(--dl) infinite; }
+@keyframes mi-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.mi-lights__print {
+  position: absolute; top: calc(var(--sy) * var(--wh) - 4px); width: min(30vw, 150px); margin-left: calc(min(30vw, 150px) / -2);
+  padding: 6px 6px 22px; border: 0; border-radius: 2px; background: #FBF7EE; cursor: pointer; box-shadow: 0 10px 18px rgba(0, 0, 0, .4);
+}
+.mi-lights__print::before { content: ''; position: absolute; left: 50%; top: -8px; width: 12px; height: 20px; margin-left: -6px; border-radius: 2px; background: linear-gradient(90deg, #8A5A2C, #C08A50 50%, #8A5A2C); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.mi-lights__print img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.mi-lights__print > img { animation: none; }
+.mi-gallery--lights .mi-lights__print { transform-origin: 50% 0; }
+.mi-gallery--lights.is-in .mi-lights__print { animation: mi-sway-print var(--du) ease-in-out 1200ms infinite alternate; }
+@keyframes mi-sway-print { from { rotate: calc(var(--rot) - 1.5deg); } to { rotate: calc(var(--rot) + 1.5deg); } }
+.mi-lights__print { rotate: var(--rot); }
+
+/* Swing: framed photos hung from a nail, each swaying at its own pace. */
+.mi-swing { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 14px; width: min(100%, 520px); margin: 40px auto 0; }
+.mi-swing--1 { --cols: 1; width: min(60%, 220px); }
+.mi-swing--2, .mi-swing--4 { --cols: 2; width: min(100%, 360px); }
+.mi-swing__frame { width: calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.mi-swing__body {
+  position: relative; display: block; padding: 6px; transform-origin: 50% -26px;
+  background: linear-gradient(135deg, var(--mi-gold-hi), var(--mi-gold-deep) 30%, var(--mi-gold-lt) 55%, var(--mi-gold-deep) 80%, var(--mi-gold-hi));
+  box-shadow: 0 12px 22px rgba(0, 0, 0, .45);
+}
+.mi-swing__body img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 4px solid #FBF4E2; pointer-events: none; -webkit-user-drag: none; }
+.mi-swing__wire { position: absolute; left: 0; right: 0; top: -26px; width: 100%; height: 30px; overflow: visible; }
+.mi-swing__wire path { fill: none; stroke: rgba(var(--mi-gold-rgb), .9); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.mi-swing__nail { position: absolute; left: 50%; top: -31px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF0C0, var(--mi-gold-deep)); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.mi-gallery--swing.is-in .mi-swing__body { animation: mi-swing var(--du) ease-in-out var(--dl) infinite alternate; }
+@keyframes mi-swing { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+
+/* Album: a book; each page turns over the spine. */
+.mi-album { position: relative; width: min(64vw, 250px); aspect-ratio: 4 / 5; margin: 12px auto 0; perspective: 1200px; touch-action: pan-y; }
+.mi-album__cover { position: absolute; inset: -8px -10px -10px -14px; border-radius: 4px 10px 10px 4px; background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); border: 2px solid var(--mi-gold); box-shadow: 0 16px 30px rgba(0, 0, 0, .45); }
+.mi-album__page, .mi-album__front, .mi-album__rear {
+  position: absolute; inset: 0; margin: 0; padding: 10px; border: 0; border-radius: 2px 6px 6px 2px;
+  background: linear-gradient(90deg, #E6DCC8, #FBF6EA 9%, #FBF6EA); box-shadow: 2px 0 0 #EDE3CF, 4px 0 0 #E1D5BD, 6px 1px 0 #D4C6AA;
+}
+.mi-album__page { cursor: pointer; }
+.mi-album__page img, .mi-album__front img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; pointer-events: none; -webkit-user-drag: none; }
+.mi-album__page::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: linear-gradient(90deg, rgba(0, 0, 0, .22), transparent); pointer-events: none; }
+.mi-album__leaf { position: absolute; inset: 0; z-index: 3; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 760ms var(--ease-in-out); pointer-events: none; }
+.mi-album__leaf.is-turning { transform: rotateY(-180deg); }
+.mi-album__leaf.is-back { transform: rotateY(-180deg); }
+.mi-album__leaf.is-back.is-turning { transform: none; }
+.mi-album__front, .mi-album__rear { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-album__rear { transform: rotateY(180deg); background: linear-gradient(270deg, #E6DCC8, #FBF6EA 12%); }
+.mi-album__page:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+
+/* Coverflow: the middle photo faces the guest, the others turn away. */
+.mi-cflow { position: relative; width: 100%; height: calc(min(46vw, 210px) * 1.25 + 20px); margin: 12px auto 0; perspective: 900px; touch-action: pan-y; overflow: hidden; }
+.mi-cflow__item {
+  position: absolute; left: 50%; top: 10px; width: min(46vw, 210px); aspect-ratio: 4 / 5; margin: 0 0 0 calc(min(46vw, 210px) / -2); padding: 4px; border: 0; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(135deg, var(--mi-gold-hi), var(--mi-gold-deep) 40%, var(--mi-gold-lt));
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .45);
+  transform: translateX(calc(var(--o, 0) * 70%)) rotateY(calc(var(--o, 0) * -38deg)) scale(calc(1 - var(--ao, 0) * .16));
+  opacity: calc(1 - max(var(--ao, 0) - 2, 0)); filter: brightness(calc(1 - var(--ao, 0) * .2));
+  transition: transform 650ms var(--ease-out), opacity 400ms var(--ease-out), filter 400ms var(--ease-out);
+}
+.mi-cflow__item img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5px; pointer-events: none; -webkit-user-drag: none; }
+.mi-cflow__item:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 4px; }
+
+/* Spotlight: one photo at a time under a beam of light, slowly drifting in. */
+.mi-spot { position: relative; width: min(74vw, 300px); margin: 6px auto 0; padding-top: 40px; touch-action: pan-y; }
+.mi-spot__beam { position: absolute; left: 50%; top: -60px; width: 150%; height: 130%; transform: translateX(-50%); pointer-events: none; background: conic-gradient(from 160deg at 50% 0, transparent 0deg, rgba(255, 238, 200, .28) 20deg, rgba(255, 238, 200, .28) 40deg, transparent 60deg); filter: blur(6px); }
+.mi-spot__frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; margin: 0; padding: 5px; border: 0; border-radius: 6px; cursor: pointer; overflow: hidden; background: linear-gradient(135deg, var(--mi-gold-hi), var(--mi-gold-deep) 40%, var(--mi-gold-lt)); box-shadow: 0 18px 36px rgba(0, 0, 0, .5), 0 0 40px rgba(255, 230, 180, .25); }
+.mi-spot__img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: cover; border-radius: 3px; opacity: 0; transition: opacity 900ms var(--ease-in-out); pointer-events: none; -webkit-user-drag: none; }
+.mi-spot__img.is-on { opacity: 1; animation: mi-kenburns 6000ms linear both; }
+@keyframes mi-kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
+.mi-spot__dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.mi-spot__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(var(--mi-gold-rgb), .35); transition: background-color 300ms ease, transform 300ms var(--ease-out); }
+.mi-spot__dot.is-on { background: var(--mi-gold); transform: scale(1.3); }
+.mi-spot__frame:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 4px; }
+
+/* ---------- still mode + reduced motion, set two ---------- */
+.mi--still .mi-lights__print, .mi--still .mi-swing__frame { transition: none !important; }
+.mi--still .mi-swing__body, .mi--still .mi-lights__print, .mi--still .mi-spot__img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-swing__body, .mi-lights__print, .mi-lights__bulb, .mi-spot__img.is-on, .mi-diya.is-revealed .mi-diya__flame { animation: none !important; }
+  .mi-flipd__card, .mi-ringd__lid, .mi-album__leaf, .mi-cflow__item { transition: none; }
+  .mi-stamp.is-revealed .mi-stamp__tool, .mi-tagd.is-revealed .mi-tagd__tag { animation: none; }
+  .mi-tagd.is-revealed .mi-tagd__tag { opacity: 1; transform: none; }
+}
+
+/* Birthday cards (one name): the card's theme word, a "Turning N" badge and "6th Birthday Party". */
+.mi-names--solo { margin-bottom: 10px; }
+.mi-bday { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 12px; }
+.mi-bday__script { font-family: var(--mi-script); font-size: clamp(30px, 8vw, 46px); line-height: 1.1; color: var(--mi-gold); }
+.mi-bday__age { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid var(--mi-gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--mi-gold) 22%, transparent); color: var(--mi-ivory); }
+.mi-bday__age small { font-family: var(--mi-caps); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--mi-gold); }
+.mi-bday__age b { font-family: InvDigits, var(--mi-sans); font-size: 34px; line-height: 1; font-weight: 700; }
+.mi-bday__caps { font-family: var(--mi-caps); font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--mi-gold); }
+
+/* Every wedding card closing (2026-12-12): ONE background, the card's bottom picture
+   filling the whole screen; the words sit in its sky, "Created with" at the foot. */
+.mi-closing--land { justify-content: flex-start; padding-top: clamp(64px, 11vh, 120px); background: #FAF5EC; overflow: hidden; }
+.mi-closing--land-dark { background: #3A0A14; }
+.mi-closing--land > :not(.mi-landscape) { position: relative; z-index: 3; }
+.mi-closing--land > .mi-divider { margin-top: 0; }
+.mi-closing--land > .mi-landscape { position: absolute; inset: 0; margin: 0; height: auto; z-index: 0; }
+.mi-closing--land .mi-landscape__lake { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; -webkit-mask-image: none; mask-image: none; z-index: 0; }
+.mi-closing--land .mi-landscape::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(250, 245, 236, .92) 0%, rgba(250, 245, 236, .8) 40%, rgba(250, 245, 236, .3) 68%, rgba(250, 245, 236, 0) 85%); }
+.mi-closing--land-dark .mi-landscape::after { background: linear-gradient(180deg, rgba(58, 10, 20, .92) 0%, rgba(58, 10, 20, .8) 40%, rgba(58, 10, 20, .3) 68%, rgba(58, 10, 20, 0) 85%); }
+.mi-closing--land .mi-elephant, .mi-closing--land .mi-land__banana, .mi-closing--land .mi-land__lotus { position: absolute; z-index: 2; }
+.mi-closing--land .mi-land__banana { bottom: 2%; width: 24%; max-width: 210px; }
+.mi-closing--land .mi-land__banana--left { left: -3%; }
+.mi-closing--land .mi-land__banana--right { right: -3%; transform: scaleX(-1); }
+.mi-closing--land .mi-land__lotus { bottom: -2px; left: 12%; width: 76%; }
+.mi-closing--land .mi-elephant { bottom: 2%; }
+.mi-closing--land .mi-credit { margin-top: auto; }
+.mi-closing--land:not(.mi-closing--land-dark) .mi-credit--clear { color: #3D2E1E; text-shadow: 0 1px 3px #FAF5EC, 0 0 12px #FAF5EC; }
+.mi-closing--land:not(.mi-closing--land-dark) .mi-credit a { color: #7A1C28; }
+
+
+
+/* Arches, tall variant (Telugu Pelli, 2026-12-12): narrow, tall temple-arch frames filling the screen.
+   Sized by the screen height (--rh = one row's height) so every row fits without scrolling. */
+.mi-gallery--arches:has(.mi-arches--tall) { padding-left: 18px; padding-right: 18px; }
+.mi-arches.mi-arches--tall { --rh: 30vh; --gx: 12px; gap: 16px var(--gx); margin-top: 18px;
+  width: min(100%, calc(var(--cols) * var(--rh) * .5556 + (var(--cols) - 1) * var(--gx))); }
+.mi-arches--tall.mi-arches--1, .mi-arches--tall.mi-arches--2, .mi-arches--tall.mi-arches--3 { --rh: 50vh; }
+.mi-arches--tall > .mi-archph { aspect-ratio: 5 / 9; width: calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols)); }
+.mi-arches--tall > .mi-archph.is-mid { translate: 0 -10px; }
+@media (min-width: 768px) { .mi-arches.mi-arches--tall { --gx: 18px; } }
+
+/* ---------- Wedding Moments (2026-12-12): photo-shaped frames, as large as the screen allows ----------
+   fitMoments() (motion-invite.js) sets --ar (each photo's own width/height) on every photo button,
+   and --ph (photo height), --gar (the set's typical shape) and the width on the style's container. */
+.mi-gallery--wed { padding-left: 18px; padding-right: 18px; }
+/* Hung frames */
+.mi-gallery--wed .mi-swing { max-width: 100%; gap: 36px 16px; }
+.mi-gallery--wed .mi-swing__frame { width: calc(var(--ph, 160px) * var(--ar, .8) + 20px); }
+.mi-gallery--wed .mi-swing__body img { width: 100%; height: var(--ph, 160px); aspect-ratio: auto; }
+/* Arched frames */
+.mi-gallery--wed .mi-arches { max-width: 100%; gap: 26px 14px; }
+.mi-gallery--wed .mi-arches > .mi-archph { width: calc(var(--ph, 160px) * var(--ar, .8) + 8px); aspect-ratio: auto; }
+.mi-gallery--wed .mi-arches > .mi-archph img { height: var(--ph, 160px); }
+/* Prints on fairy lights */
+.mi-gallery--wed .mi-lights { width: 100%; }
+.mi-gallery--wed .mi-lights__row { height: calc(var(--wh) + var(--ph, 150px) + 40px); }
+.mi-gallery--wed .mi-lights__print { width: calc(var(--ph, 150px) * var(--ar, .8) + 12px); margin-left: calc((var(--ph, 150px) * var(--ar, .8) + 12px) / -2); }
+.mi-gallery--wed .mi-lights__print img { height: var(--ph, 150px); aspect-ratio: auto; }
+/* One photo at a time: the set's own shape */
+.mi-gallery--wed .mi-stack { width: min(100%, calc(var(--ph, 300px) * var(--gar, .8) + 16px)); height: calc(var(--ph, 300px) + 38px); aspect-ratio: auto; }
+.mi-gallery--wed .mi-album { width: min(100%, calc(var(--ph, 300px) * var(--gar, .8))); aspect-ratio: var(--gar, .8); margin-bottom: 14px; }   /* the cover reaches 10px below the pages: keep the hint clear */
+.mi-gallery--wed .mi-spot { width: min(100%, calc(var(--ph, 300px) * var(--gar, .8))); }
+.mi-gallery--wed .mi-spot__frame { aspect-ratio: var(--gar, .8); }
+.mi-gallery--wed .mi-cflow { --iw: calc(var(--ph, 300px) * var(--gar, .8)); height: calc(var(--ph, 300px) + 24px); }
+.mi-gallery--wed .mi-cflow__item { width: var(--iw); margin-left: calc(var(--iw) / -2); aspect-ratio: var(--gar, .8); }
+.mi-gallery--wed .mi-film { --fh: var(--ph, 300px); }
+.mi-gallery--wed .mi-film__frame { width: calc(var(--fh) * var(--gar, .8)); }
+.mi-gallery--wed .mi-carousel { --ch: var(--ph, 260px); --cw: calc(var(--ph, 260px) * var(--gar, .76)); }
+.mi-gallery--wed .mi-rowbreak { flex-basis: 100%; width: 100%; height: 0; }
+.mi-gallery--wed .mi-swing, .mi-gallery--wed .mi-arches { width: 100%; }
+
+/* ---------- 1b. Housewarming: the house front opens at its door ----------
+   (user 2026-12-13: not the wedding envelope.) One tap, setupDoors' timeline:
+   0 sign + hint fade (250ms) | 60 the two halves of the house front swing in
+   from the front door while the camera steps forward (both 1000ms ease-in-out,
+   same start: one move) | 900 warm flash | 1250 fades to the hero. */
+.mi-env--house { background: #120C06; perspective: 1400px; overflow: hidden; transition: opacity 500ms var(--ease-out), transform 1000ms var(--ease-in-out) 60ms; }
+.mi-house__light { position: absolute; inset: 0; background: radial-gradient(55% 65% at 50% 58%, #FFF4DC, #FFD592 38%, #A8642A 75%, #2A1608); }
+.mi-house__half { position: absolute; top: 0; bottom: 0; width: 50.5%; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: transform 1000ms var(--ease-in-out) 60ms, filter 1000ms var(--ease-in-out) 60ms; }
+.mi-house__half--l { left: 0; transform-origin: left center; }
+.mi-house__half--r { right: 0; transform-origin: right center; }
+.mi-house__half::before { content: ''; position: absolute; top: 0; bottom: 0; width: 198%; background: var(--house-p) center / cover no-repeat; }
+.mi-house__half--l::before { left: 0; }
+.mi-house__half--r::before { right: 0; }
+@media (min-aspect-ratio: 1/1) { .mi-house__half::before { background-image: var(--house-l); } }
+.mi-env--house .mi-house__front { position: absolute; inset: 0; z-index: 2; width: auto; height: auto; border-radius: 0; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.mi-env--house .mi-house__front::after { content: none; }
+.mi-house__sign {
+  position: relative; margin-top: 10vh; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  max-width: min(80vw, 380px); padding: 16px 28px 14px; border: 2px solid var(--mi-gold); border-radius: 12px;
+  background: radial-gradient(120% 100% at 50% 0%, var(--mi-ivory-hi), #F3E2BD); color: var(--mi-maroon); text-align: center; cursor: pointer;
+  box-shadow: inset 0 0 0 4px var(--mi-ivory-hi), inset 0 0 0 5px rgba(184, 134, 47, .6), 0 14px 30px rgba(0, 0, 0, .45);
+  transform-origin: 50% -34px; animation: mi-sign-sway 6s ease-in-out 2.5s infinite;
+  transition: opacity 250ms var(--ease-out);
+}
+/* The cord the welcome sign hangs from. */
+.mi-house__sign::before { content: ''; position: absolute; left: 26%; right: 26%; bottom: 100%; height: 30px; border: 2px solid var(--mi-gold); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.mi-house__sign:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+@keyframes mi-sign-sway { 0%, 24%, 100% { transform: rotate(0); } 6% { transform: rotate(2.2deg); } 14% { transform: rotate(-1.4deg); } 20% { transform: rotate(.5deg); } }
+.mi-house__kicker { font-family: var(--mi-caps); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--mi-bronze); }
+.mi-house__name { font-family: var(--mi-script); font-size: clamp(30px, 8.5vw, 46px); line-height: 1.15; color: var(--mi-maroon); overflow-wrap: anywhere; }
+.mi-house__line { font-family: var(--mi-serif); font-style: italic; font-size: 16px; color: var(--mi-bronze); }
+.mi-env--house .mi-house__hint { position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 3; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 9px 18px; border-radius: 999px; background: rgba(0, 0, 0, .5); }
+.mi-env--house.is-opening { transform: scale(1.12); }
+.mi-env--house.is-opening .mi-house__sign { opacity: 0; animation: none; pointer-events: none; }
+.mi-env--house.is-opening .mi-house__half--l { transform: rotateY(80deg); filter: brightness(.7); }
+.mi-env--house.is-opening .mi-house__half--r { transform: rotateY(-80deg); filter: brightness(.7); }
+
+/* ---------- 1c. Anniversary: a keepsake album, its cover turns ----------
+   0 label + hint fade with the cover | 100 the cover turns on its left hinge
+   (900ms ease-in-out, on-screen move) | 560 the first page comes forward
+   (700ms ease-out) | 900 warm flash | 1250 fades to the hero. */
+.mi-env--album .mi-album { --w: min(78vw, 56vh, 420px); width: var(--w); height: calc(var(--w) * 1.31); perspective: 1600px; border-radius: 6px 12px 12px 6px; box-shadow: 0 26px 60px rgba(0, 0, 0, .55); }
+@media (min-aspect-ratio: 1/1) { .mi-env--album .mi-album { --w: min(40vw, 60vh, 460px); height: calc(var(--w) * 1.31); } }
+.mi-env--album .mi-album::after { content: none; }
+.mi-env--album .mi-album__page {
+  position: absolute; inset: 0; border-radius: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  text-align: center; color: var(--mi-maroon); background: radial-gradient(120% 90% at 50% 20%, var(--mi-ivory-hi), #F3E2BD);
+  box-shadow: inset 0 0 0 12px var(--mi-ivory-hi), inset 0 0 0 13px rgba(184, 134, 47, .6), inset 16px 0 18px -12px rgba(0, 0, 0, .35);
+  transition: transform 700ms var(--ease-out) 560ms;
+}
+.mi-env--album .mi-album__cover { position: absolute; inset: 0; z-index: 2; transform-origin: left center; transform-style: preserve-3d; transition: transform 900ms var(--ease-in-out) 100ms; }
+.mi-env--album .mi-album__front, .mi-env--album .mi-album__back { position: absolute; inset: 0; border-radius: 6px 12px 12px 6px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mi-env--album .mi-album__front { display: flex; align-items: center; justify-content: center; background: var(--cover) center / 116% auto no-repeat, var(--mi-maroon-mid); box-shadow: inset 12px 0 14px -8px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(var(--mi-gold-rgb), .5); }
+.mi-env--album .mi-album__back { transform: rotateY(180deg); background: var(--paper) center / 420px auto, var(--mi-maroon-mid); box-shadow: inset -12px 0 14px -8px rgba(0, 0, 0, .4); }
+.mi-album__label {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 64%; padding: 14px 10px 12px;
+  border: 2px solid var(--mi-gold); border-radius: 10px; background: radial-gradient(120% 100% at 50% 0%, var(--mi-ivory-hi), #F3E2BD); color: var(--mi-maroon); cursor: pointer;
+  box-shadow: inset 0 0 0 4px var(--mi-ivory-hi), inset 0 0 0 5px rgba(184, 134, 47, .6), 0 10px 22px rgba(0, 0, 0, .35);
+  transition: transform 160ms var(--ease-out);
+}
+.mi-album__label:active { transform: scale(.97); }
+.mi-album__label:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+/* Attention loop: the seal's soft gold ring, around the label. */
+.mi-album__label::after { content: ''; position: absolute; inset: -8px; border-radius: 14px; border: 2px solid rgba(var(--mi-gold-lt-rgb), .9); opacity: 0; animation: mi-seal-ring 5s var(--ease-out) 2.5s infinite; }
+.mi-album__kicker { font-family: var(--mi-script); font-size: calc(var(--w) * .08); line-height: 1.1; color: var(--mi-gold-deep); }
+.mi-album__ini { font-family: var(--mi-caps); font-weight: 700; font-size: calc(var(--w) * .11); line-height: 1.1; }
+.mi-album__ini em { font-family: var(--mi-script); font-style: normal; font-weight: 400; margin: 0 .12em; color: var(--mi-gold-deep); }
+.mi-album__line { font-family: var(--mi-caps); font-size: calc(var(--w) * .032); letter-spacing: .2em; text-transform: uppercase; color: var(--mi-bronze); }
+.mi-env--album.is-opening .mi-album__label::after { animation: none; }
+.mi-env--album.is-opening .mi-album__cover { transform: rotateY(-165deg); }
+.mi-env--album.is-opening .mi-album__page { transform: scale(1.06); }
+
+/* Reduced motion: nothing swings or zooms; the screen fades to the hero. */
+@media (prefers-reduced-motion: reduce) {
+  .mi-house__sign, .mi-album__label::after { animation: none; }
+  .mi-env--house.is-opening, .mi-env--house.is-opening .mi-house__half--l, .mi-env--house.is-opening .mi-house__half--r,
+  .mi-env--album.is-opening .mi-album__cover, .mi-env--album.is-opening .mi-album__page { transform: none; transition: opacity 300ms var(--ease-out); }
+}
+
+/* ---------- 1d. Occasion openers (js/motion-invite.js occasionOpener) ----------
+   Each occasion opens its own way; Wedding keeps the envelope. Shared: the
+   card's painted scene behind, a cream name plate, the hint, the warm flash
+   (later by --hold, the opener's extra reveal time). */
+.mi-op .mi-env__body.mi-op__stage { --w: min(84vw, 400px); width: auto; height: auto; border-radius: 0; box-shadow: none; perspective: none; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.mi-op .mi-env__body.mi-op__stage::after { content: none; }
+.mi-op.is-opening .mi-env__flash { animation-delay: calc(900ms + var(--hold, 0ms)); }
+.mi-plate {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; max-width: min(84vw, 400px); padding: 14px 26px 12px;
+  border: 2px solid var(--mi-gold); border-radius: 12px; font: inherit; text-align: center; cursor: pointer;
+  background: radial-gradient(120% 100% at 50% 0%, #FFFDF7, var(--mi-ivory-hi)); color: var(--mi-label, #4A1020);
+  box-shadow: inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(var(--mi-gold-rgb), .55), 0 14px 30px rgba(0, 0, 0, .4);
+  transition: opacity 250ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.mi-plate:active { transform: scale(.97); }
+.mi-plate:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+.mi-plate__kicker { font-family: var(--mi-caps); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--mi-label, #4A1020); opacity: .75; }
+.mi-plate__name { font-family: var(--mi-script); font-size: clamp(30px, 8.5vw, 44px); line-height: 1.15; overflow-wrap: anywhere; }
+.mi-plate__name em { font-style: normal; margin: 0 .1em; color: var(--mi-gold-deep); }
+.mi-plate__line { font-family: var(--mi-serif); font-style: italic; font-size: 16px; opacity: .85; }
+.mi-op.is-opening .mi-plate { opacity: 0; pointer-events: none; }
+.mi-op.is-opening .mi-env__hint { opacity: 0; }
+/* The label inks on the house sign and album, for light cards too. */
+.mi-house__sign, .mi-album__label, .mi-env--album .mi-album__page { color: var(--mi-label, #4A1020); background: radial-gradient(120% 100% at 50% 0%, #FFFDF7, var(--mi-ivory-hi)); }
+.mi-house__kicker, .mi-album__line, .mi-env--album .mi-album__page .mi-env__letter-kicker, .mi-env--album .mi-album__page .mi-env__letter-line { color: var(--mi-label, #4A1020); opacity: .75; }
+.mi-house__name, .mi-album__ini, .mi-env--album .mi-album__page .mi-env__letter-ini { color: var(--mi-label, #4A1020); }
+.mi-house__line { color: var(--mi-label, #4A1020); opacity: .85; }
+
+/* Engagement: a velvet ring box. 0 plate fades | 80 the lid tips back on its
+   hinge (700ms ease-in-out) | 420 the ring rises out of the cushion (500ms
+   ease-out) | 760 a glint on the stone | 1200 flash | 1550 hand-over. */
+.mi-ring { --s: min(56vw, 30vh, 230px); position: relative; width: var(--s); height: calc(var(--s) * .55); margin-top: calc(var(--s) * .62); perspective: 700px; }
+.mi-ring__base { position: absolute; inset: 0; border-radius: 12px 12px 16px 16px; background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .7), inset 0 -10px 18px rgba(0, 0, 0, .35), 0 18px 34px rgba(0, 0, 0, .5); }
+.mi-ring__cushion { position: absolute; left: 12%; right: 12%; top: 8%; height: 44%; border-radius: 50% / 45%; background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .25), transparent 60%), var(--mi-maroon); box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .35); }
+.mi-ring__lid { position: absolute; left: -2%; right: -2%; bottom: 100%; height: 62%; border-radius: 16px 16px 6px 6px; transform-origin: 50% 100%; background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .7), inset 0 8px 14px rgba(255, 255, 255, .12), 0 10px 20px rgba(0, 0, 0, .35); transition: transform 700ms var(--ease-in-out) 80ms, filter 700ms var(--ease-in-out) 80ms; }
+.mi-ring__lid::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 18%; height: 5px; border-radius: 3px; background: var(--mi-gold); transform: translateX(-50%); }
+.mi-ring__ring { position: absolute; left: 50%; bottom: 40%; width: 64%; transform: translate(-50%, 14%); opacity: 0; transition: opacity 300ms var(--ease-out) 420ms, transform 500ms var(--ease-out) 420ms; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .4)); }
+.mi-ring__glint { position: absolute; left: 50%; bottom: 88%; width: 34px; height: 34px; margin-left: -17px; opacity: 0; background: radial-gradient(circle, #fff 0 12%, transparent 13%), linear-gradient(0deg, transparent 46%, #fff 48% 52%, transparent 54%), linear-gradient(90deg, transparent 46%, #fff 48% 52%, transparent 54%); }
+.mi-op--ring.is-opening .mi-ring__lid { transform: rotateX(108deg); filter: brightness(.75); }
+.mi-op--ring.is-opening .mi-ring__ring { opacity: 1; transform: translate(-50%, -18%); }
+.mi-op--ring.is-opening .mi-ring__glint { animation: mi-glint 600ms var(--ease-out) 760ms both; }
+@keyframes mi-glint { 0% { opacity: 0; transform: scale(.3) rotate(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.4) rotate(45deg); } }
+
+/* Reception: a marquee sign framed in bulbs. Idle: the bulbs chase round it.
+   0 every bulb flares (300ms) | 300 the sign rises away (800ms ease-in-out)
+   | 1100 flash | 1450 hand-over. */
+.mi-marquee { position: relative; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .8), 0 18px 40px rgba(0, 0, 0, .5); transition: transform 800ms var(--ease-in-out) 300ms, opacity 500ms var(--ease-out) 600ms; }
+.mi-marquee__bulbs { position: absolute; inset: 7px; pointer-events: none; }
+.mi-bulb { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #FFF1C2; box-shadow: 0 0 6px 2px rgba(255, 214, 120, .75); opacity: .45; animation: mi-bulb-chase 1.6s linear var(--dl) infinite; }
+@keyframes mi-bulb-chase { 0%, 70%, 100% { opacity: .45; } 10% { opacity: 1; } }
+.mi-op--marquee .mi-plate { transition: transform 160ms var(--ease-out); }
+.mi-op--marquee.is-opening .mi-plate { opacity: 1; }
+.mi-op--marquee.is-opening .mi-bulb { animation: mi-bulb-flare 300ms var(--ease-out) both; opacity: 1; }
+@keyframes mi-bulb-flare { 0% { opacity: .45; } 50% { opacity: 1; transform: scale(1.6); } 100% { opacity: 1; transform: scale(1.15); } }
+.mi-op--marquee.is-opening .mi-marquee { transform: translateY(-38vh) scale(.92); opacity: 0; }
+
+/* Birthday: a wrapped gift. 0 the box gives a little shake (220ms) | 200 the
+   lid pops off and spins away (700ms ease-in-out) | 220 confetti bursts out
+   (1000ms ease-out) | 1200 flash | 1550 hand-over. */
+.mi-gift { --s: min(50vw, 28vh, 210px); position: relative; width: var(--s); height: var(--s); margin-top: calc(var(--s) * .3); }
+.mi-gift__body, .mi-gift__lid { position: absolute; left: 0; right: 0; background: linear-gradient(90deg, transparent 43%, var(--mi-gold) 43% 57%, transparent 57%), linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep)); box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .6), 0 14px 26px rgba(0, 0, 0, .45); }
+.mi-gift__body { top: 26%; bottom: 0; border-radius: 6px; }
+.mi-gift__lid { top: 8%; height: 22%; left: -6%; right: -6%; border-radius: 8px; transition: transform 700ms var(--ease-in-out) 200ms, opacity 400ms var(--ease-out) 500ms; }
+.mi-gift__bow { position: absolute; bottom: 92%; width: 34%; height: 54%; border: 7px solid var(--mi-gold); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.mi-gift__bow--l { right: 50%; transform: rotate(-24deg); transform-origin: 100% 100%; }
+.mi-gift__bow--r { left: 50%; transform: rotate(24deg); transform-origin: 0 100%; }
+.mi-gift__knot { position: absolute; left: 50%; bottom: 84%; width: 16%; height: 30%; margin-left: -8%; border-radius: 40%; background: var(--mi-gold); box-shadow: inset 0 -3px 4px rgba(0, 0, 0, .25); }
+.mi-gift__burst { position: absolute; left: 50%; top: 20%; }
+.mi-confetti { position: absolute; width: 8px; height: 13px; margin: -6px 0 0 -4px; border-radius: 2px; opacity: 0; background: var(--mi-gold); }
+.mi-confetti--1 { background: var(--mi-gold-hi); } .mi-confetti--2 { background: #FFFDF7; width: 9px; height: 9px; border-radius: 50%; } .mi-confetti--3 { background: var(--mi-maroon-mid); box-shadow: 0 0 0 1px rgba(255, 255, 255, .6); }
+.mi-op--gift.is-opening .mi-gift { animation: mi-gift-shake 220ms var(--ease-in-out) both; }
+@keyframes mi-gift-shake { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+.mi-op--gift.is-opening .mi-gift__lid { transform: translate(18%, -48vh) rotate(-26deg); opacity: 0; }
+.mi-op--gift.is-opening .mi-confetti { animation: mi-confetti 1000ms var(--ease-out) var(--dl) both; }
+@keyframes mi-confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--r)); } }
+
+/* Baby Shower: balloons tied to the card. Idle: they bob gently. 0 the plate
+   ring fades | 120 the balloons carry the card up off the screen (1100ms
+   ease-in-out, one move) | 1150 flash | 1500 hand-over. */
+.mi-float { display: flex; flex-direction: column; align-items: center; animation: mi-bob 4s ease-in-out infinite; }
+@keyframes mi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.mi-balloons { --s: min(74vw, 34vh, 300px); position: relative; width: var(--s); height: calc(var(--s) * .78); margin-bottom: -2px; }
+.mi-balloon { position: absolute; width: 26%; aspect-ratio: .82; margin-left: -13%; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; z-index: 1; box-shadow: inset -6px -8px 14px rgba(0, 0, 0, .18); background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .8), transparent 32%), var(--bc); }
+.mi-balloon::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 7px; margin-left: -4.5px; background: var(--bc); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mi-balloon--0 { --bc: var(--mi-gold); } .mi-balloon--1 { --bc: var(--mi-gold-hi); } .mi-balloon--2 { --bc: var(--mi-maroon-mid); } .mi-balloon--3 { --bc: #FFFDF7; } .mi-balloon--4 { --bc: var(--mi-gold-deep); }
+.mi-balloons__strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mi-balloons__strings path { fill: none; stroke: rgba(var(--mi-gold-rgb), .9); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.mi-op--balloons .mi-plate { transition: transform 160ms var(--ease-out); }
+.mi-op--balloons.is-opening .mi-plate { opacity: 1; }
+.mi-op--balloons.is-opening .mi-float { animation: none; transform: translateY(-125vh); transition: transform 1100ms var(--ease-in-out) 120ms; }
+
+/* Naming Ceremony: a silk cloth over the name plate. 0 the cloth lifts up
+   and away (900ms ease-in-out) | 500 the name plate comes forward (500ms)
+   | 1500 flash | 1850 hand-over: the name is seen before the hero. */
+.mi-unveil { position: relative; padding: 10px; }
+.mi-op--unveil .mi-plate { min-width: min(70vw, 320px); padding: 22px 30px 18px; cursor: default; transition: transform 500ms var(--ease-out) 500ms; }
+.mi-op--unveil.is-opening .mi-plate { opacity: 1; transform: scale(1.06); }
+.mi-unveil__cloth {
+  position: absolute; inset: -6px -14px -22px; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 26px; border: 0; border-radius: 14px 14px 40% 40% / 14px 14px 22px 22px; cursor: pointer; font: inherit;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2%, transparent 3% 9%, rgba(255, 255, 255, .14) 10% 12%, transparent 13% 17%), linear-gradient(180deg, var(--mi-maroon-mid), var(--mi-maroon-deep));
+  box-shadow: inset 0 0 0 2px rgba(var(--mi-gold-rgb), .55), 0 16px 30px rgba(0, 0, 0, .45);
+  transform-origin: 50% 0; transition: transform 900ms var(--ease-in-out), opacity 400ms var(--ease-out) 600ms;
+}
+.mi-unveil__cloth:focus-visible { outline: 2px solid var(--mi-ivory); outline-offset: 6px; }
+.mi-unveil__ask { font-family: var(--mi-caps); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--mi-gold); }
+.mi-unveil__tassel { position: absolute; left: 50%; bottom: -16px; width: 12px; height: 26px; margin-left: -6px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--mi-gold), var(--mi-gold-deep)); }
+.mi-op--unveil.is-opening .mi-unveil__cloth { transform: translateY(-120%) scaleY(.6) skewX(-5deg); opacity: 0; pointer-events: none; }
+
+/* Festival: fireworks. 0 the plate fades | 0 / 190 / 380 three bursts open
+   over it (900ms ease-out each) | 1300 flash | 1650 hand-over. */
+.mi-fw { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.mi-fw__burst { position: absolute; width: 0; height: 0; }
+.mi-fw__burst i { position: absolute; left: -2px; top: -8px; width: 4px; height: 16px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); opacity: 0; }
+.mi-op--fireworks .mi-env__wrap { position: relative; z-index: 2; }
+.mi-op--fireworks .mi-plate::after { content: ''; position: absolute; inset: -8px; border-radius: 16px; border: 2px solid rgba(var(--mi-gold-lt-rgb), .9); opacity: 0; animation: mi-seal-ring 5s var(--ease-out) 2.5s infinite; }
+.mi-op--fireworks.is-opening .mi-plate::after { animation: none; }
+.mi-op--fireworks.is-opening .mi-fw__burst i { animation: mi-fw 900ms var(--ease-out) var(--dl) both; }
+@keyframes mi-fw { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scaleY(.3); } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(1); } }
+@media (min-aspect-ratio: 1/1) { .mi-fw__burst i { top: -10px; height: 20px; } .mi-op--fireworks .mi-fw__burst { transform: scale(1.5); } }
+
+/* Reduced motion: no swinging, flying or bursting; the opener fades to the hero. */
+@media (prefers-reduced-motion: reduce) {
+  .mi-bulb, .mi-float, .mi-op--fireworks .mi-plate::after { animation: none; }
+  .mi-op.is-opening .mi-ring__lid, .mi-op.is-opening .mi-marquee, .mi-op.is-opening .mi-gift, .mi-op.is-opening .mi-gift__lid, .mi-op.is-opening .mi-float,
+  .mi-op.is-opening .mi-unveil__cloth, .mi-op.is-opening .mi-plate { transform: none; transition: opacity 300ms var(--ease-out); animation: none; }
+  .mi-op.is-opening .mi-confetti, .mi-op.is-opening .mi-fw__burst i, .mi-op.is-opening .mi-ring__glint { animation: none; opacity: 0; }
+}
+/* Polish (2026-12-13): the ring box reads as one box (lid seated on the base,
+   larger); the naming silk is gold so it stands off the scene, clear of the hint. */
+.mi-ring { --s: min(64vw, 34vh, 260px); }
+.mi-ring__base { border-radius: 4px 4px 16px 16px; }
+.mi-ring__lid { bottom: calc(100% - 2px); height: 48%; border-radius: 18px 18px 3px 3px; }
+.mi-unveil { margin-bottom: 14px; }
+.mi-unveil__cloth { inset: -6px -14px -16px; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .14) 0 2%, transparent 3% 9%, rgba(255, 255, 255, .22) 10% 12%, transparent 13% 17%), linear-gradient(180deg, var(--mi-gold), var(--mi-gold-deep)); }
+.mi-unveil__ask { color: var(--mi-on-gold); }
+.mi-unveil__tassel { background: linear-gradient(180deg, var(--mi-gold-hi), var(--mi-gold-deep)); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+/* Wide screens: the openers at a size that matches the envelope's. */
+@media (min-width: 900px) and (min-height: 640px) { .mi-op .mi-env__wrap { transform: scale(1.3); } }
+/* The welcome sign hangs on the house front above the door, not over it. */
+.mi-house__sign { margin-top: -26vh; }
+@media (min-aspect-ratio: 1/1) { .mi-house__sign { margin-top: -30vh; } }
+.mi-album__full { display: block; font-family: var(--mi-script); font-weight: 400; font-size: .62em; line-height: 1.15; }
+
+/* Engagement ring box, opening on light (user 2026-12-13: the drawn ring is
+   gone). One tap: 0 plate + hint fade | 80 the lid tips back (700ms
+   ease-in-out) | 300 a warm glow swells out of the box (500ms ease-out)
+   | 350 rays fan out behind it, turning slowly (1100ms ease-out) | 320-580 gold
+   sparkles float up (900ms ease-out, uneven starts) | 750 the camera dives
+   into the glowing box (700ms ease-in-out) | 1200 flash | 1550 hand-over. */
+.mi-op--ring .mi-ring { transform-origin: 50% 0; transition: transform 700ms var(--ease-in-out) 750ms; }
+.mi-ring__base { z-index: 1; }
+.mi-ring__lid { z-index: 4; }
+.mi-ring__rays {
+  position: absolute; left: 50%; top: 0; z-index: 0; width: calc(var(--s) * 2.6); aspect-ratio: 1; opacity: 0; pointer-events: none;
+  transform: translate(-50%, -50%) scale(.5) rotate(0deg);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 238, 196, .55) 0 5deg, transparent 5deg 16deg);
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 66%); mask: radial-gradient(circle, #000 12%, transparent 66%);
+  transition: opacity 600ms var(--ease-out) 350ms, transform 1100ms var(--ease-out) 350ms;
+}
+.mi-ring__glow {
+  position: absolute; left: 4%; right: 4%; top: -42%; height: 80%; z-index: 2; opacity: 0; pointer-events: none;
+  transform: scaleY(.3); transform-origin: 50% 100%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 75%, #FFF8E6 0, rgba(255, 222, 150, .85) 30%, rgba(255, 200, 110, .35) 55%, transparent 72%);
+  transition: opacity 500ms var(--ease-out) 300ms, transform 500ms var(--ease-out) 300ms;
+}
+.mi-ring__spark {
+  position: absolute; left: 50%; top: 6%; z-index: 3; width: var(--sz); height: var(--sz); margin-left: calc(var(--sz) / -2); border-radius: 50%; opacity: 0;
+  background: #FFF6D6; box-shadow: 0 0 6px 2px rgba(255, 210, 120, .8);
+}
+.mi-op--ring.is-opening .mi-ring__rays { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(24deg); }
+.mi-op--ring.is-opening .mi-ring__glow { opacity: 1; transform: scaleY(1); }
+.mi-op--ring.is-opening .mi-ring__spark { animation: mi-ring-spark 900ms var(--ease-out) var(--dl) both; }
+@keyframes mi-ring-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--h)) scale(1); } }
+.mi-op--ring.is-opening .mi-ring { transform: scale(3.4); }
+@media (prefers-reduced-motion: reduce) {
+  .mi-op--ring.is-opening .mi-ring, .mi-op--ring.is-opening .mi-ring__rays, .mi-op--ring.is-opening .mi-ring__glow { transform: none; transition: opacity 300ms var(--ease-out); }
+  .mi-op--ring.is-opening .mi-ring__spark { animation: none; opacity: 0; }
+}
+/* The dive goes into the light: aimed at the glowing opening, the box fades
+   as the camera enters, and the glow keeps swelling into the flash. */
+.mi-op--ring .mi-ring { transform-origin: 50% -14%; }
+.mi-op--ring.is-opening .mi-ring { transform: scale(2.4); }
+.mi-op--ring .mi-ring__base { transition: opacity 450ms var(--ease-out) 850ms; }
+.mi-op--ring .mi-ring__lid { transition: transform 700ms var(--ease-in-out) 80ms, filter 700ms var(--ease-in-out) 80ms, opacity 450ms var(--ease-out) 850ms; }
+.mi-op--ring.is-opening .mi-ring__base, .mi-op--ring.is-opening .mi-ring__lid { opacity: 0; }
+.mi-op--ring.is-opening .mi-ring__glow { animation: mi-ring-glow 1200ms var(--ease-out) 300ms both; }
+@keyframes mi-ring-glow { 0% { opacity: 0; transform: scaleY(.3); } 40% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(2, 1.7); } }
+@media (prefers-reduced-motion: reduce) { .mi-op--ring.is-opening .mi-ring__glow { animation: none; } }
+
+/* Two rings in the light (user 2026-12-13). Timeline after the tap:
+   80 lid tips back | 300 glow swells, rays fan out | 450 the gold and platinum
+   rings rise out of the light, swing apart and meet (1100ms ease-in-out, one
+   arc each, mirrored) | 1380 a glint where they lock | 1450 the camera dives
+   into the light, the box fades | 1900 flash | 2250 hand-over. */
+.mi-rings { position: absolute; left: 50%; bottom: 30%; z-index: 5; width: calc(var(--s) * 1.15); overflow: visible; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.mi-rings__a, .mi-rings__b { opacity: 0; transform-box: view-box; }
+.mi-rings__a { transform-origin: 82px 60px; }
+.mi-rings__b { transform-origin: 118px 60px; }
+.mi-op--ring.is-opening .mi-rings__a { animation: mi-ring-a 1100ms var(--ease-in-out) 450ms both; }
+.mi-op--ring.is-opening .mi-rings__b { animation: mi-ring-b 1100ms var(--ease-in-out) 450ms both; }
+@keyframes mi-ring-a { 0% { opacity: 0; transform: translate(18px, 44px) scale(.45) rotate(-10deg); } 22% { opacity: 1; } 55% { transform: translate(-24px, -12px) scale(1) rotate(-6deg); } 88%, 100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); } }
+@keyframes mi-ring-b { 0% { opacity: 0; transform: translate(-18px, 44px) scale(.45) rotate(10deg); } 22% { opacity: 1; } 55% { transform: translate(24px, -12px) scale(1) rotate(6deg); } 88%, 100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); } }
+.mi-op--ring .mi-ring__glint { top: calc(var(--s) * .025); bottom: auto; margin-top: -17px; z-index: 6; }
+.mi-op--ring.is-opening .mi-ring__glint { animation: mi-glint 600ms var(--ease-out) 1380ms both; }
+.mi-op--ring .mi-ring { transition: transform 700ms var(--ease-in-out) 1450ms; }
+.mi-op--ring .mi-ring__base { transition: opacity 450ms var(--ease-out) 1550ms; }
+.mi-op--ring .mi-ring__lid { transition: transform 700ms var(--ease-in-out) 80ms, filter 700ms var(--ease-in-out) 80ms, opacity 450ms var(--ease-out) 1550ms; }
+.mi-op--ring .mi-ring__rays { transition: opacity 600ms var(--ease-out) 350ms, transform 2000ms var(--ease-out) 350ms; }
+.mi-op--ring.is-opening .mi-ring__rays { transform: translate(-50%, -50%) scale(1) rotate(40deg); }
+.mi-op--ring.is-opening .mi-ring__glow { animation: mi-ring-glow2 1900ms var(--ease-out) 300ms both; }
+@keyframes mi-ring-glow2 { 0% { opacity: 0; transform: scaleY(.3); } 26%, 60% { opacity: 1; transform: scale(1); } 100% { opacity: 1; transform: scale(2, 1.7); } }
+@media (prefers-reduced-motion: reduce) {
+  .mi-op--ring.is-opening .mi-rings__a, .mi-op--ring.is-opening .mi-rings__b { animation: none; opacity: 1; transform: none; }
+  .mi-op--ring.is-opening .mi-ring__glow, .mi-op--ring.is-opening .mi-ring__glint { animation: none; }
+}
+/* The rings rise clear of the box into the light, a little larger. */
+.mi-rings { bottom: 62%; width: calc(var(--s) * 1.3); }
+.mi-op--ring .mi-ring__glint { top: calc(var(--s) * -.2); }
+/* Painted ring box (FLUX, per card): shut box -> the same box open -> two linked
+   rings rise into the light. Same timeline as the drawn box it replaces. */
+.mi-ring__art, .mi-ring__pair { position: absolute; left: 50%; max-width: none; pointer-events: none; user-select: none; display: none; }
+.mi-ring.has-art .mi-ring__art, .mi-ring.has-rings .mi-ring__pair { display: block; }
+.mi-ring.has-art .mi-ring__base, .mi-ring.has-art .mi-ring__lid, .mi-ring.has-rings .mi-rings { display: none; }
+.mi-ring__art { bottom: -34%; z-index: 4; width: calc(var(--s) * 1.25); transform: translateX(-50%); filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
+.mi-ring__art--shut { animation: mi-ringbox-idle 3.2s var(--ease-in-out) infinite alternate; }
+@keyframes mi-ringbox-idle { from { transform: translateX(-50%) translateY(0); } to { transform: translateX(-50%) translateY(-4px); } }
+.mi-ring__art--open { opacity: 0; transform: translateX(-50%) scale(.96); transform-origin: 50% 90%; }
+.mi-op--ring .mi-ring__art--shut { transition: opacity 260ms var(--ease-out) 180ms; }
+.mi-op--ring .mi-ring__art--open { transition: opacity 260ms var(--ease-out) 160ms, transform 420ms var(--ease-out) 160ms; }
+.mi-op--ring.is-opening .mi-ring__art--shut { opacity: 0; animation: none; }
+.mi-op--ring.is-opening .mi-ring__art--open { opacity: 1; transform: translateX(-50%) scale(1); }
+/* The open box shows, then leaves with the drawn box's timing (dive at 1450ms). */
+.mi-op--ring.is-opening .mi-ring.has-art .mi-ring__art--open { animation: mi-ringbox-show 1900ms linear 160ms both; }
+@keyframes mi-ringbox-show { 0% { opacity: 0; } 14%, 76% { opacity: 1; } 100% { opacity: 0; } }
+.mi-ring__pair { bottom: 48%; z-index: 5; width: calc(var(--s) * .9); opacity: 0; transform: translateX(-50%); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)); }
+.mi-op--ring.is-opening .mi-ring__pair { animation: mi-ring-pair 1000ms var(--ease-out) 480ms both; }
+@keyframes mi-ring-pair { 0% { opacity: 0; transform: translateX(-50%) translateY(46%) scale(.4) rotate(-8deg); } 30% { opacity: 1; } 70% { transform: translateX(-50%) translateY(-6%) scale(1.04) rotate(3deg); } 100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mi-ring__art--shut, .mi-op--ring.is-opening .mi-ring.has-art .mi-ring__art--open, .mi-op--ring.is-opening .mi-ring__pair { animation: none; }
+  .mi-op--ring.is-opening .mi-ring__pair { opacity: 1; }
+}
+/* The box sits clear of the name plate; the open box fades in over the shut one
+   (same box, so it reads as the lid lifting), then the shut one goes. */
+.mi-ring__art { bottom: -4%; width: calc(var(--s) * 1.15); }
+.mi-ring__art--open { z-index: 5; transform: translateX(-50%); }
+.mi-op--ring .mi-ring__art--shut { transition: opacity 1ms linear 400ms; }
+.mi-op--ring.is-opening .mi-ring.has-art .mi-ring__art--open { animation: mi-ringbox-show 1900ms var(--ease-out) 160ms both; }
+@keyframes mi-ringbox-show { 0% { opacity: 0; } 12%, 76% { opacity: 1; } 100% { opacity: 0; } }
+.mi-ring__pair { z-index: 6; width: calc(var(--s) * .72); bottom: 58%; }
+/* ---------- Graduation: painted diploma + mortarboard; tap = cap toss (2026-12-13) ----------
+   0ms hat tossed (lead) | 150-410ms more caps fly up, varied | 220ms confetti | 1150ms camera moves into the scroll | flash 1600ms. */
+.mi-grad { --s: min(66vw, 34vh, 270px); position: relative; width: var(--s); height: calc(var(--s) * .8); transform-origin: 50% 62%; transition: transform 600ms var(--ease-in-out) 1150ms, opacity 380ms var(--ease-out) 1380ms; }
+.mi-grad__glow { position: absolute; left: -20%; right: -20%; top: -30%; bottom: -10%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 60%, #FFF8E6 0, rgba(255, 222, 150, .8) 28%, rgba(255, 200, 110, .3) 52%, transparent 70%); transform: scale(.4); transition: opacity 500ms var(--ease-out) 180ms, transform 900ms var(--ease-out) 180ms; }
+.mi-grad__scroll { position: absolute; left: 50%; bottom: 0; z-index: 3; width: calc(var(--s) * 1.05); max-width: none; transform: translateX(-50%); filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .45)); animation: mi-grad-idle 3.2s var(--ease-in-out) infinite alternate; }
+@keyframes mi-grad-idle { from { transform: translateX(-50%) translateY(0); } to { transform: translateX(-50%) translateY(-4px); } }
+.mi-grad__hat { position: absolute; left: 52%; bottom: 34%; z-index: 4; width: calc(var(--s) * .6); max-width: none; transform: translateX(-50%) rotate(-6deg); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .4));
+  transition: transform 950ms var(--ease-out) 40ms, opacity 380ms var(--ease-out) 620ms; }
+.mi-grad__fly { position: absolute; left: 50%; bottom: -20%; z-index: 2; width: calc(var(--s) * .5 * var(--k)); max-width: none; opacity: 0; pointer-events: none; }
+.mi-grad__bit { position: absolute; left: 50%; top: 40%; z-index: 5; width: 7px; height: 11px; margin-left: -3px; border-radius: 2px; background: var(--c); opacity: 0; }
+.mi-op--grad.is-opening .mi-grad__hat { transform: translate(-50%, -72vh) rotate(380deg) scale(.85); opacity: 0; }
+.mi-op--grad.is-opening .mi-grad__scroll { animation: none; transform: translateX(-50%) translateY(-6%) scale(1.04); transition: transform 500ms var(--ease-out); }
+.mi-op--grad.is-opening .mi-grad__glow { opacity: 1; transform: scale(1.4); }
+.mi-op--grad.is-opening .mi-grad__fly { animation: mi-grad-fly 1250ms var(--ease-out) var(--dl) both; }
+@keyframes mi-grad-fly { 0% { opacity: 0; transform: translate(-50%, 20vh) rotate(0deg); } 14% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), -78vh) rotate(calc(var(--r) * 22)); } }
+.mi-op--grad.is-opening .mi-grad__bit { animation: mi-grad-bit 950ms var(--ease-out) var(--dl) both; }
+@keyframes mi-grad-bit { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--h)) rotate(320deg); } }
+.mi-op--grad.is-opening .mi-grad { transform: scale(2.5); opacity: 0; }
+/* ---------- Retirement: painted pocket watch; tap = it settles, the lid opens, light sweeps the face (2026-12-13) ----------
+   0ms swing settles | 300ms open watch over the shut one | 650-1450ms sweep circles once | 1300ms camera moves in | flash 1800ms. */
+.mi-watch { --s: min(58vw, 34vh, 250px); position: relative; width: var(--s); height: calc(var(--s) * 1.12); transform-origin: 50% 62%; transition: transform 650ms var(--ease-in-out) 1300ms, opacity 380ms var(--ease-out) 1560ms; }
+.mi-watch__rays { position: absolute; left: 50%; top: 58%; z-index: 0; width: calc(var(--s) * 2.6); aspect-ratio: 1; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.5) rotate(0deg);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 238, 196, .5) 0 5deg, transparent 5deg 16deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 66%); mask: radial-gradient(circle, #000 12%, transparent 66%);
+  transition: opacity 600ms var(--ease-out) 380ms, transform 2000ms var(--ease-out) 380ms; }
+.mi-watch__glow { position: absolute; left: -15%; right: -15%; top: 20%; bottom: -10%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, #FFF8E6 0, rgba(255, 222, 150, .75) 30%, rgba(255, 200, 110, .3) 55%, transparent 72%); transition: opacity 500ms var(--ease-out) 320ms; }
+.mi-watch__swing { position: absolute; inset: 0; z-index: 2; transform-origin: 50% -6%; animation: mi-watch-swing 2.6s var(--ease-in-out) infinite alternate; }
+@keyframes mi-watch-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.mi-watch__art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .45)); }
+.mi-watch__art--open { opacity: 0; }
+.mi-watch__sweep { position: absolute; left: 50%; top: 62%; width: calc(var(--s) * .5); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; mix-blend-mode: screen; transform: translate(-50%, -50%) rotate(0deg);
+  background: conic-gradient(from 0deg, rgba(255, 240, 200, 0) 0deg, rgba(255, 244, 214, .9) 36deg, rgba(255, 240, 200, 0) 64deg); }
+.mi-op--watch.is-opening .mi-watch__swing { animation: none; transform: rotate(0deg); transition: transform 300ms var(--ease-out); }
+.mi-op--watch .mi-watch__art--shut { transition: opacity 1ms linear 560ms; }
+.mi-op--watch.is-opening .mi-watch__art--shut { opacity: 0; }
+.mi-op--watch.is-opening .mi-watch__art--open { opacity: 1; transition: opacity 260ms var(--ease-out) 300ms; }
+.mi-op--watch.is-opening .mi-watch__rays { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(40deg); }
+.mi-op--watch.is-opening .mi-watch__glow { opacity: 1; }
+.mi-op--watch.is-opening .mi-watch__sweep { animation: mi-watch-sweep 800ms var(--ease-in-out) 650ms both; }
+@keyframes mi-watch-sweep { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(360deg); } }
+.mi-op--watch.is-opening .mi-watch { transform: scale(2.6); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-grad__scroll, .mi-watch__swing { animation: none; }
+  .mi-op--grad.is-opening .mi-grad__hat, .mi-op--grad.is-opening .mi-grad, .mi-op--watch.is-opening .mi-watch, .mi-op--watch.is-opening .mi-watch__rays { transform: none; transition: opacity 300ms var(--ease-out); }
+  .mi-op--grad.is-opening .mi-grad__fly, .mi-op--grad.is-opening .mi-grad__bit, .mi-op--watch.is-opening .mi-watch__sweep { animation: none; opacity: 0; }
+}
+/* ---------- Farewell: painted vintage suitcase; tap = lid opens, paper planes fly out (2026-12-15) ----------
+   0ms case settles | 250ms open case over the shut one | 260-480ms planes leave, varied | 1250ms camera moves in | flash 1700ms. */
+.mi-bye { --s: min(62vw, 34vh, 260px); position: relative; width: var(--s); height: calc(var(--s) * .92); transform-origin: 50% 60%; transition: transform 600ms var(--ease-in-out) 1250ms, opacity 380ms var(--ease-out) 1480ms; }
+.mi-bye__glow { position: absolute; left: -20%; right: -20%; top: -20%; bottom: -10%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.4);
+  background: radial-gradient(ellipse at 50% 55%, #FFF8E6 0, rgba(255, 222, 150, .8) 28%, rgba(255, 200, 110, .3) 52%, transparent 70%); transition: opacity 500ms var(--ease-out) 200ms, transform 900ms var(--ease-out) 200ms; }
+.mi-bye__case { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 100%; animation: mi-bye-idle 2.8s var(--ease-in-out) infinite alternate; }
+@keyframes mi-bye-idle { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+.mi-bye__art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .45)); }
+.mi-bye__art--open { opacity: 0; }
+.mi-bye__plane { position: absolute; left: 50%; top: 42%; z-index: 3; width: calc(var(--s) * .34 * var(--k)); max-width: none; opacity: 0; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3)); }
+.mi-op--bye.is-opening .mi-bye__case { animation: none; transform: rotate(0deg); transition: transform 250ms var(--ease-out); }
+.mi-op--bye .mi-bye__art--shut { transition: opacity 1ms linear 500ms; }
+.mi-op--bye.is-opening .mi-bye__art--shut { opacity: 0; }
+.mi-op--bye.is-opening .mi-bye__art--open { opacity: 1; transition: opacity 240ms var(--ease-out) 250ms; }
+.mi-op--bye.is-opening .mi-bye__glow { opacity: 1; transform: scale(1.4); }
+.mi-op--bye.is-opening .mi-bye__plane { animation: mi-bye-plane 1300ms var(--ease-out) var(--dl) both; }
+@keyframes mi-bye-plane { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4) rotate(0deg); } 16% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) scale(1) rotate(var(--r)); } }
+.mi-op--bye.is-opening .mi-bye { transform: scale(2.5); opacity: 0; }
+/* ---------- Corporate: painted ribbon + gold scissors; tap = the ribbon is cut (2026-12-15) ----------
+   0ms scissors slide to the bow (lead) | 380ms snip + spark | 430ms halves fall away | 1150ms camera moves through | flash 1600ms. */
+.mi-snip { --s: min(140vw, 1000px); position: relative; width: var(--s); height: calc(var(--s) * .3); transform-origin: 50% 50%; transition: transform 600ms var(--ease-in-out) 1150ms, opacity 380ms var(--ease-out) 1380ms; }
+.mi-snip__glow { position: absolute; left: 10%; right: 10%; top: -60%; bottom: -60%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, #FFF8E6 0, rgba(255, 222, 150, .8) 28%, rgba(255, 200, 110, .3) 52%, transparent 70%); transition: opacity 500ms var(--ease-out) 420ms; }
+.mi-snip__half { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; overflow: hidden; transition: transform 700ms var(--ease-in-out) 430ms, opacity 400ms var(--ease-out) 800ms; }
+.mi-snip__half--l { left: 0; transform-origin: 0 50%; }
+.mi-snip__half--r { right: 0; transform-origin: 100% 50%; }
+.mi-snip__half img { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+.mi-snip__half--l img { left: 0; }
+.mi-snip__half--r img { right: 0; }
+.mi-snip__scissors { position: absolute; left: 50%; top: 50%; z-index: 4; width: min(calc(var(--s) * .24), 40vw); max-width: none; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45));
+  transform: translate(-50%, -50%) translate(calc(var(--s) * .16), 12%) rotate(-14deg); animation: mi-snip-idle 2.4s var(--ease-in-out) infinite alternate; transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out) 700ms; }
+@keyframes mi-snip-idle { from { margin-top: 0; } to { margin-top: -5px; } }
+.mi-snip__spark { position: absolute; left: 50%; top: 50%; z-index: 5; width: min(calc(var(--s) * .3), 60vw); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.3);
+  background: radial-gradient(circle, #FFFBEF 0, rgba(255, 226, 160, .85) 26%, transparent 62%); }
+.mi-op--snip.is-opening .mi-snip__scissors { animation: none; transform: translate(-50%, -50%) rotate(-4deg); opacity: 0; }
+.mi-op--snip.is-opening .mi-snip__spark { animation: mi-snip-spark 520ms var(--ease-out) 380ms both; }
+@keyframes mi-snip-spark { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } }
+.mi-op--snip.is-opening .mi-snip__half--l { transform: translateX(-9%) rotate(34deg); opacity: 0; }
+.mi-op--snip.is-opening .mi-snip__half--r { transform: translateX(9%) rotate(-34deg); opacity: 0; }
+.mi-op--snip.is-opening .mi-snip__glow { opacity: 1; }
+.mi-op--snip.is-opening .mi-snip { transform: scale(2.4); opacity: 0; }
+/* ---------- School Events: painted brass bell on a stack of books; tap = the bell rings (2026-12-15) ----------
+   0ms bell rings (lead) | 80 + 280ms sound rings | 300-560ms crayon confetti | 1150ms camera moves in | flash 1600ms. */
+.mi-op--bell .mi-bell { --s: min(60vw, 34vh, 250px); position: relative; width: var(--s); height: var(--s); transform-origin: 50% 58%; transition: transform 600ms var(--ease-in-out) 1150ms, opacity 380ms var(--ease-out) 1380ms; }
+.mi-bell__glow { position: absolute; left: -20%; right: -20%; top: -20%; bottom: -10%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.4);
+  background: radial-gradient(ellipse at 50% 45%, #FFF8E6 0, rgba(255, 222, 150, .8) 28%, rgba(255, 200, 110, .3) 52%, transparent 70%); transition: opacity 500ms var(--ease-out) 160ms, transform 900ms var(--ease-out) 160ms; }
+.mi-bell__books { position: absolute; left: 50%; bottom: 0; z-index: 1; width: calc(var(--s) * .92); max-width: none; transform: translateX(-50%); filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .4)); }
+.mi-bell__art { position: absolute; left: 50%; bottom: 30%; z-index: 2; width: calc(var(--s) * .62); max-width: none; margin-left: calc(var(--s) * -.31); transform-origin: 50% 8%; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45));
+  animation: mi-bell-idle 3s var(--ease-in-out) infinite alternate; }
+@keyframes mi-bell-idle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.mi-bell__ring { position: absolute; left: 50%; top: 42%; z-index: 1; width: calc(var(--s) * .7); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(255, 228, 170, .85); opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.3); }
+.mi-bell__bit { position: absolute; left: 50%; top: 40%; z-index: 3; width: 6px; height: 16px; margin-left: -3px; border-radius: 3px; background: var(--c); opacity: 0; }
+.mi-op--bell.is-opening .mi-bell__art { animation: mi-bell-ring 760ms var(--ease-in-out) both; }
+@keyframes mi-bell-ring { 0% { transform: rotate(0deg); } 18% { transform: rotate(-20deg); } 40% { transform: rotate(16deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(5deg); } 100% { transform: rotate(0deg); } }
+.mi-op--bell.is-opening .mi-bell__ring { animation: mi-bell-wave 900ms var(--ease-out) 80ms both; }
+.mi-op--bell.is-opening .mi-bell__ring--2 { animation-delay: 280ms; }
+@keyframes mi-bell-wave { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } }
+.mi-op--bell.is-opening .mi-bell__bit { animation: mi-grad-bit 950ms var(--ease-out) var(--dl) both; }
+.mi-op--bell.is-opening .mi-bell__glow { opacity: 1; transform: scale(1.4); }
+.mi-op--bell.is-opening .mi-bell { transform: scale(2.5); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-bye__case, .mi-snip__scissors, .mi-bell__art { animation: none; }
+  .mi-op--bye.is-opening .mi-bye, .mi-op--snip.is-opening .mi-snip, .mi-op--bell.is-opening .mi-bell,
+  .mi-op--snip.is-opening .mi-snip__half--l, .mi-op--snip.is-opening .mi-snip__half--r { transform: none; transition: opacity 300ms var(--ease-out); }
+  .mi-op--bye.is-opening .mi-bye__plane, .mi-op--snip.is-opening .mi-snip__spark, .mi-op--bell.is-opening .mi-bell__art,
+  .mi-op--bell.is-opening .mi-bell__ring, .mi-op--bell.is-opening .mi-bell__bit { animation: none; opacity: 0; }
+  .mi-op--bell.is-opening .mi-bell__art { opacity: 1; }
+}
+
+/* ---------- College Events: painted event pass; tap = the stub tears off a ragged edge (2026-12-17) ----------
+   0ms pass straightens (lead) | 120ms stub tears away | 260-500ms confetti | 1150ms camera moves in | flash 1600ms. */
+.mi-pass { --s: min(84vw, 52vh, 420px); position: relative; width: var(--s); height: calc(var(--s) * .5); transform-origin: 46% 50%; transition: transform 600ms var(--ease-in-out) 1150ms, opacity 380ms var(--ease-out) 1380ms; }
+.mi-pass__glow { position: absolute; left: -10%; right: -10%; top: -40%; bottom: -40%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.4);
+  background: radial-gradient(closest-side, #FFF8E6 0, rgba(255, 222, 150, .8) 36%, rgba(255, 200, 110, .3) 66%, transparent 100%); transition: opacity 500ms var(--ease-out) 160ms, transform 900ms var(--ease-out) 160ms; }
+.mi-pass__card { position: absolute; inset: 0; z-index: 2; animation: mi-pass-idle 2.8s var(--ease-in-out) infinite alternate; }
+@keyframes mi-pass-idle { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(-1deg) translateY(-5px); } }
+.mi-pass__main, .mi-pass__stub { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .42)); }
+.mi-pass__stub { transform-origin: 84% 100%; transition: transform 650ms var(--ease-out) 120ms, opacity 350ms var(--ease-out) 520ms; }
+.mi-pass__bit { position: absolute; left: 84%; top: 50%; z-index: 3; width: 6px; height: 14px; margin-left: -3px; border-radius: 3px; background: var(--c); opacity: 0; pointer-events: none; }
+.mi-op--pass.is-opening .mi-pass__card { animation: none; transform: rotate(0deg); transition: transform 220ms var(--ease-out); }
+.mi-op--pass.is-opening .mi-pass__stub { transform: translate(14%, 26%) rotate(24deg); opacity: 0; }
+.mi-op--pass.is-opening .mi-pass__bit { animation: mi-grad-bit 950ms var(--ease-out) var(--dl) both; }
+.mi-op--pass.is-opening .mi-pass__glow { opacity: 1; transform: scale(1.3); }
+.mi-op--pass.is-opening .mi-pass { transform: scale(2.4); opacity: 0; }
+/* ---------- Party: painted disco ball over a party popper; tap = the popper fires (2026-12-17) ----------
+   0ms popper kicks (lead) | 120-340ms confetti + streamers fly at the ball | 200ms ball flashes, rays turn | 1150ms camera moves in. */
+.mi-pop { --s: min(64vw, 36vh, 270px); position: relative; width: var(--s); height: calc(var(--s) * 1.08); transform-origin: 50% 40%; transition: transform 600ms var(--ease-in-out) 1150ms, opacity 380ms var(--ease-out) 1380ms; }
+.mi-pop__rays { position: absolute; left: 50%; top: 30%; z-index: 0; width: calc(var(--s) * 1.7); aspect-ratio: 1; margin: calc(var(--s) * -.85) 0 0 calc(var(--s) * -.85); border-radius: 50%; opacity: .35; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 236, 190, .5) 0 6deg, transparent 6deg 24deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: mi-pop-turn 18s linear infinite; }
+@keyframes mi-pop-turn { to { transform: rotate(360deg); } }
+.mi-pop__glow { position: absolute; left: 0; right: 0; top: 0; height: 64%; z-index: 0; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.4);
+  background: radial-gradient(closest-side, #FFF8E6 0, rgba(255, 222, 150, .8) 36%, rgba(255, 200, 110, .3) 66%, transparent 100%); transition: opacity 400ms var(--ease-out) 200ms, transform 800ms var(--ease-out) 200ms; }
+.mi-pop__hang { position: absolute; left: 50%; top: 0; z-index: 2; width: calc(var(--s) * .56); margin-left: calc(var(--s) * -.28); transform-origin: 50% -40%; animation: mi-pop-sway 3.2s var(--ease-in-out) infinite alternate; }
+@keyframes mi-pop-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.mi-pop__string { position: absolute; left: 50%; bottom: 92%; width: 2px; height: 60vh; margin-left: -1px; background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .6)); }
+.mi-pop__ball { position: relative; display: block; width: 100%; max-width: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45)); transition: filter 300ms var(--ease-out) 200ms; }
+.mi-pop__popper { position: absolute; left: 0; bottom: 0; z-index: 3; width: calc(var(--s) * .44); max-width: none; transform-origin: 30% 90%; transform: rotate(-8deg); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45)); transition: transform 160ms var(--ease-out); }
+.mi-pop__bit { position: absolute; left: 24%; bottom: 38%; z-index: 3; width: 6px; height: 12px; border-radius: 2px; background: var(--c); opacity: 0; pointer-events: none; }
+.mi-pop__bit--long { width: 4px; height: 26px; border-radius: 4px; }
+.mi-op--pop.is-opening .mi-pop__popper { animation: mi-pop-kick 420ms var(--ease-out) both; }
+@keyframes mi-pop-kick { 0% { transform: rotate(-8deg) scale(1); } 30% { transform: rotate(-14deg) scale(.9); } 60% { transform: rotate(-2deg) scale(1.06); } 100% { transform: rotate(-6deg) scale(1); } }
+.mi-op--pop.is-opening .mi-pop__bit { animation: mi-pop-bit 1000ms var(--ease-out) var(--dl) both; }
+@keyframes mi-pop-bit { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--h)) rotate(calc(var(--r) + 300deg)); } }
+.mi-op--pop.is-opening .mi-pop__ball { filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45)) brightness(1.35); }
+.mi-op--pop.is-opening .mi-pop__hang { animation: none; transform: rotate(0deg); transition: transform 300ms var(--ease-out); }
+.mi-op--pop.is-opening .mi-pop__rays { opacity: .8; transition: opacity 300ms var(--ease-out) 200ms; }
+.mi-op--pop.is-opening .mi-pop__glow { opacity: 1; transform: scale(1.3); }
+.mi-op--pop.is-opening .mi-pop { transform: scale(2.4); opacity: 0; }
+/* ---------- Community Events: painted bunting + glowing paper lanterns; tap = the lanterns rise (2026-12-17) ----------
+   0ms lanterns brighten | 0-200ms each lifts, varied | 1250ms camera moves in | flash 1700ms. Bunting stays (static). */
+.mi-lamp__bunting { position: absolute; left: 50%; top: 0; z-index: 1; width: min(130vw, 1100px); max-width: none; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3)); transition: opacity 400ms var(--ease-out) 1200ms; }
+.mi-op--lamp .mi-env__wrap { position: relative; z-index: 2; }
+.mi-op--lamp .mi-lamp { --s: min(70vw, 36vh, 290px); position: relative; width: var(--s); height: calc(var(--s) * .9); transform-origin: 50% 40%; transition: transform 600ms var(--ease-in-out) 1250ms, opacity 380ms var(--ease-out) 1480ms; }
+.mi-lamp__glow { position: absolute; left: -20%; right: -20%; top: -10%; bottom: -20%; z-index: 0; border-radius: 50%; opacity: .45; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 210, 130, .75) 0, rgba(255, 170, 80, .3) 55%, transparent 100%); transition: opacity 500ms var(--ease-out); }
+.mi-lamp__one { position: absolute; left: calc(50% + var(--x)); top: var(--y); z-index: 2; width: calc(var(--s) * .34 * var(--k)); max-width: none; transform: translateX(-50%) rotate(var(--r)); pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(255, 196, 110, .7)); animation: mi-lamp-bob 3s var(--ease-in-out) var(--dl) infinite alternate; }
+@keyframes mi-lamp-bob { from { margin-top: 0; } to { margin-top: -6px; } }
+.mi-op--lamp.is-opening .mi-lamp__one { animation: mi-lamp-rise 1500ms var(--ease-in-out) var(--dl) both; }
+@keyframes mi-lamp-rise { 0% { transform: translateX(-50%) rotate(var(--r)); } 100% { transform: translate(calc(-50% + var(--x) * 1.4), -70vh) rotate(calc(var(--r) * -1)) scale(.8); opacity: .2; } }
+.mi-op--lamp.is-opening .mi-lamp__glow { opacity: 1; }
+.mi-op--lamp.is-opening .mi-lamp__bunting { opacity: 0; }
+.mi-op--lamp.is-opening .mi-lamp { transform: scale(2.2); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mi-pass__card, .mi-pop__hang, .mi-pop__rays, .mi-lamp__one { animation: none; }
+  .mi-op--pass.is-opening .mi-pass, .mi-op--pop.is-opening .mi-pop, .mi-op--lamp.is-opening .mi-lamp, .mi-op--pass.is-opening .mi-pass__stub { transform: none; transition: opacity 300ms var(--ease-out); }
+  .mi-op--pass.is-opening .mi-pass__bit, .mi-op--pop.is-opening .mi-pop__bit, .mi-op--pop.is-opening .mi-pop__popper, .mi-op--lamp.is-opening .mi-lamp__one { animation: none; }
+  .mi-op--pass.is-opening .mi-pass__bit, .mi-op--pop.is-opening .mi-pop__bit { opacity: 0; }
+}
+
+/* ---------- Phone fixes: Tamil Thirumanam + Telugu Pelli only (.mi--compact) ---------- */
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  /* Venue & Details: the photo on top, the details centred below it. */
+  .mi--compact .mi-s.mi-venue { grid-template-columns: minmax(0, 1fr); row-gap: 14px; text-align: center; }
+  .mi--compact .mi-s.mi-venue .mi-venue__photo { width: min(54%, 34vh); margin: 0 auto; }
+  .mi--compact .mi-venue__body .mi-r { transform: translateY(18px); }
+  .mi--compact .mi-venue.is-in .mi-venue__body .mi-r { transform: none; }
+  /* Save the Date: the arch fades in at its final size and place. */
+  .mi--compact .mi-reveal-date .mi-arch, .mi--compact .mi-reveal-date .mi-dbox { transform: none; }
+  /* Telugu Pelli fold-open card: small enough that the countdown fits below it. */
+  .mi--compact .mi-gate__card { width: min(78%, 236px, 23vh); }
+}
+
+/* Every wedding card (.mi--compact): the envelope's top gold edge no longer cuts across the letter
+   ("Wedding Invitation") as it slides out. */
+.mi--compact .mi-env:not(.mi-env--album):not(.mi-env--house):not(.mi-op) .mi-env__body::after { transition: border-top-color 150ms var(--ease-out); }
+.mi--compact .mi-env.is-opening:not(.mi-env--album):not(.mi-env--house):not(.mi-op) .mi-env__body::after { border-top-color: transparent; }
+/* Every wedding card: the wide bordered envelope (the laptop look) on every device,
+   phone and tablet included; its border pattern scales with the envelope so
+   it looks the same at every size. */
+.mi--compact .mi-env:not(.mi-env--album):not(.mi-env--house):not(.mi-op) .mi-env__body { --w: min(92vw, 96vh, 820px); height: calc(var(--w) * .64); }
+@media (min-aspect-ratio: 1/1) { .mi--compact .mi-env:not(.mi-env--album):not(.mi-env--house):not(.mi-op) .mi-env__body { --w: min(76vw, 96vh, 820px); } }
+.mi--compact .mi-env__pocket { background-size: calc(var(--w) * .512) auto, auto; }
+.mi--compact .mi-env__flap-face { background-size: auto, calc(var(--w) * .512) auto, auto; }
+/* Every wedding card Save the Date: no "Reveal the date" button (tapping the card or scroll
+   opens it, as its note says), so the screen keeps the same size and place
+   before and after the reveal. */
+.mi--compact .mi-reveal-date .mi-arch__btn { display: none; }
+/* Scratch keeps its button (the keyboard way to clear the gold); after the
+   reveal its space stays, so the box keeps its size. */
+.mi--compact .mi-reveal-date .mi-scratch .mi-arch__btn { display: inline-block; }
+.mi--compact .mi-reveal-date .mi-scratch .mi-arch__btn[hidden] { visibility: hidden; }
+/* Wedding cards (Telugu Pelli and every engine wedding card) first screen: tighter spacing, a smaller uploaded photo and
+   names, so the couple drawing shows on the first screen with the words. */
+.mi--wed .mi-hero { padding-top: 22px; padding-bottom: 64px; }
+.mi--wed .mi-hero-photo { width: clamp(88px, 15vh, 150px); height: clamp(88px, 15vh, 150px); margin-bottom: 8px; }
+/* Tall crests (arches, palaces) are capped so every card's first screen fits. */
+.mi--wed .mi-crest--card { max-height: max(60px, 12vh); object-fit: contain; margin-bottom: 6px; }
+.mi--wed .mi-hero .mi-kicker-sub { margin-top: 2px; }
+.mi--wed .mi-hero .mi-eyebrow { margin: 8px 0 2px; }
+.mi--wed .mi-names { margin: 8px 0 6px; }
+.mi--wed .mi-parents { margin-top: 2px; }
+.mi--wed .mi-tagline { margin-top: 2px; }
+.mi--wed .mi-couple { max-height: 22vh; margin-top: 6px; }
+/* Smaller words on phones only; laptops and tablets keep the full-size text. */
+@media (max-width: 767px) {
+  .mi--wed .mi-hero .mi-kicker-sub { font-size: 14px; }
+  .mi--wed .mi-hero .mi-lead { font-size: 15px; }
+  .mi--wed .mi-name { font-size: max(22px, min(36px, 9vw, calc(100cqi / (var(--len, 8) * .8)))); }
+  .mi--wed .mi-amp { font-size: 34px; margin: 0; }
+  .mi--wed .mi-parents { font-size: 13px; }
+  .mi--wed .mi-tagline { font-size: 15px; }
+}
+/* Laptops: the words a size larger than before for easy reading. */
+@media (min-width: 768px) {
+  .mi--wed .mi-hero .mi-kicker { font-size: 17px; }
+  .mi--wed .mi-hero .mi-kicker-sub, .mi--wed .mi-hero .mi-lead { font-size: 21px; }
+  .mi--wed .mi-hero .mi-eyebrow { font-size: 15px; }
+  .mi--wed .mi-amp { margin-top: 0; }
+}
+/* Tamil Thirumanam first screen, like Telugu Pelli: tighter spacing so the
+   words, names and lamps fit the first screen; smaller words on phones,
+   a size larger on laptops. The thoranam + bells keep their room on top;
+   the lamps stand in the bottom corners beside the words. */
+.mi--tt .mi-hero { padding-bottom: 64px; }
+.mi--tt .mi-crest { width: 64px; margin-bottom: 6px; }
+.mi--tt .mi-greeting { margin-bottom: 8px; }
+.mi--tt .mi-hero .mi-kicker-sub { margin-top: 2px; }
+.mi--tt .mi-hero .mi-eyebrow { margin: 8px 0 2px; }
+.mi--tt .mi-names { margin: 8px 0 6px; }
+.mi--tt .mi-parents { margin-top: 2px; }
+.mi--tt .mi-tagline { margin-top: 2px; }
+@media (max-width: 767px) {
+  .mi--tt .mi-hero .mi-kicker-sub { font-size: 14px; }
+  .mi--tt .mi-hero .mi-lead { font-size: 15px; }
+  .mi--tt .mi-name { font-size: max(22px, min(36px, 9vw, calc(100cqi / (var(--len, 8) * .8)))); }
+  .mi--tt .mi-amp { font-size: 34px; margin: 0; }
+  .mi--tt .mi-parents { font-size: 13px; }
+  .mi--tt .mi-tagline { font-size: 15px; }
+}
+@media (min-width: 768px) {
+  .mi--tt .mi-hero, .mi--tt.mi .mi-hero { padding-bottom: 72px; }
+  .mi--tt .mi-crest { width: 80px; }
+  .mi--tt .mi-hero .mi-kicker { font-size: 17px; }
+  .mi--tt .mi-hero .mi-kicker-sub, .mi--tt .mi-hero .mi-lead { font-size: 21px; }
+  .mi--tt .mi-hero .mi-eyebrow { font-size: 15px; }
+  .mi--tt .mi-amp { margin-top: 0; }
+}
+
+/* Royal Wedding (user 2026-12-18): the same look as its card and host page —
+   thin rose-gold edge lines instead of the gold zari stripes (the phone dots
+   still sit on the right line like beads) and the rose-gold lotus crest. */
+html[data-mi-card="royal-wedding"] .mi-page::before,
+html[data-mi-card="royal-wedding"] .mi-page::after { width: 1px; background: rgba(226, 168, 140, .72); box-shadow: 0 0 12px rgba(226, 168, 140, .22); }
+html[data-mi-card="royal-wedding"] .mi-page::before { left: 6px; }
+html[data-mi-card="royal-wedding"] .mi-page::after { right: 6px; }
+html[data-mi-card="royal-wedding"] .mi-crest--card { width: clamp(112px, 30vw, 150px); filter: sepia(.55) saturate(1.5) hue-rotate(-14deg) brightness(.96) drop-shadow(0 2px 6px rgba(0, 0, 0, .4)); }
+@media (max-width: 767px) {
+  html[data-mi-card="royal-wedding"] .mi-dots__dot::before { border-color: #E2A88C; }
+  html[data-mi-card="royal-wedding"] .mi-dots__dot.is-current::before { background: #E2A88C; }
+}
+/* The Royal & Palace row (user 2026-12-18): all 15 cards get Royal Wedding's thin edge lines in place of
+   the zari stripes, in each card's own gold (Royal Wedding keeps its rose-gold above). */
+.mi-palace .mi-page::before, .mi-palace .mi-page::after { width: 1px; background: rgba(var(--mi-gold-rgb), .72); box-shadow: 0 0 12px rgba(var(--mi-gold-rgb), .22); }
+.mi-palace .mi-page::before { left: 6px; }
+.mi-palace .mi-page::after { right: 6px; }
+/* Save the Date on phones with the browser bars showing (user 2026-12-19: needed two presses of the arrow):
+   less padding so the heading, calendar/date and countdown fit one window. */
+@media (max-width: 767px) and (max-height: 760px) {
+  .mi-reveal-date { padding-top: 24px; padding-bottom: 24px; }
+  .mi-reveal-date .mi-heading { margin-bottom: 14px; }
+  .mi-reveal-date .mi-countblock { margin-top: 16px; }
+}
+/* Edge lines behind the screens' contents (user 2026-12-19 "only lines moves backwards"): the page-wide
+   strips (above everything, z-index 3) are drawn instead inside each screen, just above its background
+   picture (.mi-bg, z-index -1, earlier in the screen) and below its doors, arches, flowers, boxes and buttons.
+   Same look: zari stripes, the palace cards' fine gold lines, Royal Wedding's rose-gold lines. */
+.mi-page::before, .mi-page::after { content: none; }
+.mi-page .mi-s::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --mi-edge: 12px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(var(--mi-maroon-rgb), .55) 10px 12px) left top / var(--mi-edge) 100% no-repeat,
+    linear-gradient(90deg, var(--mi-gold-deep), var(--mi-gold) 45%, var(--mi-gold-hi) 55%, var(--mi-gold-deep)) left top / var(--mi-edge) 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(var(--mi-maroon-rgb), .55) 10px 12px) right top / var(--mi-edge) 100% no-repeat,
+    linear-gradient(90deg, var(--mi-gold-deep), var(--mi-gold) 45%, var(--mi-gold-hi) 55%, var(--mi-gold-deep)) right top / var(--mi-edge) 100% no-repeat; }
+@media (min-width: 768px) { .mi-page .mi-s::after { --mi-edge: 14px; } }
+.mi-palace .mi-page .mi-s::after { background:
+    linear-gradient(rgba(var(--mi-gold-rgb), .72), rgba(var(--mi-gold-rgb), .72)) 6px 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(var(--mi-gold-rgb), .72), rgba(var(--mi-gold-rgb), .72)) calc(100% - 6px) 0 / 1px 100% no-repeat; }
+html[data-mi-card="royal-wedding"] .mi-page .mi-s::after { background:
+    linear-gradient(rgba(226, 168, 140, .72), rgba(226, 168, 140, .72)) 6px 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(226, 168, 140, .72), rgba(226, 168, 140, .72)) calc(100% - 6px) 0 / 1px 100% no-repeat; }
+/* Desktop: the Venue screen's picture spans the full window, so its edge lines go to the screen ends, not the column edges (user 2026-12-19). --mi-vw is set by motion-invite.js. */
+@media (min-width: 768px) { .mi-page .mi-s.mi-venue::after { left: calc(50% - var(--mi-vw, 100vw) / 2); right: calc(50% - var(--mi-vw, 100vw) / 2); } }
+/* Landscape closing: the lake picture is the page background, so the edge lines sit above it and below the bananas, lotuses and elephants (user 2026-12-19). Stacking order kept: lake, tint, lines, decor, text. */
+.mi-page .mi-closing--land > .mi-landscape { z-index: auto; }
+.mi-page .mi-closing--land .mi-landscape__lake { z-index: -3; }
+.mi-page .mi-closing--land .mi-landscape::after { z-index: -2; }
+/* Tamil Thirumanam on phones (user 2026-12-19):
+   page 1: smaller lamps, standing just above the Replay / arrow row, so they stay beside the words, not on them;
+   page 2: the Save the Date card fits inside the painted arch opening (56% of the picture width) instead of covering its pillars. */
+@media (max-width: 767px) {
+  .mi--tt .mi-hero { --lamp: min(14vw, 60px, 14vh); }
+  .mi--tt .mi-lamp { bottom: 62px; }
+  .mi--tt .mi-lamp--left { left: 3%; }
+  .mi--tt .mi-lamp--right { right: 3%; }
+  .mi--tt .mi-glow { bottom: calc(62px + var(--lamp) * .95); }
+  .mi--tt .mi-glow--left { left: calc(3% + var(--lamp) / 2); }
+  .mi--tt .mi-glow--right { left: calc(97% - var(--lamp) / 2); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .mi--tt .mi-reveal-date .mi-arch { width: min(100%, 340px, max(53vw, 30.3vh)); width: min(100%, 340px, max(53vw, 30.3svh)); padding: 16px 12px 14px; }
+  .mi--tt .mi-reveal-date .mi-arch__title { font-size: 24px; margin-top: 8px; }
+  .mi--tt .mi-reveal-date .mi-scroll { width: 92%; }
+  .mi--tt .mi-reveal-date .mi-arch::before, .mi--tt .mi-reveal-date .mi-arch::after { width: 56px; height: 56px; bottom: -12px; }
+  .mi--tt .mi-reveal-date .mi-arch::before { left: -16px; }
+  .mi--tt .mi-reveal-date .mi-arch::after { right: -16px; }
+}
+
+/* Moments: framed prints going round in an endless row inside the screen (user 2026-12-19:
+   wedding, engagement and reception cards that had the film strip or the spotlight; the
+   collage mosaic, the framed grid and the open sideways row came first; "circular scroll type
+   within screen"). Each photo keeps its own shape in an ivory mat inside a double gold frame;
+   the middle print is full size, the others a little smaller and softer; the row's ends fade
+   out inside the screen. fitMoments sets --ph, --maxw and --ar; setupFrames moves the track. */
+.mi-frames { position: relative; width: min(100% - 2 * max(12px, 3vw), 1180px); margin: 12px auto 0; padding: 12px 0 30px; overflow: hidden; overflow: clip; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+.mi-frames__track { display: flex; align-items: center; gap: 28px; width: max-content; transition: transform 800ms var(--ease-in-out); will-change: transform; }
+.mi-frames__track.is-jump, .mi-frames__track.is-jump .mi-frame { transition: none; }
+.mi-frame { position: relative; flex: none; margin: 0; padding: 7px; border: 2px solid var(--mi-gold); border-radius: 3px; cursor: zoom-in;
+  background: #fffaf0; box-shadow: 0 0 0 4px #fffaf0, 0 0 0 5px rgba(var(--mi-gold-rgb), .9), 0 14px 26px rgba(0, 0, 0, .2); -webkit-tap-highlight-color: transparent;
+  transform: scale(.86); opacity: .7; transition: transform 800ms var(--ease-in-out), transform-origin 800ms var(--ease-in-out), opacity 800ms ease; }
+.mi-frame.is-current { transform: none; opacity: 1; }
+.mi-frame.is-prev { transform-origin: right center; opacity: .85; }   /* shrink towards the middle print: a slice stays in view */
+.mi-frame.is-next { transform-origin: left center; opacity: .85; }
+.mi-frame img { display: block; height: min(var(--ph, 300px), calc(var(--maxw, 80vw) / var(--ar, .8))); width: min(calc(var(--ph, 300px) * var(--ar, .8)), var(--maxw, 80vw)); object-fit: cover; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); -webkit-user-drag: none; user-select: none; }
+.mi-frame::after { content: ""; position: absolute; inset: 7px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(var(--mi-gold-rgb), .55); }
+.mi-frame:focus-visible { outline: 2px solid var(--mi-gold); outline-offset: 8px; }
+.mi-frames__nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; }
+.mi-frames__nav .mi-gbtn__play { display: none; }
+.mi-frames__nav.is-paused .mi-gbtn__play { display: block; }
+.mi-frames__nav.is-paused .mi-gbtn__pause { display: none; }
+@media (max-width: 600px) {
+  .mi-frames { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35) 0, #000 4%, #000 96%, rgba(0, 0, 0, .35) 100%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .35) 0, #000 4%, #000 96%, rgba(0, 0, 0, .35) 100%); }
+  .mi-frames__track { gap: 12px; }
+  .mi-frame { padding: 5px; box-shadow: 0 0 0 3px #fffaf0, 0 0 0 4px rgba(var(--mi-gold-rgb), .9), 0 10px 20px rgba(0, 0, 0, .2); }
+  .mi-frame::after { inset: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .mi-frames__track, .mi-frame { transition: none; } }

@@ -36,6 +36,10 @@
       "destination": "/api/invite?dir=invitations&file=:file"
     },
     {
+      "source": "/invite/:file(.*)",
+      "destination": "/api/invite?dir=invite&file=:file"
+    },
+    {
       "source": "/invitation_card/:file(.*)",
       "destination": "/api/invite?dir=invitation_card&file=:file"
     }

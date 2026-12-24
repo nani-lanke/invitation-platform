@@ -1,3 +1,42 @@
 {
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    "liveServer.settings.ignoreFiles": [
+        ".vscode/**",
+        ".claude/**",
+        ".playwright-mcp/**",
+        "node_modules/**",
+        "images/**",
+        "fonts/**",
+        "icons/**",
+        "ai-generated/**",
+        "lineart-work/**",
+        "redesign-100/**",
+        "invite/**",
+        "invitation_card/**",
+        "tools/**",
+        "scripts/**",
+        "api/**",
+        "**/*.webp",
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.mp3",
+        "**/*.mp4",
+        "**/*.py",
+        "**/*.json"
+    ],
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/images/**": true,
+        "**/ai-generated/**": true,
+        "**/lineart-work/**": true,
+        "**/redesign-100/**": true,
+        "**/.playwright-mcp/**": true
+    },
+    "search.exclude": {
+        "**/images/**": true,
+        "**/ai-generated/**": true,
+        "**/lineart-work/**": true,
+        "**/redesign-100/**": true
+    }
 }

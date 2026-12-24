@@ -272,7 +272,7 @@
       if (persist !== false) IH.store.set(this.KEY, value);
       // Update logo for dark/light mode
       qsa('.nav__brand-logo, .footer-brand__logo-img').forEach(function (img) {
-        img.src = value === 'dark' ? 'images/logo/inviteaura-dark.png' : 'images/logo/inviteaura-light.png';
+        img.src = value === 'dark' ? 'images/logo/inviteaura-dark.png?v=3' : 'images/logo/inviteaura-light.png?v=3';
       });
       document.dispatchEvent(new CustomEvent('ih:themechange', { detail: { theme: value } }));
     },
@@ -832,7 +832,7 @@
   function initMisc() {
     qsa('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
     // Site version shown in every footer; bump here on each release.
-    qsa('[data-version]').forEach(function (n) { n.textContent = '1.0.0'; });
+    qsa('[data-version]').forEach(function (n) { n.textContent = '1.1.0'; });
 
     // Pages link to /templates/<slug>; off Vercel that path does not exist.
     if (!IH.cleanUrls) {

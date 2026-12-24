@@ -145,7 +145,8 @@ InviteAura/
 │   ├── link.js             Packs an invitation into a URL fragment / reads it back
 │   └── share.js            Share targets + QR encoder
 │
-├── invitation_card/            Hosted pages at their own URL + index.json registry
+├── invite/                     Hosted pages (card/, cards/, Motion Invite) + index.json registry
+├── invitation_card/            Older hosted pages, served until they expire
 │
 ├── images/
 │   ├── logo/               Mark, wordmarks, favicon
@@ -221,7 +222,7 @@ would make the URL far too long to send. A link therefore carries the text,
 dates, venue, template and colours. For an invitation with photos, use
 **Download card (JPG)** in the last step — the picture is made from the card as
 rendered, photos and all — or host the invitation so the page is committed to
-[invitation_card/](invitation_card/) and served at its own URL.
+`invite/` and served at its own URL.
 
 ## Architecture notes
 

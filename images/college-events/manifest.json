@@ -1,0 +1,110 @@
+{
+ "college-fashion-show/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5196451,
+  "prompt": "Wide photograph of an empty glamorous runway stage with pink spotlights, a long catwalk and rows of seats, celebration venue decor, no people, warm inviting light, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/college-fashion-show__venue__5196451.png"
+ },
+ "college-fashion-show/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1953176,
+  "prompt": "A round wreath of pink roses, silver sequins and white feathers with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/college-fashion-show__wreath__1953176.png",
+  "coverage": 0.417,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "college-fashion-show/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8711547,
+  "prompt": "A low wide compact arrangement of pink roses, silver sequins and white feathers, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/college-fashion-show__cluster__8711547.png",
+  "coverage": 0.424,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "college-fashion-show/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2909294,
+  "prompt": "Small premium ornament for the top of a college event invitation: a sleek dress form mannequin draped with pink silk fabric, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/college-fashion-show__crest__2909294.png",
+  "coverage": 0.204,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "ethnic-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3862785,
+  "prompt": "Wide photograph of an empty college courtyard decorated with marigold garlands, lanterns and colourful drapes, celebration venue decor, no people, warm inviting light, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/ethnic-day__venue__3862785.png"
+ },
+ "ethnic-day/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5357172,
+  "prompt": "A long horizontal garland of marigolds, paisley patterned silk and small brass bells draping in a gentle downward curve, both ends free and visible, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/ethnic-day__garland__5357172.png",
+  "coverage": 0.27,
+  "edgeTouch": 0.006,
+  "free": true,
+  "style": "garland"
+ },
+ "ethnic-day/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8975461,
+  "prompt": "A low wide compact arrangement of marigolds, paisley patterned silk and small brass bells, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/ethnic-day__cluster__8975461.png",
+  "coverage": 0.548,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "ethnic-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7326424,
+  "prompt": "Small premium ornament for the top of a college event invitation: a small folded embroidered silk scarf with gold borders, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/ethnic-day__crest__7326424.png",
+  "coverage": 0.078,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "startup-pitch-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2663326,
+  "prompt": "Wide photograph of an empty modern college innovation hub with a small stage, screens and beanbags, celebration venue decor, no people, warm inviting light, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/startup-pitch-day__venue__2663326.png"
+ },
+ "startup-pitch-day/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6614581,
+  "prompt": "A round wreath of blue ribbons, small light bulbs and green leaves with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/startup-pitch-day__wreath__6614581.png",
+  "coverage": 0.33,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "startup-pitch-day/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7382248,
+  "prompt": "A low wide compact arrangement of blue ribbons, small light bulbs and green leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/startup-pitch-day__cluster__7382248.png",
+  "coverage": 0.347,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "startup-pitch-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3892425,
+  "prompt": "Small premium ornament for the top of a college event invitation: a glowing light bulb with a small rocket inside it, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium college event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COLLEGE-EVENTS/startup-pitch-day__crest__3892425.png",
+  "coverage": 0.136,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ }
+}

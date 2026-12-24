@@ -2,11 +2,12 @@
    gold line-art event icons (EVENT_ICONS in js/wedding-designs.js) on every card.
    Each object is rendered on white, keyed to alpha (scripts/key-free.js) and
    downscaled to SIZE px on its longer side.
-   Output: images/event-icons/<kind>.png, manifest images/event-icons/manifest.json
+   Output: images/event-icons/<kind>.webp, manifest images/event-icons/manifest.json
    Raw FLUX output: ai-generated/comfyui-raw/EVENT-ICONS/
    Usage: node scripts/generate-event-icons.js [kind ...] [--force] */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const { saveWebp } = require('./save-webp');
 const { generate } = require('../redesign-100/work/flux');
 const { keyFree } = require('./key-free');
 const ROOT = path.resolve(__dirname, '..');
@@ -143,7 +144,7 @@ function shrink([src, size]) {
   fs.mkdirSync(RAW, { recursive: true }); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); const page = await b.newPage();
   for (const kind of kinds) {
-    const dest = path.join(OUT, kind + '.png');
+    const dest = path.join(OUT, kind + '.webp'); // lossless WebP (2026-12-13)
     if (!KINDS[kind]) { console.log('unknown', kind); continue; }
     if (fs.existsSync(dest) && !force) { console.log('skip', kind); continue; }
     let done = false;
@@ -158,7 +159,7 @@ function shrink([src, size]) {
       const k = await page.evaluate(keyFree, ['data:image/png;base64,' + fs.readFileSync(raw).toString('base64'), 0.03]);
       if (!k.ok) { console.log('retry', kind, JSON.stringify({ coverage: k.coverage, touch: k.touch, bgOk: k.bgOk })); continue; }
       const png = await page.evaluate(shrink, [k.png, SIZE]);
-      fs.writeFileSync(dest, Buffer.from(png.split(',')[1], 'base64'));
+      saveWebp(dest, png);
       log[kind] = { model: 'flux-2-klein-4b.safetensors', seed, prompt: text, raw: path.relative(ROOT, raw).split(path.sep).join('/'), coverage: k.coverage, edgeTouch: k.touch };
       save(); console.log('ok', kind); done = true;
     }

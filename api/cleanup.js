@@ -20,7 +20,9 @@
 const github = require('./_github');
 const expiry = require('./_expiry');
 
-const INDEX = 'invitation_card/index.json';
+/* Each folder keeps its own registry: invite/ for invitations published
+   now, invitation_card/ for those published before the move. */
+const DIRS = ['invite', 'invitation_card'];
 
 /* A cron run has a short time limit; anything left over goes next day. */
 const MAX_PER_RUN = 40;
@@ -42,73 +44,83 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const found = await github.getFile(INDEX);
-    if (!found) return json(res, 200, { deleted: 0, note: 'no registry yet' });
-
-    const entries = JSON.parse(found.text);
-    if (!Array.isArray(entries)) throw new Error('index.json is not a list');
-
-    const now = Date.now();
-    const due = entries.filter(function (e) {
-      return e && e.hostingStatus === 'active' && expiry.isExpired(e, now);
-    }).slice(0, MAX_PER_RUN);
-
-    if (!due.length) return json(res, 200, { deleted: 0 });
-
-    /* Paths any other still-live invitation points at stay put. */
-    const keep = new Set();
-    entries.forEach(function (e) {
-      if (e && e.hostingStatus === 'active' && due.indexOf(e) === -1) {
-        (e.files || []).forEach(function (p) { keep.add(p); });
-      }
-    });
-
-    const paths = new Set();
-    due.forEach(function (e) {
-      const own = Array.isArray(e.files) && e.files.length ? e.files : [
-        'invitation_card/' + e.filename,
-        'invitation_card/invitations/' + e.filename
-      ];
-      own.forEach(function (p) {
-        if (p !== INDEX && p.indexOf('invitation_card/') === 0 && !keep.has(p)) paths.add(p);
-      });
-    });
-
-    const present = [];
-    for (const p of paths) {
-      if (await github.exists(p)) present.push(p);
-    }
-
-    const stamp = new Date(now).toISOString();
-    due.forEach(function (e) {
-      e.hostingStatus = 'deleted';
-      e.deletedAt = stamp;
-    });
-
-    const changes = present.map(function (p) { return { path: p, remove: true }; });
-    changes.push({
-      path: INDEX,
-      content: Buffer.from(JSON.stringify(entries, null, 2), 'utf8').toString('base64')
-    });
-
-    const written = await github.putFiles(
-      changes,
-      'Remove ' + due.length + ' expired invitation' + (due.length === 1 ? '' : 's')
-    );
-
-    console.log('[CLEANUP] removed', {
-      invitations: due.map(function (e) { return e.filename; }),
-      files: present.length,
-      commit: written.commit
-    });
-
-    return json(res, 200, {
-      deleted: due.length,
-      files: present.length,
-      commit: written.commit
-    });
+    const results = [];
+    for (const dir of DIRS) results.push(await cleanDir(dir));
+    const total = results.reduce(function (n, r) { return n + r.deleted; }, 0);
+    return json(res, 200, { deleted: total, folders: results });
   } catch (err) {
     console.error('cleanup failed:', err);
     return json(res, 500, { error: 'Cleanup failed: ' + err.message });
   }
 };
+
+/* One folder's expired invitations, removed in one commit. */
+async function cleanDir(dir) {
+  const INDEX = dir + '/index.json';
+  const found = await github.getFile(INDEX);
+  if (!found) return { dir: dir, deleted: 0, note: 'no registry yet' };
+
+  const entries = JSON.parse(found.text);
+  if (!Array.isArray(entries)) throw new Error('index.json is not a list');
+
+  const now = Date.now();
+  const due = entries.filter(function (e) {
+    return e && e.hostingStatus === 'active' && expiry.isExpired(e, now);
+  }).slice(0, MAX_PER_RUN);
+
+  if (!due.length) return { dir: dir, deleted: 0 };
+
+  /* Paths any other still-live invitation points at stay put. */
+  const keep = new Set();
+  entries.forEach(function (e) {
+    if (e && e.hostingStatus === 'active' && due.indexOf(e) === -1) {
+      (e.files || []).forEach(function (p) { keep.add(p); });
+    }
+  });
+
+  const paths = new Set();
+  due.forEach(function (e) {
+    const own = Array.isArray(e.files) && e.files.length ? e.files : [
+      dir + '/' + e.filename,
+      dir + '/invitations/' + e.filename
+    ];
+    own.forEach(function (p) {
+      if (p !== INDEX && p.indexOf(dir + '/') === 0 && !keep.has(p)) paths.add(p);
+    });
+  });
+
+  const present = [];
+  for (const p of paths) {
+    if (await github.exists(p)) present.push(p);
+  }
+
+  const stamp = new Date(now).toISOString();
+  due.forEach(function (e) {
+    e.hostingStatus = 'deleted';
+    e.deletedAt = stamp;
+  });
+
+  const changes = present.map(function (p) { return { path: p, remove: true }; });
+  changes.push({
+    path: INDEX,
+    content: Buffer.from(JSON.stringify(entries, null, 2), 'utf8').toString('base64')
+  });
+
+  const written = await github.putFiles(
+    changes,
+    'Remove ' + due.length + ' expired invitation' + (due.length === 1 ? '' : 's')
+  );
+
+  console.log('[CLEANUP] removed', {
+    invitations: due.map(function (e) { return e.filename; }),
+    files: present.length,
+    commit: written.commit
+  });
+
+  return {
+    dir: dir,
+    deleted: due.length,
+    files: present.length,
+    commit: written.commit
+  };
+}

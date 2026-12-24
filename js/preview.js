@@ -32,6 +32,7 @@
     farewell:          { label: 'Farewell',         icon: 'users',           kicker: 'Farewell',                     motif: 'sparkles', defaultTemplate: 'farewell-evening' },
     corporate:         { label: 'Corporate',        icon: 'briefcase',       kicker: 'You are invited',              motif: 'chevron',  defaultTemplate: 'corporate-event' },
     festival:          { label: 'Festival',         icon: 'flame',           kicker: 'Festival Greetings',           motif: 'lotus',    defaultTemplate: 'festival-celebration' },
+    wishes:            { label: 'Wishes',           icon: 'heart',           kicker: 'Warm Wishes',                  motif: 'floral',   defaultTemplate: 'raksha-bandhan' },
     'school-events':   { label: 'School Event',     icon: 'book-open',       kicker: 'School Event',                 motif: 'chevron',  defaultTemplate: 'school-annual-day' },
     'college-events':  { label: 'College Event',    icon: 'music',           kicker: 'College Event',                motif: 'chevron',  defaultTemplate: 'college-fest' },
     party:             { label: 'Party',            icon: 'party-popper',    kicker: 'Come celebrate',               motif: 'sparkles', defaultTemplate: 'house-party' },
@@ -138,8 +139,8 @@
     playfair: { display: "'Playfair Display', Georgia, serif", body: "'DM Sans', system-ui, sans-serif" },
     /* Regional defaults, used when no heading font is picked. */
     telugu: { display: "'Playfair Display', 'Noto Serif Telugu', Georgia, serif", body: "'Cormorant Garamond', 'Noto Serif Telugu', 'DM Sans', serif" },
-    cinzel: { display: "'Cinzel', Georgia, serif", body: "'DM Sans', system-ui, sans-serif" },
-    tamil: { display: "'Cinzel', 'Noto Serif Tamil', Georgia, serif", body: "'Cormorant Garamond', 'Noto Serif Tamil', 'DM Sans', serif" },
+    cinzel: { display: "InvLower, 'Cinzel', Georgia, serif", body: "'DM Sans', system-ui, sans-serif" },
+    tamil: { display: "InvLower, 'Cinzel', 'Noto Serif Tamil', Georgia, serif", body: "'Cormorant Garamond', 'Noto Serif Tamil', 'DM Sans', serif" },
     cormorant: { display: "'Cormorant Garamond', Georgia, serif", body: "'DM Sans', system-ui, sans-serif" },
     dmsans: { display: "'DM Sans', system-ui, sans-serif", body: "'DM Sans', system-ui, sans-serif" },
     greatvibes: { display: "'Great Vibes', 'Playfair Display', cursive", body: "'DM Sans', system-ui, sans-serif" }
@@ -336,7 +337,7 @@
       programme: 'Shower programme', items: [['Welcome & Games', 'games'], ['Godh Bharai & Blessings', 'diya'], ['Lunch / Dinner', 'meal'], ['Gifts & Wishes', 'gift']] },
     'naming-ceremony': { venue: 'Ceremony venue', title: 'WITH THE BLESSINGS OF GOD', subtitle: 'NAMING CEREMONY\nPlease join us for the naming ceremony of', message: 'Bless our little one',
       programme: 'Ceremony programme', items: [['Puja & Rituals', 'diya'], ['Naming Ceremony', 'cradle'], ['Blessings & Photos', 'camera'], ['Lunch', 'meal']] },
-    'house-warming': { venue: 'New home / Venue', title: 'GRIHA PRAVESH', subtitle: 'A NEW BEGINNING\nPlease join us as we step into our new home', message: 'Bless our new home',
+    'house-warming': { venue: 'New home / Venue', cardVenue: 'New home venue', title: 'GRIHA PRAVESH', subtitle: 'A NEW BEGINNING\nPlease join us as we step into our new home', message: 'Bless our new home',
       programme: 'Housewarming programme', items: [['Griha Pravesh Puja', 'diya'], ['Home Tour', 'home'], ['Lunch / Dinner', 'meal'], ['Get-together', 'music']] },
     anniversary: { venue: 'Celebration venue', title: 'CELEBRATING LOVE', subtitle: 'YEARS OF TOGETHERNESS\nPlease join us to celebrate the anniversary of', message: 'A journey of love',
       programme: 'Anniversary programme', items: [['Welcome Drinks', 'reception'], ['Cake Cutting', 'cake'], ['Dinner', 'meal'], ['Music & Dance', 'music']] },
@@ -348,13 +349,17 @@
       programme: 'Farewell programme', items: [['Welcome', 'bouquet'], ['Speeches & Memories', 'mic'], ['Lunch / Dinner', 'meal'], ['Send-off & Gifts', 'gift']] },
     corporate: { venue: 'Event venue', title: 'YOU ARE INVITED', subtitle: 'CORPORATE EVENT\nWe are pleased to invite you to', message: 'About the event',
       programme: 'Event agenda', items: [['Registration', 'badge'], ['Keynote & Sessions', 'mic'], ['Networking', 'reception'], ['Lunch / Dinner', 'meal']] },
-    festival: { venue: 'Celebration venue', title: 'FESTIVE GREETINGS', subtitle: 'JOIN THE CELEBRATIONS\nPlease join us to celebrate', message: 'Festive wishes',
+    festival: { venue: 'Celebration venue', title: 'FESTIVE GREETINGS', greet: 'From our family to yours', subtitle: 'YOU ARE INVITED\nPlease join us for', message: 'Festive wishes',   /* wording: user 2026-12-21 */
       programme: 'Festival programme', items: [['Puja & Prayers', 'diya'], ['Cultural Programme', 'music'], ['Lunch / Dinner', 'meal'], ['Fireworks & Fun', 'crackers']] },
-    'school-events': { venue: 'School / Event venue', title: 'YOU ARE INVITED', subtitle: 'SCHOOL EVENT\nWe cordially invite you to', message: 'About the event',
+    /* Wishes (user 2026-12-21): a greeting, not an invitation - no venue or programme. */
+    wishes: { venue: '', title: 'WARM WISHES', greet: '', subtitle: 'Wishing you a very', message: 'From my heart',
+      programme: '', items: [['', ''], ['', ''], ['', ''], ['', '']] },
+    'school-events': { venue: 'School / Event venue', cardVenue: 'School venue', title: 'YOU ARE INVITED', subtitle: 'SCHOOL EVENT\nWe cordially invite you to', message: 'About the event',
       programme: 'Event programme', items: [['Inauguration', 'diya'], ['Cultural Programme', 'music'], ['Prize Distribution', 'award'], ['Vote of Thanks', 'mic']] },
-    'college-events': { venue: 'College / Event venue', title: 'YOU ARE INVITED', subtitle: 'COLLEGE EVENT\nWe cordially invite you to', message: 'About the event',
+    'college-events': { venue: 'College / Event venue', cardVenue: 'Event venue', title: 'YOU ARE INVITED', subtitle: 'COLLEGE EVENT\nWe cordially invite you to', message: 'About the event',
       programme: 'Event programme', items: [['Inauguration', 'diya'], ['Events & Competitions', 'medal'], ['Prize Distribution', 'award'], ['DJ Night', 'dj']] },
-    party: { venue: 'Party venue', title: 'LET’S PARTY', subtitle: 'GOOD TIMES AHEAD\nPlease join us for', message: 'Join the fun',
+    party: { venue: 'Party venue', title: 'IT’S PARTY TIME', greet: 'Let’s Celebrate', subtitle:   /* header wording: user 2026-12-23 (was LET’S PARTY / Your Hosts) */
+      'GOOD TIMES AHEAD\nPlease join us for', message: 'Join the fun',
       programme: 'Party programme', items: [['Welcome Drinks', 'reception'], ['Games & Fun', 'games'], ['Dinner', 'meal'], ['Music & Dance', 'music']] },
     'community-events': { venue: 'Event venue', title: 'COMMUNITY GATHERING', subtitle: 'ALL ARE WELCOME\nWe warmly invite you to', message: 'About the event',
       programme: 'Event programme', items: [['Welcome', 'bouquet'], ['Meeting & Discussion', 'mic'], ['Cultural Programme', 'music'], ['Lunch / Dinner', 'meal']] },
@@ -372,13 +377,15 @@
     var s = sampleForCategoryBase(type, slug) || {};
     /* Never the wedding sentence ("as we begin our life together") on another occasion. */
     var message = s.message || 'We would be delighted to have you join us.';
-    return { additionalTitle: cfg.title + (s.hostName ? '\n' + s.hostName : ''), additionalSubtitle: cfg.subtitle, message: message };
+    return { additionalTitle: cfg.title + (cfg.greet ? '\n' + cfg.greet : cfg.greet === '' ? '' : s.hostName ? '\n' + s.hostName : ''), additionalSubtitle: cfg.subtitle, message: message };
   }
   /* True when a field still holds any occasion's sample wording. */
   function isOccasionSampleText(field, value) {
     var v = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
     if (!v) return true;
     if (isBirthdaySampleText(field, value)) return true;
+    // Earlier festival sample wording (before 2026-12-21) still counts as sample text, so saved drafts update.
+    if (/^(FESTIVE GREETINGS With love, the family|JOIN THE CELEBRATIONS Please join us to celebrate|LET[’']S PARTY Your Hosts)$/.test(v)) return true;   // + the old Party header (2026-12-23)
     // Each design's own sample wording counts too (per-card hosts on the design engine).
     var tpls = IH.data && IH.data.templates ? IH.data.templates : [];
     return Object.keys(OCCASION_DETAILS).some(function (type) {
@@ -509,19 +516,19 @@
   var TELUGU_PELLI_ASSETS = [
     { id: 'tp-pillar-left', pillar: true, zIndex: 1, role: 'architecture' },
     { id: 'tp-pillar-right', pillar: true, zIndex: 1, role: 'architecture' },
-    { id: 'tp-lake-temple', file: 'tp-lake-temple.png', zIndex: 1, role: 'landscape' },
-    { id: 'tp-banana-left', file: 'tp-banana-plant.png', zIndex: 2, role: 'pandiri' },
-    { id: 'tp-banana-right', file: 'tp-banana-plant.png', zIndex: 2, role: 'pandiri' },
-    { id: 'tp-toran', file: 'tp-toran.png', zIndex: 3, role: 'mamidi-thoranam' },
-    { id: 'tp-jasmine-left', file: 'tp-jasmine-string.png', zIndex: 4, role: 'malle-poolu' },
-    { id: 'tp-jasmine-right', file: 'tp-jasmine-string.png', zIndex: 4, role: 'malle-poolu' },
-    { id: 'tp-canopy-left', file: 'tp-canopy-corner.png', zIndex: 5, role: 'floral' },
-    { id: 'tp-canopy-right', file: 'tp-canopy-corner.png', zIndex: 5, role: 'floral' },
-    { id: 'tp-bells-left', file: 'bells-left.png', zIndex: 6, role: 'bells' },
-    { id: 'tp-bells-right', file: 'bells-right.png', zIndex: 6, role: 'bells' },
-    { id: 'tp-foliage-bottom', file: 'tp-foliage-bottom.png', zIndex: 5, role: 'foliage' },
-    { id: 'tp-elephant-left', file: 'tp-elephant.png', zIndex: 6, role: 'ceremonial' },
-    { id: 'tp-elephant-right', file: 'tp-elephant.png', zIndex: 6, role: 'ceremonial' }
+    { id: 'tp-lake-temple', file: 'tp-lake-temple.webp', zIndex: 1, role: 'landscape' },
+    { id: 'tp-banana-left', file: 'tp-banana-plant.webp', zIndex: 2, role: 'pandiri' },
+    { id: 'tp-banana-right', file: 'tp-banana-plant.webp', zIndex: 2, role: 'pandiri' },
+    { id: 'tp-toran', file: 'tp-toran.webp', zIndex: 3, role: 'mamidi-thoranam' },
+    { id: 'tp-jasmine-left', file: 'tp-jasmine-string.webp', zIndex: 4, role: 'malle-poolu' },
+    { id: 'tp-jasmine-right', file: 'tp-jasmine-string.webp', zIndex: 4, role: 'malle-poolu' },
+    { id: 'tp-canopy-left', file: 'tp-canopy-corner.webp', zIndex: 5, role: 'floral' },
+    { id: 'tp-canopy-right', file: 'tp-canopy-corner.webp', zIndex: 5, role: 'floral' },
+    { id: 'tp-bells-left', file: 'bells-left.webp', zIndex: 6, role: 'bells' },
+    { id: 'tp-bells-right', file: 'bells-right.webp', zIndex: 6, role: 'bells' },
+    { id: 'tp-foliage-bottom', file: 'tp-foliage-bottom.webp', zIndex: 5, role: 'foliage' },
+    { id: 'tp-elephant-left', file: 'tp-elephant.webp', zIndex: 6, role: 'ceremonial' },
+    { id: 'tp-elephant-right', file: 'tp-elephant.webp', zIndex: 6, role: 'ceremonial' }
   ];
 
   /* Faint chukkala muggu (dot rangoli) set behind the date block: a 5x5 dot
@@ -577,7 +584,7 @@
   }
 
   function teluguDivider(data) {
-    return '<div class="tp-divider" aria-hidden="true">' + teluguImg(data, 'tp-divider.png', 'tp-divider__img') + '</div>';
+    return '<div class="tp-divider" aria-hidden="true">' + teluguImg(data, 'tp-divider.webp', 'tp-divider__img') + '</div>';
   }
 
   function teluguHeading(data, text) {
@@ -596,7 +603,7 @@
     var intro = data.additionalSubtitle || 'Together with their families\nwe joyfully invite you to celebrate the wedding of';
     if (data.eventType === 'engagement') intro = intro.replace(/celebrate the wedding of/i, 'celebrate the engagement of');
 
-    html.push('<div class="tp-crest">' + teluguImg(data, 'tp-ganesha.png', 'tp-crest__img') + '</div>');
+    html.push('<div class="tp-crest">' + teluguImg(data, 'tp-ganesha.webp', 'tp-crest__img') + '</div>');
     var region = regionalOf(data);
     html.push('<p class="tp-greeting" lang="' + region.lang + '">' +
       region.greeting.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</p>');
@@ -623,8 +630,8 @@
     html.push('<div class="invitation__couple tp-couple">' +
       '<p class="tp-aside tp-aside--left" aria-hidden="true">Good<br>people<br>beautiful<br>places<br>brighter<br>tomorrows<br>' + heart + '</p>' +
       '<h2 class="invitation__person-name tp-name">' + first + '</h2>' + firstTe +
-      '<div class="tp-amp">' + teluguImg(data, 'tp-sprig.png', 'tp-sprig tp-sprig--left') +
-        '<span class="amp">&amp;</span>' + teluguImg(data, 'tp-sprig.png', 'tp-sprig tp-sprig--right') + '</div>' +
+      '<div class="tp-amp">' + teluguImg(data, 'tp-sprig.webp', 'tp-sprig tp-sprig--left') +
+        '<span class="amp">&amp;</span>' + teluguImg(data, 'tp-sprig.webp', 'tp-sprig tp-sprig--right') + '</div>' +
       '<h2 class="invitation__person-name tp-name">' + second + '</h2>' + secondTe +
       '<p class="tp-aside tp-aside--right" aria-hidden="true">A new<br>chapter<br>begins&hellip;<br><span class="tp-heart tp-heart--outline">&#9825;</span></p>' +
     '</div>');
@@ -651,14 +658,14 @@
       html.push(teluguDivider(data));
       /* The host's venue photo, or a traditional kalyana mandapam when none
          has been added. The venue image stays editable in the editor. */
-      var venuePhoto = data.venueImage || teluguAsset(data, 'tp-venue-default.jpg');
+      var venuePhoto = data.venueImage || teluguAsset(data, 'tp-venue-default.webp');
       /* Side by side: venue photo left, details right, with the temple
          vignette as a soft backdrop behind the details. */
       html.push('<div class="tp-venue tp-venue--side">' +
         '<figure class="tp-venue-photo"><img src="' + escapeHtml(venuePhoto) + '" alt="' +
           escapeHtml(data.venue || 'Wedding venue') + '" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"></figure>' +
-        teluguImg(data, 'tp-temple-side.png', 'tp-palace tp-palace--left') +
-        teluguImg(data, 'tp-temple-side.png', 'tp-palace tp-palace--right') +
+        teluguImg(data, 'tp-temple-side.webp', 'tp-palace tp-palace--left') +
+        teluguImg(data, 'tp-temple-side.webp', 'tp-palace tp-palace--right') +
         '<div class="tp-venue__body">' +
           '<div class="tp-venue__title">' + IH.icon('map-pin', 16) + ' <span>' + (data.eventType === 'engagement' ? 'Engagement Ceremony' : 'Wedding Ceremony') + '</span></div>' +
           (data.venue ? '<div class="invitation__venue-name tp-venue__name"><strong>' + escapeHtml(data.venue) + '</strong></div>' : '') +
@@ -675,15 +682,15 @@
     }
 
     var events = [
-      { enabled: data.haldiEnabled, title: 'Haldi', date: data.haldiDate, time: data.haldiTime, icon: 'tp-icon-haldi.png' },
-      { enabled: data.mehndiEnabled, title: 'Mehndi', date: data.mehndiDate, time: data.mehndiTime, icon: 'tp-icon-gorintaku.png' },
-      { enabled: data.ceremonyEnabled, title: 'Wedding Ceremony', date: data.ceremonyDate, time: data.ceremonyTime, icon: 'tp-icon-mangalsutra.png' },
-      { enabled: data.receptionEnabled, title: 'Reception', date: data.receptionDate, time: data.receptionTime, icon: 'tp-icon-kalasam.png' }
+      { enabled: data.haldiEnabled, title: 'Haldi', date: data.haldiDate, time: data.haldiTime, icon: 'tp-icon-haldi.webp' },
+      { enabled: data.mehndiEnabled, title: 'Mehndi', date: data.mehndiDate, time: data.mehndiTime, icon: 'tp-icon-gorintaku.webp' },
+      { enabled: data.ceremonyEnabled, title: 'Wedding Ceremony', date: data.ceremonyDate, time: data.ceremonyTime, icon: 'tp-icon-mangalsutra.webp' },
+      { enabled: data.receptionEnabled, title: 'Reception', date: data.receptionDate, time: data.receptionTime, icon: 'tp-icon-kalasam.webp' }
     ].filter(function (e) { return e.enabled; });
     var isEngagement = data.eventType === 'engagement';
     if (isEngagement) {
-      events = events.filter(function (e) { return e.icon === 'tp-icon-mangalsutra.png' || e.icon === 'tp-icon-kalasam.png'; });
-      events.forEach(function (e) { e.title = e.icon === 'tp-icon-mangalsutra.png' ? 'Ring Ceremony' : (/^(0\d|1[0-5]):/.test(e.time || '') ? 'Engagement Lunch' : 'Engagement Dinner'); });
+      events = events.filter(function (e) { return e.icon === 'tp-icon-mangalsutra.webp' || e.icon === 'tp-icon-kalasam.webp'; });
+      events.forEach(function (e) { e.title = e.icon === 'tp-icon-mangalsutra.webp' ? 'Ring Ceremony' : (/^(0\d|1[0-5]):/.test(e.time || '') ? 'Engagement Lunch' : 'Engagement Dinner'); });
     }
 
     if (events.length) {
@@ -722,7 +729,7 @@
       if (asset.pillar) {
         var url = function (f) { return 'url(\'' + escapeHtml(teluguAsset(data, f)) + '\')'; };
         return '<div class="inv-layer inv-layer--tp-pillar inv-layer--' + escapeHtml(asset.id) + '" style="background-image:' +
-          url('tp-pillar-cap.png') + ',' + url('tp-pillar-base.png') + ',' + url('tp-pillar-shaft.png') + '"></div>';
+          url('tp-pillar-cap.webp') + ',' + url('tp-pillar-base.webp') + ',' + url('tp-pillar-shaft.webp') + '"></div>';
       }
       return '<img src="' + escapeHtml(teluguAsset(data, asset.file)) + '" ' +
         'class="inv-layer inv-layer--' + escapeHtml(asset.id) + '" alt="" ' +
@@ -815,7 +822,21 @@
     /* Full invitation markup. Returns a string so it can be dropped
        into a modal, the editor stage or a standalone page alike. */
     render: function (input) {
+      if (IH.weddingDesigns && IH.weddingDesigns.ownData) input = IH.weddingDesigns.ownData(input);   // own fields only
       var data = Object.assign({}, SAMPLE, input || {});
+      if (IH.weddingDesigns && IH.weddingDesigns.ownData) data = IH.weddingDesigns.ownData(data);   // …not the wedding sample's either
+      if ((data.eventType === 'festival' || data.eventType === 'wishes') && IH.weddingDesigns && IH.weddingDesigns.festTitle) data.title = IH.weddingDesigns.festTitle((input || {}).title, data.template) || data.title;
+      if (data.eventType === 'wishes') data.showCountdown = false;   // a greeting has no countdown
+      if (data.eventType === 'birthday' && IH.weddingDesigns && IH.weddingDesigns.bdayTitleText) data.title = IH.weddingDesigns.bdayTitleText(data.title);
+      if (data.eventType === 'college-events' && IH.weddingDesigns && IH.weddingDesigns.collegeTitle) {
+        data.title = IH.weddingDesigns.collegeTitle(data.title, data.template);
+        data.additionalTitle = IH.weddingDesigns.collegeHeader(data.additionalTitle, (input || {}).organization || (input || {}).hostName);
+      }
+      if (/^(corporate|school-events|community-events)$/.test(data.eventType) && IH.weddingDesigns && IH.weddingDesigns.collegeHeader) data.additionalTitle = IH.weddingDesigns.collegeHeader(data.additionalTitle, (input || {}).organization || (input || {}).hostName);   // typed organization, not the sample
+      if (data.eventType === 'party' && IH.weddingDesigns && IH.weddingDesigns.partyTitle) {
+        data.title = IH.weddingDesigns.partyTitle(data.title, data.template);
+        data.additionalTitle = IH.weddingDesigns.partyHeader(data.additionalTitle, (input || {}).hostName);
+      }
       /* The default subtitle names the occasion: an engagement never says "wedding". */
       if (data.eventType === 'engagement' && typeof data.additionalSubtitle === 'string') {
         data.additionalSubtitle = data.additionalSubtitle.replace(/celebrate the wedding of/i, 'celebrate the engagement of');
@@ -979,7 +1000,7 @@
 
           html.push('<div class="invitation__venue-section">');
 
-          var venueImgSrc = data.venueImage || ap + 'images/templates/venue-default.jpg';
+          var venueImgSrc = data.venueImage || ap + 'images/templates/venue-default.webp';
           html.push('<img class="invitation__venue-img" src="' + escapeHtml(venueImgSrc) + '" onerror="this.onerror=null; this.src=\'' + escapeHtml(ap) + 'images/templates/wedding-day-mandap.svg\';" alt="Venue">');
 
           html.push('<div class="invitation__venue-info">' +
@@ -994,10 +1015,10 @@
 
         // Wedding celebrations
         var events = [
-          { enabled: data.haldiEnabled, title: 'HALDI', date: data.haldiDate, time: data.haldiTime, image: ap + 'images/ceremony-icons/haldi.png', fallback: ap + 'images/templates/haldi-ceremony.svg' },
-          { enabled: data.mehndiEnabled, title: 'MEHNDI', date: data.mehndiDate, time: data.mehndiTime, image: ap + 'images/ceremony-icons/mehndi.png', fallback: ap + 'images/templates/mehendi-ceremony.svg' },
-          { enabled: data.ceremonyEnabled, title: 'WEDDING', date: data.ceremonyDate, time: data.ceremonyTime, image: ap + 'images/ceremony-icons/wedding.png', fallback: ap + 'images/templates/wedding-day-mandap.svg' },
-          { enabled: data.receptionEnabled, title: 'RECEPTION', date: data.receptionDate, time: data.receptionTime, image: ap + 'images/ceremony-icons/reception.png', fallback: ap + 'images/templates/reception-evening.svg' }
+          { enabled: data.haldiEnabled, title: 'HALDI', date: data.haldiDate, time: data.haldiTime, image: ap + 'images/ceremony-icons/haldi.webp', fallback: ap + 'images/templates/haldi-ceremony.svg' },
+          { enabled: data.mehndiEnabled, title: 'MEHNDI', date: data.mehndiDate, time: data.mehndiTime, image: ap + 'images/ceremony-icons/mehndi.webp', fallback: ap + 'images/templates/mehendi-ceremony.svg' },
+          { enabled: data.ceremonyEnabled, title: 'WEDDING', date: data.ceremonyDate, time: data.ceremonyTime, image: ap + 'images/ceremony-icons/wedding.webp', fallback: ap + 'images/templates/wedding-day-mandap.svg' },
+          { enabled: data.receptionEnabled, title: 'RECEPTION', date: data.receptionDate, time: data.receptionTime, image: ap + 'images/ceremony-icons/reception.webp', fallback: ap + 'images/templates/reception-evening.svg' }
         ].filter(function(e) { return e.enabled; });
         /* An engagement has a ring ceremony and a meal, not wedding rituals. */
         var isEngagement = type === 'engagement';
@@ -1127,7 +1148,7 @@
 
         if (data.venue || data.address) {
           var mapsUrl = getMapsUrl(data);
-          html.push('<div class="invitation__venue-title">' + IH.icon('map-pin', 18) + ' <span>' + escapeHtml(occ ? occ.venue.toUpperCase() : 'CELEBRATION VENUE') + '</span></div>');
+          html.push('<div class="invitation__venue-title">' + IH.icon('map-pin', 18) + ' <span>' + escapeHtml(occ ? (occ.cardVenue || occ.venue).toUpperCase() : 'CELEBRATION VENUE') + '</span></div>');
           html.push('<div class="invitation__venue">' +
             (data.venue ? '<div class="invitation__venue-name"><strong>' + escapeHtml(data.venue) + '</strong></div>' : '') +
             (data.address ? '<div class="invitation__venue-address">' + escapeHtml(data.address) + '</div>' : '') +
@@ -1160,9 +1181,20 @@
         }
       }
 
-      if (data.additionalInformation) {
-        html.push('<div class="invitation__extra"><small>Additional information</small>' +
-          '<p>' + escapeHtml(data.additionalInformation) + '</p></div>');
+      /* Additional information is no longer shown on any card, host page or Motion invite (user 2026-12-21); the code stays for an easy return. */
+      if (false && data.additionalInformation) {
+        /* Each line the host typed stays its own line (user 2026-12-20: "additional information is not
+           good showing"). Design cards: the card's own section heading, then a framed note in its
+           accent colour with a small diamond between lines. */
+        var xLines = String(data.additionalInformation).split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (wdOn) {
+          html.push('<div class="wd-extra">' + WD.heading(WD.spec(tplSlug), 'Additional information', 'info', wdCtx) +
+            '<div class="wd-extra__box">' + xLines.map(function (l) { return '<p class="wd-extra__line">' + escapeHtml(l) + '</p>'; })
+              .join('<i class="wd-extra__sep" aria-hidden="true"></i>') + '</div></div>');
+        } else {
+          html.push('<div class="invitation__extra"><small>Additional information</small>' +
+            '<p>' + xLines.map(escapeHtml).join('<br>') + '</p></div>');
+        }
       }
 
       /* Photo gallery — the invitation card shows up to six photos in a responsive
@@ -1182,11 +1214,18 @@
       var bBrideParents = data.brideParents || 'Bride’s Parents';
       var teluguWedding = isRegional && (type === 'wedding' || type === 'engagement');
       if (wdOn && type === 'reception') { bGroomParents = data.groomParents; bBrideParents = data.brideParents; }
-      /* Birthday cards on the design engine have no families block, only a warm closing. */
+      /* Every occasion names its hosts the way a wedding names its families (user 2026-12-20):
+         WD.hostBlock picks the name (hosts, parents or organisation) and the wording. */
+      var wdHostB = wdOn && WD.hostBlock ? WD.hostBlock(data, (WD.spec(tplSlug) || {}).occasion || type) : null;
+      if (wdHostB && (type === 'birthday' || WD.isOneName(WD.spec(tplSlug)))) {
+        html.push('<div class="invitation__blessings wd-ann-family' + (type === 'wishes' ? ' wd-wish-from' : '') + '">' + WD.heading(WD.spec(tplSlug), wdHostB.card, 'users', wdCtx) +
+          '<div class="invitation__blessings-grid"><div class="invitation__blessings-side">' + (wdHostB.label === '' ? '' : '<strong>' + escapeHtml(wdHostB.label || 'Hosted by') + '</strong>') + '<p>' + escapeHtml(wdHostB.name) + '</p></div></div></div>');
+      }
+      /* Birthday cards on the design engine close with warm words under the hosts. */
       if (wdOn && type === 'birthday') {
         html.push('<div class="invitation__blessings wd-bday-closing"><div class="wd-closing"><span class="wd-closing__heart" aria-hidden="true">' + IH.icon('heart', 16) + '</span>' +
           '<p class="invitation__blessings-subheading wd-closing__title">Your presence is the best gift</p>' +
-          '<p class="invitation__blessings-msg wd-closing__msg">We can&rsquo;t wait to celebrate with you.</p></div></div>');
+          '<p class="invitation__blessings-msg wd-closing__msg">Come and make this birthday extra special.</p></div></div>');   /* wording: user 2026-12-21 */
       } else if (wdOn && WD.isOneName(WD.spec(tplSlug))) {
         // Baby shower, naming ceremony, housewarming, anniversary: the occasion's own closing words.
         /* Keyed by the design's own occasion, not the event type: a one-name
@@ -1243,7 +1282,7 @@
       }
 
       var actions = [];
-      if (data.phone) {
+      if (data.phone && type !== 'wishes') {   // a wish has no host to call
         actions.push('<a class="inv-btn" href="tel:' + escapeHtml(String(data.phone).replace(/\s/g, '')) + '">' +
           IH.icon('phone', 15) + '<span>Call Host</span></a>');
       }
@@ -1267,7 +1306,9 @@
         '</div>');
       }
 
-      html.push('<p class="invitation__footer">Created with InviteAura</p>');
+      /* "Created with InviteAura" removed from the card (user 2026-12-20); the host page and Motion invite keep theirs. */
+      /* Kept as an empty spacer: Telugu/regional cards hang their bottom art off its margin. */
+      html.push('<p class="invitation__footer invitation__footer--none" aria-hidden="true"></p>');
 
       html.push('</article>');
       return html.join('');
@@ -1478,7 +1519,27 @@
 
   /* Graduation ... community events on the design engine: the card's own
      sample title, and a person or host that suits the category. */
+  /* Wishes samples, card by card: who it is for, who it is from, and the wish itself. */
+  var WISH_SAMPLES = {
+    'raksha-bandhan': ['my dear brother Arjun', 'Priya', 'Thank you for always looking out for me. May this sacred thread keep us close forever.'],
+    'rakhi-festoon': ['my little sister Meera', 'Rohan', 'Wishing you a lifetime of smiles. I will always be there for you.'],
+    'karwa-chauth': ['my dear husband', 'Kavya', 'May the moon bless us with love, health and many more years together.'],
+    'teej-festival': ['my dear family', 'Anjali', 'May the monsoon bring you green swings, sweet songs and endless joy.'],
+    'valentine-love': ['my love, Arjun', 'Meera', 'Every day with you is my favourite day. Thank you for being mine.'],
+    'valentine-roses': ['my sweetheart', 'Rohan', 'You make my world brighter. Here is to love, today and always.'],
+    'mothers-day': ['the best Mom in the world', 'Riya & Aarav', 'Thank you for your endless love, patience and care. We love you, Mom.'],
+    'fathers-day': ['the best Dad ever', 'Riya & Aarav', 'Thank you for your strength, your guidance and your love. We are so proud of you, Dad.'],
+    'womens-day': ['every amazing woman in my life', 'Arjun', 'Here is to your strength, kindness and courage, today and every day.'],
+    // 2026-12-23 additions
+    'bhai-dooj': ['my dear brother, Arjun', 'Priya', 'May your life be filled with happiness, success and long years of health. Always here for you.'],
+    'daughters-day': ['our darling daughter, Ananya', 'Mom & Dad', 'You fill our home with laughter and our hearts with pride. We love you more every day.'],
+    'sisters-day': ['my wonderful sister, Kavya', 'Meera', 'Best friend, partner in crime and my forever cheerleader. So lucky to have you.'],
+    'brothers-day': ['my big brother, Rahul', 'Sneha', 'Thank you for always having my back, even when I steal your snacks.'],
+    'doctors-day': ['Dr. Lakshmi', 'The Sharma Family', 'Thank you for your care, your patience and the healing you bring to so many lives.'],
+    'guru-purnima': ['my respected guru', 'Aarav', 'Thank you for lighting my path with wisdom and patience. I bow to you with gratitude.']
+  };
   var EVENT_SAMPLES = {
+    wishes: { hostName: 'Priya', message: 'Wishing you love, laughter and every happiness today and always.' },
     graduation: { people: ['Graduate Name'], hostName: 'Proudly hosted by the family',
       organization: 'Anna University', classCourse: 'B.E. Computer Science', time: '17:00', venue: 'Grand Convention Hall', address: 'Guindy, Chennai 600025',
       message: 'Years of hard work, one proud moment. Please join us to celebrate this milestone.' },
@@ -1490,7 +1551,8 @@
       message: 'One last evening together before the next chapter begins. Come share the memories.' },
     corporate: { hostName: 'Northwind Technologies', organization: 'Northwind Technologies', time: '10:00', venue: 'ITC Grand Chola, Ballroom', address: 'Guindy, Chennai 600032',
       message: 'An evening of insights, conversations and celebration. We look forward to your presence.' },
-    festival: { hostName: 'With love, the family', time: '18:30', venue: 'Our Home', address: 'T. Nagar, Chennai 600017',
+    festival: { hostName: 'The Sharma Family',   /* sample host (user 2026-12-23), was "With love, the family" */
+      time: '18:30', venue: 'Our Home', address: 'T. Nagar, Chennai 600017',
       message: 'Good food, warm wishes and the joy of the season. Please come and celebrate with us.' },
     'school-events': { hostName: 'Greenfield Public School', organization: 'Greenfield Public School', time: '10:00', venue: 'School Auditorium', address: 'Porur, Chennai 600116',
       message: 'Parents, guardians and well-wishers are warmly invited to share this special day with our students.' },
@@ -1501,6 +1563,12 @@
     'community-events': { hostName: 'Lakeview Residents Welfare Association', organization: 'Lakeview Residents Welfare Association', time: '10:00', venue: 'Community Hall', address: 'Pallikaranai, Chennai 600100',
       message: 'Neighbours, families and friends are all welcome. Let us come together and make it special.' }
   };
+  /* A card's own sample details where the category's would read wrong (2026-12-23: a kindergarten never says "B.E. Computer Science"). */
+  var CARD_SAMPLES = {
+    'kindergarten-graduation': { organization: 'Little Stars Kindergarten', classCourse: 'KG 2' },
+    'masters-graduation': { organization: 'Anna University', classCourse: 'M.B.A.' },
+    'doctoral-graduation': { organization: 'IIT Madras', classCourse: 'Ph.D. Physics' }
+  };
   function eventSampleFor(category, slug) {
     var cfg = EVENT_SAMPLES[category];
     var spec = cfg && IH.weddingDesigns && IH.weddingDesigns.applies(slug) && IH.weddingDesigns.spec(slug);
@@ -1509,9 +1577,14 @@
     for (var i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
     // A tagline that only repeats the card's script title is left out.
     var title = spec.sampleTitle || '';
+    // College (user 2026-12-22): no sample year in the name ("Alumni Meet 2027" -> "Alumni Meet"), as the card.
+    if (category === 'college-events') title = (IH.weddingDesigns && IH.weddingDesigns.collegeName && IH.weddingDesigns.collegeName(slug)) || title.replace(/\s+(19|20)\d{2}$/, '');   // the tile's own name
     if (cfg.people && title.toLowerCase() === String(spec.title || '').split('|')[0].toLowerCase()) title = '';
     var s = { title: title, personName: cfg.people ? cfg.people[h % cfg.people.length] : '', date: '2027-03-13' };
     ['hostName', 'organization', 'classCourse', 'role', 'yearsOfService', 'time', 'venue', 'address', 'message'].forEach(function (k) { if (cfg[k]) s[k] = cfg[k]; });
+    if (CARD_SAMPLES[slug]) Object.keys(CARD_SAMPLES[slug]).forEach(function (k) { s[k] = CARD_SAMPLES[slug][k]; });
+    var w = category === 'wishes' && WISH_SAMPLES[slug];
+    if (w) { s.personName = w[0]; s.hostName = w[1]; s.message = w[2]; }
     return s;
   }
 
@@ -1711,10 +1784,9 @@
           date: '2026-09-24', time: '10:00', venue: 'ITC Grand Chola, Ballroom 2', address: 'Guindy, Chennai 600032',
           message: 'A full day of product keynotes, partner sessions and networking. Seats are limited.' };
       case 'festival':
-        return { title: 'Diwali Celebration', hostName: 'With love, the family', personName: '',
+        return { title: 'Diwali Celebration', hostName: 'The Sharma Family', personName: '',
           date: '2026-11-07', time: '18:00', venue: 'Our Home', address: 'T. Nagar, Chennai 600017',
-          message: 'Lamps, sweets and good company. Wishing you a bright and joyful festival.',
-          additionalInformation: 'Please bring a small dish to share.' };
+          message: 'Lamps, sweets and good company. Wishing you a bright and joyful festival.' };
       case 'graduation':
         return { title: 'Class of 2026', personName: 'The Graduate', hostName: 'Proudly hosted by the family',
           date: '2026-06-20', time: '17:00', venue: 'College Auditorium', address: 'Guindy, Chennai 600025',

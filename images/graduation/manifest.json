@@ -1,0 +1,100 @@
+{
+ "kindergarten-graduation/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5321520,
+  "prompt": "Wide photograph of an empty cheerful kindergarten hall with balloons, bunting and small chairs, celebration venue decor, no people, warm inviting light, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/kindergarten-graduation__venue__5321520.png"
+ },
+ "kindergarten-graduation/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3064186,
+  "prompt": "A long horizontal garland of colourful balloons, paper stars and crayons draping in a gentle downward curve, both ends free and visible, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/kindergarten-graduation__garland__3064186.png",
+  "coverage": 0.19,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "kindergarten-graduation/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9685594,
+  "prompt": "A low wide compact arrangement of colourful balloons, paper stars and crayons, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/kindergarten-graduation__cluster__9685594.png",
+  "coverage": 0.434,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "kindergarten-graduation/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6680531,
+  "prompt": "Small premium ornament for the top of a graduation invitation: a tiny colourful graduation cap with a rolled diploma and a little star, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/kindergarten-graduation__crest__6680531.png",
+  "coverage": 0.036,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "masters-graduation/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5909833,
+  "prompt": "Wide photograph of an empty grand university hall with burgundy drapes, gold chandeliers and rows of chairs, celebration venue decor, no people, warm inviting light, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/masters-graduation__venue__5909833.png"
+ },
+ "masters-graduation/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1267216,
+  "prompt": "A small compact arrangement of burgundy roses, gold laurel leaves and cream ribbons, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/masters-graduation__bouquet__1267216.png",
+  "coverage": 0.096,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "masters-graduation/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2869691,
+  "prompt": "A low wide compact arrangement of burgundy roses, gold laurel leaves and cream ribbons, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/masters-graduation__cluster__2869691.png",
+  "coverage": 0.378,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "masters-graduation/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5222126,
+  "prompt": "Small premium ornament for the top of a graduation invitation: a black graduation cap with a gold tassel on a rolled scroll tied in burgundy ribbon, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/masters-graduation__crest__5222126.png",
+  "coverage": 0.196,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "doctoral-graduation/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3795961,
+  "prompt": "Wide photograph of an empty historic university library hall with tall bookshelves, green lamps and warm light, celebration venue decor, no people, warm inviting light, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/doctoral-graduation__venue__3795961.png"
+ },
+ "doctoral-graduation/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5383858,
+  "prompt": "A tall slender vertical hanging strand of emerald laurel leaves, gold ribbons and white roses from top to bottom, narrow, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/doctoral-graduation__vine__5383858.png",
+  "coverage": 0.157,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "doctoral-graduation/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3497797,
+  "prompt": "Small premium ornament for the top of a graduation invitation: a velvet doctoral cap with a gold tassel beside a leather bound book, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium graduation celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/GRADUATION/doctoral-graduation__crest__3497797.png",
+  "coverage": 0.182,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ }
+}

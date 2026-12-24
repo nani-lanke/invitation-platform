@@ -1,0 +1,110 @@
+{
+ "blood-donation-camp/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2295912,
+  "prompt": "Wide photograph of an empty bright community hall set up with clean beds, white curtains and red balloons, celebration venue decor, no people, warm inviting light, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/blood-donation-camp__venue__2295912.png"
+ },
+ "blood-donation-camp/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9144245,
+  "prompt": "A round wreath of red roses, white ribbons and small red hearts with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/blood-donation-camp__wreath__9144245.png",
+  "coverage": 0.439,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "blood-donation-camp/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7507688,
+  "prompt": "A low wide compact arrangement of red roses, white ribbons and small red hearts, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/blood-donation-camp__cluster__7507688.png",
+  "coverage": 0.387,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "blood-donation-camp/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6616201,
+  "prompt": "Small premium ornament for the top of a community event invitation: a glossy red heart beside a single red droplet, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/blood-donation-camp__crest__6616201.png",
+  "coverage": 0.109,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "free-health-camp/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2258551,
+  "prompt": "Wide photograph of an empty bright community hall with check-up tables, chairs and green plants, celebration venue decor, no people, warm inviting light, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/free-health-camp__venue__2258551.png"
+ },
+ "free-health-camp/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4793211,
+  "prompt": "A small compact arrangement of green leaves, white daisies and mint ribbons, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/free-health-camp__bouquet__4793211.png",
+  "coverage": 0.089,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "free-health-camp/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7560996,
+  "prompt": "A low wide compact arrangement of green leaves, white daisies and mint ribbons, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/free-health-camp__cluster__7560996.png",
+  "coverage": 0.3,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "free-health-camp/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9304821,
+  "prompt": "Small premium ornament for the top of a community event invitation: a silver stethoscope around a small green leaf, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/free-health-camp__crest__9304821.png",
+  "coverage": 0.057,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "residents-association-meet/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1811506,
+  "prompt": "Wide photograph of an empty apartment clubhouse hall with rows of chairs, plants and warm lights, celebration venue decor, no people, warm inviting light, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/residents-association-meet__venue__1811506.png"
+ },
+ "residents-association-meet/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4555215,
+  "prompt": "A round wreath of green leaves, marigold flowers and small paper lanterns with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/residents-association-meet__wreath__4555215.png",
+  "coverage": 0.354,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "residents-association-meet/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9649578,
+  "prompt": "A low wide compact arrangement of green leaves, marigold flowers and small paper lanterns, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/residents-association-meet__cluster__9649578.png",
+  "coverage": 0.365,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "residents-association-meet/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8364547,
+  "prompt": "Small premium ornament for the top of a community event invitation: a small row of three cosy houses with warm lit windows, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium community event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/COMMUNITY-EVENTS/residents-association-meet__crest__8364547.png",
+  "coverage": 0.109,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ }
+}

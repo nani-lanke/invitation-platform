@@ -3,6 +3,7 @@
 // Usage: node scripts/generate-card-thumbs.js [slug ...]
 const { chromium } = require('playwright');
 const path = require('path');
+const { saveWebpPhoto } = require('./save-webp');
 const { pathToFileURL } = require('url');
 
 /* --wedding renders every wedding template (regional + design-engine cards). */
@@ -28,6 +29,8 @@ const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
     await page.goto(pathToFileURL(path.join(ROOT, 'preview.html')).href + '?template=' + slug);
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1500);
+    // A design entry with no template (e.g. bride-and-bride) is skipped instead of stopping the run.
+    if (!(await page.evaluate(s => !!(window.IH && IH.data && IH.data.getTemplate(s)), slug).catch(() => false))) { console.log('skip ' + slug + ' (no such template)'); continue; }
     await page.evaluate(({ W, H, AS_PREVIEW }) => {
       const inv = [...document.querySelectorAll('.invitation')]
         .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
@@ -44,7 +47,8 @@ const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
       const keep = ['invitation__backdrop', 'invitation__additional-subtitle',
         'invitation__couple', 'invitation__when-unified',
         // wedding design engine cards (js/wedding-designs.js)
-        'wd-frame', 'wd-crest', 'wd-monogram', 'invitation__additional-title', 'wd-lead', 'wd-bday-title'];
+        'wd-frame', 'wd-crest', 'wd-monogram', 'invitation__additional-title', 'wd-lead', 'wd-bday-title',
+        'wd-wish-for'];   // Wishes: "My dear …" under the greeting (2026-12-24)
       [...inv.children].forEach(c => {
         if (!keep.some(k => c.classList.contains(k))) c.style.display = 'none';
       });
@@ -55,19 +59,50 @@ const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
         // A bottom floral/balloon cluster would sit on the date: leave the date out of the thumbnail.
         const when = inv.querySelector(':scope > .invitation__when-unified');
         if (when && inv.querySelector('.wd-la--cluster')) when.style.display = 'none';
+        // Art cards with a centred crest keep the Preview's small top room (css/style.css) and,
+        // like Preview, go on to "Save the Date" and the message, as far as the garden foot allows.
+        const artCrest = inv.querySelector(':scope > .wd-frame--art') && inv.querySelector(':scope > .wd-crest, :scope > .wd-monogram');
+        if (artCrest) {
+          const foot = inv.querySelector('.wd-art-foot');
+          const limit = foot ? foot.getBoundingClientRect().top + foot.getBoundingClientRect().height * 0.2 - 6 : inv.getBoundingClientRect().bottom - 12;
+          const extra = [...inv.querySelectorAll(':scope > .wd-heading, :scope > .invitation__message')];
+          const msg = inv.querySelector(':scope > .invitation__message');
+          extra.filter(e => !msg || (e.compareDocumentPosition(msg) & Node.DOCUMENT_POSITION_FOLLOWING) || e === msg).forEach(e => { e.style.display = ''; });
+          // Drop from the end anything that would run into the garden.
+          const shown = () => [...inv.children].filter(c => c.style.display !== 'none' && getComputedStyle(c).display !== 'none' && !c.classList.contains('wd-frame'));
+          let k = shown();
+          const droppable = e => extra.indexOf(e) >= 0 || e.classList.contains('invitation__when-unified');
+          while (k.length && k[k.length - 1].getBoundingClientRect().bottom > limit && droppable(k[k.length - 1])) { k[k.length - 1].style.display = 'none'; k = shown(); }
+          const last = k[k.length - 1];
+          if (last && last.classList.contains('wd-heading')) last.style.display = 'none'; // never end on a lone heading
+        }
+        // Royal & Palace (2026-12-19): the foot is a whole palace (its domes start ~30% down the foot);
+        // on cards with stacked names lower it until it clears the last line, trimming the pool instead.
+        const palFoot = inv.classList.contains('wd-palace') && inv.querySelector('.wd-art-foot');
+        if (palFoot) {
+          const overBy = () => {
+            const vis = [...inv.children].filter(c => c.style.display !== 'none' && getComputedStyle(c).display !== 'none' && !c.classList.contains('wd-frame'));
+            const fr = palFoot.getBoundingClientRect();
+            return vis[vis.length - 1].getBoundingClientRect().bottom + 10 - (fr.top + fr.height * 0.3);
+          };
+          // Stacked names still running into the palace: the thumbnail leaves out the parents' lines first.
+          if (overBy() > palFoot.getBoundingClientRect().height * 0.12) inv.querySelectorAll('.wd-couple--stack .wd-parents').forEach(p => { p.style.display = 'none'; });
+          const over = overBy();
+          if (over > 0) palFoot.style.bottom = -Math.min(over, palFoot.getBoundingClientRect().height * 0.24) + 'px';
+        }
         const kids = [...inv.children].filter(c => c.style.display !== 'none' && !c.classList.contains('wd-frame'));
         const top = kids[0].getBoundingClientRect().top, bottom = kids[kids.length - 1].getBoundingClientRect().bottom;
         const pad = parseFloat(getComputedStyle(inv).paddingTop), spare = H - (bottom - top) - pad * 2;
-        if (spare > 0) inv.style.paddingTop = (pad + spare / 2) + 'px';
+        if (spare > 0 && !artCrest) inv.style.paddingTop = (pad + spare / 2) + 'px';
       }
       inv.scrollIntoView();
     }, { W, H, AS_PREVIEW });
     await page.waitForTimeout(800);
     // Redesign-collection cards (rd-<base>) keep their thumbnail beside their own art.
     const out = slug.startsWith('rd-')
-      ? path.join(ROOT, 'images', 'redesign-100', slug.slice(3), 'thumb.jpg')
-      : path.join(ROOT, 'images', 'templates', slug + '.jpg');
-    await page.locator('#thumb-target').screenshot({ path: out, type: 'jpeg', quality: 88 });
+      ? path.join(ROOT, 'images', 'redesign-100', slug.slice(3), 'thumb.webp')
+      : path.join(ROOT, 'images', 'templates', slug + '.webp');
+    saveWebpPhoto(out, await page.locator('#thumb-target').screenshot({ type: 'jpeg', quality: 95 }));
     console.log('saved', path.relative(ROOT, out));
   }
   await browser.close();

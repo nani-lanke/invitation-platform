@@ -1,0 +1,110 @@
+{
+ "town-hall-meeting/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4276807,
+  "prompt": "Wide photograph of an empty modern office atrium set up with a stage, screens and rows of chairs, celebration venue decor, no people, warm inviting light, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/town-hall-meeting__venue__4276807.png"
+ },
+ "town-hall-meeting/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1317356,
+  "prompt": "A round wreath of white orchids, eucalyptus and navy ribbons with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/town-hall-meeting__wreath__1317356.png",
+  "coverage": 0.319,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "town-hall-meeting/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9735103,
+  "prompt": "A low wide compact arrangement of white orchids, eucalyptus and navy ribbons, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/town-hall-meeting__cluster__9735103.png",
+  "coverage": 0.289,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "town-hall-meeting/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3927810,
+  "prompt": "Small premium ornament for the top of a corporate event invitation: a sleek silver microphone on a small stand, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/town-hall-meeting__crest__3927810.png",
+  "coverage": 0.059,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "sales-kick-off/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2797748,
+  "prompt": "Wide photograph of an empty modern conference arena with orange stage lights, screens and rows of seats, celebration venue decor, no people, warm inviting light, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/sales-kick-off__venue__2797748.png"
+ },
+ "sales-kick-off/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4025353,
+  "prompt": "A small compact arrangement of orange ribbons, gold stars and slate grey leaves, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/sales-kick-off__bouquet__4025353.png",
+  "coverage": 0.064,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "sales-kick-off/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8111718,
+  "prompt": "A low wide compact arrangement of orange ribbons, gold stars and slate grey leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/sales-kick-off__cluster__8111718.png",
+  "coverage": 0.299,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "sales-kick-off/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8263471,
+  "prompt": "Small premium ornament for the top of a corporate event invitation: a small golden rocket lifting off with a trail of sparks, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/sales-kick-off__crest__8263471.png",
+  "coverage": 0.042,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "office-festive-celebration/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8949958,
+  "prompt": "Wide photograph of an empty modern office lounge decorated with marigold garlands, lanterns and fairy lights, celebration venue decor, no people, warm inviting light, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/office-festive-celebration__venue__8949958.png"
+ },
+ "office-festive-celebration/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5126651,
+  "prompt": "A long horizontal garland of marigold garlands, fairy lights and gold ornaments draping in a gentle downward curve, both ends free and visible, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/office-festive-celebration__garland__5126651.png",
+  "coverage": 0.261,
+  "edgeTouch": 0.005,
+  "free": true,
+  "style": "garland"
+ },
+ "office-festive-celebration/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3100237,
+  "prompt": "A low wide compact arrangement of marigold garlands, fairy lights and gold ornaments, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/office-festive-celebration__cluster__3100237.png",
+  "coverage": 0.397,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "office-festive-celebration/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3351824,
+  "prompt": "Small premium ornament for the top of a corporate event invitation: a small brass diya surrounded by marigolds and tiny fairy lights, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium corporate event decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/CORPORATE/office-festive-celebration__crest__3351824.png",
+  "coverage": 0.142,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ }
+}

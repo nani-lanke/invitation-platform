@@ -21,6 +21,7 @@ const q = s => JSON.stringify(s);
 
 const tplRows = [], engRows = [];
 for (const [slug, r] of Object.entries(B)) {
+  if (slug === 'ENGINE_ROW' || (B.ENGINE_ROW && B.ENGINE_ROW[slug])) continue; // engine weddings keep their own rows
   const [name, cat, tone, paper, title, extra, border] = r;
   const bg = (mf[slug] && mf[slug].paper) || PAPER.find(([re]) => re.test(paper))[1];
   const dark = tone === 'dark';

@@ -15,29 +15,29 @@
 .site-host--regional .tp-host-bells--left{left:clamp(92px,14.5vw,232px)}
 .site-host--regional .tp-host-bells--right{right:clamp(92px,14.5vw,232px)}
 .site-host--regional .site-hero__apex-img{width:clamp(64px,7.5vw,104px);height:auto;filter:drop-shadow(0 6px 14px rgba(160,116,46,.35))}
-.site-host--regional .tp-host-greeting{font-family:'Noto Serif Telugu',serif;font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:600;color:#7A1C28;letter-spacing:.04em;margin:0 0 10px}
+.site-host--regional .tp-host-greeting{font-family:InvDigits, 'Noto Serif Telugu',serif;font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:600;color:#7A1C28;letter-spacing:.04em;margin:0 0 10px}
 .site-host--regional .tp-host-greeting{display:flex;justify-content:center;align-items:baseline;gap:clamp(16px,4vw,56px);white-space:nowrap}
 .site-host--regional .tp-host-greeting span{font-size:clamp(.95rem,1.8vw,1.3rem)}
 .site-host--regional .tp-host-greeting span:nth-child(2){font-size:clamp(1.15rem,2.1vw,1.55rem)}
 .site-host--regional .site-hero__additional-title{font-size:clamp(.72rem,1.3vw,.95rem);letter-spacing:.24em;color:#8A6A2F;white-space:pre-line}
 .site-host--regional .site-hero__additional-subtitle{white-space:pre-line}
-.site-host--regional .site-hero__person-name{font-family:'Great Vibes','Playfair Display',cursive;font-weight:400;font-size:clamp(3rem,7.4vw,6.2rem);line-height:1.08;letter-spacing:0;text-shadow:none}
+.site-host--regional .site-hero__person-name{font-family:InvDigits, 'Great Vibes','Playfair Display',cursive;font-weight:400;font-size:clamp(3rem,7.4vw,6.2rem);line-height:1.08;letter-spacing:0;text-shadow:none}
 .site-host--regional .site-hero__person{display:flex;flex-direction:column;grid-row:1}
 .site-host--regional .site-hero__person--left{grid-column:1;align-items:flex-end;text-align:right}
 .site-host--regional .site-hero__person--right{grid-column:3;align-items:flex-start;text-align:left}
 .site-host--regional .site-hero__couple-sep{grid-column:2;grid-row:1;align-self:start;padding-top:clamp(.6rem,1.6vw,1.4rem)}
-.site-host--regional .tp-host-name-te{font-family:'Noto Serif Telugu',serif;font-size:clamp(.95rem,1.7vw,1.25rem);font-weight:500;color:#8A6A2F;margin:0 0 4px}
+.site-host--regional .tp-host-name-te{font-family:InvDigits, 'Noto Serif Telugu',serif;font-size:clamp(.95rem,1.7vw,1.25rem);font-weight:500;color:#8A6A2F;margin:0 0 4px}
 .site-host--regional .site-hero__couple-sep{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,12px)}
-.site-host--regional .site-hero__couple-sep .amp{font-family:'Great Vibes',cursive;font-weight:400;color:#7A1C28;text-shadow:none;font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.site-host--regional .site-hero__couple-sep .amp{font-family:InvDigits, 'Great Vibes',cursive;font-weight:400;color:#7A1C28;text-shadow:none;font-size:clamp(2.2rem,4.6vw,3.6rem)}
 .site-host--regional .tp-host-sprig{width:clamp(28px,3.6vw,54px);height:auto;transform:rotate(48deg)}
 .site-host--regional .tp-host-sprig--left{transform:scaleX(-1) rotate(48deg)}
-.site-host--regional .tp-host-tagline{font-family:'Cinzel',Georgia,serif;font-size:clamp(.62rem,1.15vw,.86rem);letter-spacing:.26em;text-transform:uppercase;color:#8A6A2F;margin:18px 0 14px}
+.site-host--regional .tp-host-tagline{font-family:InvDigits, InvLower, 'Cinzel',Georgia,serif;font-size:clamp(.62rem,1.15vw,.86rem);letter-spacing:.26em;text-transform:uppercase;color:#8A6A2F;margin:18px 0 14px}
 .site-host--regional .tp-host-pk{display:inline-flex;gap:.3em;margin:0 .5em;vertical-align:.05em}
 .site-host--regional .tp-host-pk i{display:block;width:.66em;height:.66em;border-radius:50%}
 .site-host--regional .tp-host-pk__pasupu{background:radial-gradient(circle at 35% 35%,#F7D25A,#D99A0B)}
 .site-host--regional .tp-host-pk__kumkuma{background:radial-gradient(circle at 35% 35%,#E2475E,#A30F2B)}
 .site-host--regional .site-blessings-ornament .tp-host-pk{font-size:1.3rem}
-.site-host--regional .tp-host-date{position:relative;z-index:0;margin:4px auto 22px;padding:8px 0;font-family:'Cinzel',Georgia,serif;color:#3D2E1E;text-transform:uppercase}
+.site-host--regional .tp-host-date{position:relative;z-index:0;margin:4px auto 22px;padding:8px 0;font-family:InvDigits, InvLower, 'Cinzel',Georgia,serif;color:#3D2E1E;text-transform:uppercase}
 .site-host--regional .tp-host-date .tp-muggu{position:absolute;left:50%;top:50%;width:clamp(170px,22vw,300px);height:auto;transform:translate(-50%,-50%);opacity:.16;z-index:-1;pointer-events:none}
 .site-host--regional .tp-host-date__weekday{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px);font-size:clamp(.82rem,1.5vw,1.12rem);letter-spacing:.24em;font-weight:600}
 .site-host--regional .tp-host-date__rule{width:clamp(40px,8vw,120px);height:1px;background:linear-gradient(90deg,transparent,#B8913F)}
@@ -47,7 +47,7 @@
 .site-host--regional .tp-host-date__day{font-size:clamp(2.6rem,5.2vw,4rem);font-weight:600;color:#7A1C28;line-height:1;padding:0 clamp(14px,2.4vw,30px);border-left:1.5px solid #7A1C28;border-right:1.5px solid #7A1C28}
 .site-host--regional .tp-host-date__time{font-size:clamp(.8rem,1.4vw,1.05rem);letter-spacing:.18em;font-weight:600}
 .site-host--regional .site-title h2::after{content:"";display:block;width:clamp(170px,22vw,290px);height:clamp(12px,1.5vw,18px);margin:12px auto 0;background:var(--tp-divider) center/contain no-repeat}
-.site-host--regional .site-celebrations-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.site-host--regional .site-celebrations-grid{--cel-cols:4}
 .site-host--regional .site-celebration-card__img{width:clamp(64px,7vw,84px);height:clamp(64px,7vw,84px)}
 .site-landscape--regional{position:relative;width:100%;height:clamp(230px,32vw,470px);overflow:hidden;background:var(--site-b1);pointer-events:none;user-select:none}
 .site-landscape--regional img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -60,7 +60,7 @@
 .site-landscape--regional .tp-host-land__elephant--left{left:1%}
 .site-landscape--regional .tp-host-land__elephant--right{right:1%;transform:scaleX(-1)}
 @media(max-width:900px){
-  .site-host--regional .site-celebrations-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+  .site-host--regional .site-celebrations-grid{--cel-cols:2;max-width:620px}
 }
 @media(max-width:640px){
   .site-host--regional .site-hero__inner{padding:clamp(104px,30vw,130px) 52px 44px}
@@ -81,8 +81,8 @@ body.site-host--regional-tamil-thirumanam{--site-b1:#6E1224;--site-b2:#4E0B19;--
 .site-host--regional-tamil-thirumanam .site-nav__link{color:#FBEFD9}
 .site-host--regional-tamil-thirumanam .site-nav__link:hover{color:#F3D58A;background:rgba(228,180,92,.16)}
 .site-host--regional-tamil-thirumanam .site-nav__burger{color:#F3D58A;border-color:#E4B45C}
-.site-host--regional-tamil-thirumanam .site-hero__person-name{font-family:'Cinzel',Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(2.1rem,5.6vw,4.4rem);color:#F3D58A;text-shadow:0 2px 0 rgba(58,8,18,.6),0 0 22px rgba(228,180,92,.25)}
-.site-host--regional-tamil-thirumanam .site-hero__couple-sep .amp{font-family:'Cinzel',Georgia,serif;font-weight:700;color:#F3D58A}
+.site-host--regional-tamil-thirumanam .site-hero__person-name{font-family:InvDigits, InvLower, 'Cinzel',Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(2.1rem,5.6vw,4.4rem);color:#F3D58A;text-shadow:0 2px 0 rgba(58,8,18,.6),0 0 22px rgba(228,180,92,.25)}
+.site-host--regional-tamil-thirumanam .site-hero__couple-sep .amp{font-family:InvDigits, InvLower, 'Cinzel',Georgia,serif;font-weight:700;color:#F3D58A}
 .site-host--regional-tamil-thirumanam .tp-host-greeting,.site-host--regional-tamil-thirumanam .tp-host-date__day{color:#F3D58A}
 .site-host--regional-tamil-thirumanam .site-hero__additional-title,.site-host--regional-tamil-thirumanam .tp-host-tagline,.site-host--regional-tamil-thirumanam .tp-host-name-te,.site-host--regional-tamil-thirumanam .site-hero__person-parents span{color:#E4B45C}
 .site-host--regional-tamil-thirumanam .site-hero__additional-subtitle,.site-host--regional-tamil-thirumanam .site-hero__person-parents strong,.site-host--regional-tamil-thirumanam .tp-host-date{color:#FBEFD9}
@@ -106,3 +106,55 @@ body.site-host--regional-tamil-thirumanam{--site-b1:#6E1224;--site-b2:#4E0B19;--
 .site-landscape--regional{background:var(--site-b1)}
 .site-host--regional-tamil-thirumanam .site-count-section .site-title h2{color:#F3D58A}
 .site-host--regional-tamil-thirumanam .site-count-section .site-title p{color:#FBEFD9}
+/* Tamil: the jasmine strings start under the corner bouquets with their gold rope clipped off; the temple bells hang from the thoranam near its ends (strings behind the leaves), sized from its width. */
+.site-host--regional-tamil-thirumanam .tp-host-jasmine{top:clamp(110px,11vw,200px);clip-path:inset(4% 0 0 0)}
+.site-host--regional-tamil-thirumanam .tp-host-bells{--tw:min(74vw,980px);width:max(34px,calc(var(--tw)*.1));top:calc(var(--tw)*.16);z-index:2}
+.site-host--regional-tamil-thirumanam .tp-host-bells--left{left:calc(50% - var(--tw)*.4)}
+.site-host--regional-tamil-thirumanam .tp-host-bells--right{right:calc(50% - var(--tw)*.4)}
+/* Phones: the corner bouquets cover the thoranam ends, so the bells move in a little. */
+@media(max-width:640px){.site-host--regional-tamil-thirumanam .tp-host-bells--left{left:calc(50% - var(--tw)*.32)}.site-host--regional-tamil-thirumanam .tp-host-bells--right{right:calc(50% - var(--tw)*.32)}}
+@media(max-width:640px){
+  .site-host--regional-tamil-thirumanam .tp-host-jasmine{top:clamp(58px,15vw,80px)}
+}
+/* Wedding-art look (2026-12-10): the card's Motion scene, veiled in the page colour, behind Invitation, Blessings, Countdown and the closing section; Celebrations, Details and Venue stay plain. Phones use the tall scene. */
+.site-host--regional{--rg-bg:#FAF5EC}
+.site-host--regional-tamil-thirumanam{--rg-bg:#5C0F1F}
+body.site-rg-art #story.site-section,body.site-rg-art #blessings.site-section,body.site-rg-art #countdown.site-section,body.site-rg-art .site-actions.site-section{background:linear-gradient(180deg,color-mix(in srgb,var(--rg-bg) 84%,transparent),color-mix(in srgb,var(--rg-bg) 70%,transparent) 50%,color-mix(in srgb,var(--rg-bg) 84%,transparent)),var(--wa-a) center/cover no-repeat,var(--rg-bg)}
+@media (max-width:700px){body.site-rg-art{--wa-a:var(--wa-a-p)!important}}
+/* Phones: the three Tamil greeting words are long; keep them clear of the jasmine strings and inside the Invitation box. */
+@media (max-width:640px){.site-host--regional-tamil-thirumanam .tp-host-greeting,.site-host--regional-tamil-thirumanam .site-invite__blessing{gap:8px;flex-wrap:wrap;row-gap:2px;padding:0 6px}.site-host--regional-tamil-thirumanam .tp-host-greeting span,.site-host--regional-tamil-thirumanam .tp-host-greeting span:nth-child(2),.site-host--regional-tamil-thirumanam .site-invite__blessing span{font-size:.8rem}.site-host--regional-tamil-thirumanam .site-invite__blessing{font-size:.8rem}}
+/* Phones: hero text clear of the jasmine strings and pillars. */
+@media (max-width:640px){body.site-host--regional .site-hero__inner{padding-left:44px;padding-right:44px}}
+
+/* Kasavu Gold Border backgrounds (2026-12-12): hero = the card's scene, The Invitation = the Motion Save the Date scene, Stay Connected + footer = the garden foot. The regional layers stay as they are. */
+body.site-rg-art .site-hero{background:linear-gradient(180deg,color-mix(in srgb,var(--rg-bg) 84%,transparent),color-mix(in srgb,var(--rg-bg) 70%,transparent) 50%,color-mix(in srgb,var(--rg-bg) 84%,transparent)),var(--wa-a) center/cover no-repeat,var(--rg-bg)!important}
+body.site-rg-art #story.site-section{background:linear-gradient(180deg,color-mix(in srgb,var(--rg-bg) 84%,transparent),color-mix(in srgb,var(--rg-bg) 70%,transparent) 50%,color-mix(in srgb,var(--rg-bg) 84%,transparent)),var(--wa-st) center/cover no-repeat,var(--rg-bg)}
+@media (max-width:700px){body.site-rg-art{--wa-st:var(--wa-st-p)!important}}
+body.site-rg-art .site-actions.site-section{background:linear-gradient(180deg,var(--rg-bg) 0%,color-mix(in srgb,var(--rg-bg) 70%,transparent) 35%,color-mix(in srgb,var(--rg-bg) 40%,transparent)),var(--wa-ft) center bottom/cover no-repeat,var(--rg-bg)}
+body.site-rg-art .site-actions .site-title,body.site-rg-art .site-actions p{text-shadow:0 1px 3px var(--rg-bg),0 0 14px var(--rg-bg)}
+body.site-rg-art .site-footer{background:linear-gradient(180deg,rgba(35,18,14,.78),rgba(35,18,14,.55)),var(--wa-ft) center bottom/cover no-repeat,#23120E}
+body.site-rg-art .site-footer__names,body.site-rg-art .site-footer p{text-shadow:0 1px 3px #23120E,0 0 14px #23120E}
+
+/* Telugu Pelli: one background for Stay Connected + footer, the card's bottom picture (ivory sky, temple lake, elephants, lotus) along the foot. */
+body.site-rg-art .site-rg-end{position:relative;background:linear-gradient(180deg,var(--rg-bg) 0%,#FFFDF8 40%,#F8F0E2 100%);padding-bottom:clamp(150px,21vw,320px)}
+body.site-rg-art .site-rg-end>.site-landscape--regional{position:absolute;left:0;right:0;bottom:0;height:clamp(250px,33vw,490px);background:none;z-index:0}
+body.site-rg-art .site-rg-end .site-actions.site-section,body.site-rg-art .site-rg-end .site-footer{position:relative;z-index:1;background:none!important;border-top:0}
+body.site-rg-art .site-rg-end .site-actions.site-section{padding-bottom:clamp(16px,2vw,28px)}
+body.site-rg-art .site-rg-end .site-footer{padding:clamp(12px,2vw,24px) 24px 0}
+body.site-rg-art .site-rg-end .site-footer__names{color:#7A1C28;text-shadow:0 1px 3px #FFFDF8,0 0 14px #FFFDF8,0 0 24px #FFFDF8}
+body.site-rg-art .site-rg-end .site-footer p{color:#3D2E1E;text-shadow:0 1px 3px #FFFDF8,0 0 12px #FFFDF8}
+body.site-rg-art .site-rg-end .site-footer a{color:#7A1C28}
+/* …one picture only: the temple-lake picture fills the whole closing section (no separate sky band). */
+body.site-rg-art .site-rg-end{background:#F8F0E2}
+body.site-rg-art .site-rg-end>.site-landscape--regional{top:0;height:auto}
+body.site-rg-art .site-rg-end .tp-host-land__lake{object-position:center bottom;-webkit-mask-image:none;mask-image:none}
+/* Tamil Thirumanam (dark maroon): the same one picture, with light text. */
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end{background:#5C0F1F}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .site-title,body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .site-title p{text-shadow:0 1px 3px #3A0A14,0 0 14px #3A0A14,0 0 24px #3A0A14}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .site-footer__names{color:#F3D58A;text-shadow:0 1px 3px #3A0A14,0 0 14px #3A0A14,0 0 24px #3A0A14}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .site-footer p{color:#FBEFD9;text-shadow:0 1px 3px #3A0A14,0 0 12px #3A0A14}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .site-footer a{color:#F3D58A}
+body.site-rg-art .site-rg-end .tp-host-land__lake{z-index:0}
+body.site-rg-art .site-rg-end>.site-landscape--regional::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(250,245,236,.92) 0%,rgba(250,245,236,.8) 40%,rgba(250,245,236,.3) 68%,rgba(250,245,236,0) 85%)}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end .tp-host-land__lake{z-index:0}
+body.site-host--regional-tamil-thirumanam.site-rg-art .site-rg-end>.site-landscape--regional::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(92,15,31,.9) 0%,rgba(92,15,31,.78) 45%,rgba(92,15,31,.35) 75%,rgba(92,15,31,0) 100%)}

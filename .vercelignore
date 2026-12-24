@@ -13,7 +13,6 @@
 # Dev scripts, notes and editor/tool config
 /scripts
 /generate-default-venue.js
-/process_images.py
 /CLAUDE.md
 /opencode.json
 /.claude

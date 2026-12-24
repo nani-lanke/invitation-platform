@@ -2,7 +2,7 @@
 
 Reads the finished redesign in redesign-100/ (manifest + cards/<slug>/ +
 output/png/) and writes, without touching any existing file:
-  images/redesign-100/<slug>/  venue.webp crest.webp corner-tl.webp corner-tr.webp footer.webp thumb.jpg
+  images/redesign-100/<slug>/  venue.webp crest.webp corner-tl.webp corner-tr.webp footer.webp thumb.webp
   js/redesign-collection-data.js  (the collection registry, IH.REDESIGN_COLLECTION_DATA)
 Usage: python scripts/build-redesign-collection.py
 """
@@ -44,7 +44,7 @@ for inv in selected:
             fit(Image.open(os.path.join(src, c + '.png')).convert('RGBA'), 420).save(os.path.join(dst, c + '.webp'), quality=86, method=6)
     # Gallery thumbnail: the top 3:4 of the validated full-card render.
     png = Image.open(os.path.join(RD, inv['render']['png'].replace('redesign-100/', ''))).convert('RGB')
-    png.crop((0, 0, png.width, round(png.width * 4 / 3))).resize((600, 800), Image.LANCZOS).save(os.path.join(dst, 'thumb.jpg'), quality=85, optimize=True)
+    png.crop((0, 0, png.width, round(png.width * 4 / 3))).resize((600, 800), Image.LANCZOS).save(os.path.join(dst, 'thumb.webp'), quality=85, method=6)
     group = next(g for g in GROUPS if g[2] <= inv['index'] <= g[3])
     cards.append({'slug': 'rd-' + slug, 'base': slug, 'index': inv['index'], 'group': group[0], 'corners': corners})
 

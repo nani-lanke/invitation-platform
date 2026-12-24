@@ -1,6 +1,6 @@
 /* Painted paper for the backdrop cards (FLUX.2 Klein 4B, local ComfyUI): per card
-   paper.jpg (a plain painted paper texture, safe to stretch over any card
-   length) and venue.jpg, from scripts/backdrop-briefs.js. The decoration is
+   paper.webp (a plain painted paper texture, safe to stretch over any card
+   length) and venue.webp, from scripts/backdrop-briefs.js. The decoration is
    separate layers (top garland, bottom cluster, side vines) made by
    node scripts/generate-engagement-decor.js --set=backdrops.
    The paper colour is measured into images/backdrops/manifest.json (paper).
@@ -11,6 +11,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { generate } = require('../redesign-100/work/flux');
 const B = require('./backdrop-briefs');
+const { saveWebpPhoto } = require('./save-webp');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'images', 'backdrops');
 const RAW = path.join(ROOT, 'ai-generated', 'comfyui-raw', 'BACKDROPS');
@@ -53,7 +54,7 @@ async function jpeg(page, raw) {
   for (const slug of slugs) {
     const r = B[slug]; if (!r) { console.log('unknown', slug); continue; }
     const dir = path.join(OUT, slug); fs.mkdirSync(dir, { recursive: true });
-    const bgDest = path.join(dir, 'paper.jpg');
+    const bgDest = path.join(dir, 'paper.webp');
     if (force || !fs.existsSync(bgDest) || !(log[slug] && log[slug].paperFile)) {
       let done = false;
       for (let attempt = 0; attempt < (+process.env.ATTEMPTS || 3) && !done; attempt++) {
@@ -62,19 +63,19 @@ async function jpeg(page, raw) {
         const m = await page.evaluate(measure, 'data:image/png;base64,' + fs.readFileSync(raw).toString('base64'));
         // The centre must be plain enough to carry text.
         if (m.busy > 0.12 && attempt < (+process.env.ATTEMPTS || 3) - 1) { console.log('retry', slug, 'busy centre', m.busy); continue; }
-        fs.writeFileSync(bgDest, Buffer.from(m.jpg.split(',')[1], 'base64'));
-        log[slug] = Object.assign(log[slug] || {}, { model: 'flux-2-klein-4b.safetensors', seed, prompt: text, raw: path.relative(ROOT, raw).split(path.sep).join('/'), paper: m.paper, busy: m.busy, paperFile: 'paper.jpg' });
-        save(); console.log('ok', slug + '/paper.jpg', m.paper, 'busy', m.busy); done = true;
+        saveWebpPhoto(bgDest, m.jpg);
+        log[slug] = Object.assign(log[slug] || {}, { model: 'flux-2-klein-4b.safetensors', seed, prompt: text, raw: path.relative(ROOT, raw).split(path.sep).join('/'), paper: m.paper, busy: m.busy, paperFile: 'paper.webp' });
+        save(); console.log('ok', slug + '/paper.webp', m.paper, 'busy', m.busy); done = true;
       }
     }
-    const venueDest = path.join(dir, 'venue.jpg');
+    const venueDest = path.join(dir, 'venue.webp');
     if (force || !fs.existsSync(venueDest)) {
       const seed = seedOf(slug + 'venue', 0), raw = path.join(RAW, slug + '__venue__' + seed + '.png');
       const text = 'Wide photograph of ' + r[7] + ', celebration venue decor, no people, warm inviting light, photorealistic, rich true colours, ultra fine detail, ' + NO;
       if (!fs.existsSync(raw)) { const o = await generate({ prefix: 'BD_' + slug, w: 1152, h: 864, seed, text }); fs.copyFileSync(o, raw); try { fs.unlinkSync(o); } catch (e) {} }
-      fs.writeFileSync(venueDest, Buffer.from((await jpeg(page, raw)).split(',')[1], 'base64'));
+      saveWebpPhoto(venueDest, await jpeg(page, raw));
       log[slug] = Object.assign(log[slug] || {}, { venue: { seed, prompt: text } });
-      save(); console.log('ok', slug + '/venue.jpg');
+      save(); console.log('ok', slug + '/venue.webp');
     }
   }
   save(); await b.close();

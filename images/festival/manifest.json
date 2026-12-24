@@ -1,0 +1,208 @@
+{
+ "bhai-dooj/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1257024,
+  "prompt": "Wide photograph of an empty warm festive living room with marigold garlands, diyas and a decorated low seat, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/bhai-dooj__venue__1257024.png"
+ },
+ "bhai-dooj/garland.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5881103,
+  "prompt": "A long horizontal garland of marigold flowers, small brass diyas and mango leaves draping in a gentle downward curve, both ends free and visible, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/bhai-dooj__garland__5881103.png",
+  "coverage": 0.197,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "bhai-dooj/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6060158,
+  "prompt": "A low wide compact arrangement of marigold flowers, small brass diyas and mango leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/bhai-dooj__cluster__6060158.png",
+  "coverage": 0.472,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "bhai-dooj/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6048695,
+  "prompt": "Small premium ornament for the top of a festival invitation: a small brass aarti thali with a lit diya, a little vermilion bowl and a few sweets, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/bhai-dooj__crest__6048695.png",
+  "coverage": 0.133,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "garland"
+ },
+ "daughters-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1035120,
+  "prompt": "Wide photograph of an empty sunny pastel room with pink peonies, fairy lights and a cosy armchair, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/daughters-day__venue__1035120.png"
+ },
+ "daughters-day/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7522962,
+  "prompt": "A small compact arrangement of pink peonies, white daisies and soft green leaves, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/daughters-day__bouquet__7522962.png",
+  "coverage": 0.155,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "daughters-day/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9010793,
+  "prompt": "A low wide compact arrangement of pink peonies, white daisies and soft green leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/daughters-day__cluster__9010793.png",
+  "coverage": 0.51,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "daughters-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3643516,
+  "prompt": "Small premium ornament for the top of a festival invitation: a small bouquet of pink peonies and baby’s breath tied with a satin ribbon, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/daughters-day__crest__3643516.png",
+  "coverage": 0.179,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "sisters-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8818077,
+  "prompt": "Wide photograph of an empty cosy lilac bedroom nook with fairy lights, cushions and lavender flowers, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/sisters-day__venue__8818077.png"
+ },
+ "sisters-day/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6120393,
+  "prompt": "A tall slender vertical hanging strand of lavender flowers, lilac roses and silver leaves from top to bottom, narrow, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/sisters-day__vine__6120393.png",
+  "coverage": 0.178,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "sisters-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7544876,
+  "prompt": "Small premium ornament for the top of a festival invitation: two small intertwined lavender satin ribbons forming a heart with tiny flowers, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/sisters-day__crest__7544876.png",
+  "coverage": 0.061,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "brothers-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6671906,
+  "prompt": "Wide photograph of an empty cosy den with a navy sofa, a bookshelf and warm lamps, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/brothers-day__venue__6671906.png"
+ },
+ "brothers-day/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1923214,
+  "prompt": "A small compact arrangement of navy blue ribbons, gold stars and green leaves, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/brothers-day__bouquet__1923214.png",
+  "coverage": 0.056,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "brothers-day/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5470525,
+  "prompt": "A low wide compact arrangement of navy blue ribbons, gold stars and green leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/brothers-day__cluster__5470525.png",
+  "coverage": 0.329,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "brothers-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5084576,
+  "prompt": "Small premium ornament for the top of a festival invitation: a small vintage brown leather football with little gold stars around it, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/brothers-day__crest__5084576.png",
+  "coverage": 0.168,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "doctors-day/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9012048,
+  "prompt": "Wide photograph of an empty bright calm clinic lounge with white lilies, green plants and soft daylight, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/doctors-day__venue__9012048.png"
+ },
+ "doctors-day/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8276207,
+  "prompt": "A round wreath of white lilies, teal ribbons and eucalyptus leaves with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/doctors-day__wreath__8276207.png",
+  "coverage": 0.395,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "doctors-day/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1273610,
+  "prompt": "A low wide compact arrangement of white lilies, teal ribbons and eucalyptus leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/doctors-day__cluster__1273610.png",
+  "coverage": 0.397,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "doctors-day/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4953187,
+  "prompt": "Small premium ornament for the top of a festival invitation: a silver stethoscope curled around a small red heart, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/doctors-day__crest__4953187.png",
+  "coverage": 0.055,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "guru-purnima/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 5564075,
+  "prompt": "Wide photograph of an empty serene temple courtyard at night under a full moon with oil lamps and lotus flowers, celebration venue decor, no people, warm inviting light, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/guru-purnima__venue__5564075.png"
+ },
+ "guru-purnima/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6333670,
+  "prompt": "A small compact arrangement of pink lotus flowers, marigolds and mango leaves, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/guru-purnima__bouquet__6333670.png",
+  "coverage": 0.115,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "guru-purnima/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4690517,
+  "prompt": "A low wide compact arrangement of pink lotus flowers, marigolds and mango leaves, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/guru-purnima__cluster__4690517.png",
+  "coverage": 0.391,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "guru-purnima/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3050344,
+  "prompt": "Small premium ornament for the top of a festival invitation: a small brass oil lamp beside a pink lotus flower, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium festive celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FESTIVAL/guru-purnima__crest__3050344.png",
+  "coverage": 0.079,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ }
+}

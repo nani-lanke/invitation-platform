@@ -77,9 +77,9 @@ module.exports = {
   'chalkboard-school-event': ['Chalkboard', 'school-events', 'dark', 'dark green chalkboard', 'Science Fair|Exhibition', 'Science Exhibition', 'white chalk drawings of stars, books, atoms and apples', 'an empty school exhibition hall with project tables'],
   'sports-pennant-school': ['Sports Pennants', 'school-events', 'light', 'soft white', 'Sports Day|Annual Meet', 'Annual Sports Meet', 'watercolour pennant flags, medals, footballs and stars', 'an empty school sports ground with a track and pennants'],
   // College events (36 -> 39)
-  'neon-fest-college': ['Neon Fest', 'college-events', 'dark', 'deep purple', 'Fest Night|Campus Festival', 'Campus Fest 2027', 'glowing neon music notes, guitars and stage lights', 'an empty open air college fest stage with purple lights'],
-  'watercolor-campus-college': ['Watercolour Campus', 'college-events', 'light', 'warm cream', 'Alumni Meet|Homecoming', 'Alumni Meet 2027', 'a watercolour university building, trees and laurel leaves', 'an empty heritage college courtyard with lanterns'],
-  'circuit-tech-college': ['Circuit Tech', 'college-events', 'dark', 'deep dark teal', 'Tech Fest|Innovate', 'Tech Fest 2027', 'glowing teal circuit lines and metal gears', 'an empty tech fest arena with screens and teal lights'],
+  'neon-fest-college': ['Campus Fest', 'college-events', 'dark', 'deep purple', 'Fest Night|Campus Festival', 'Campus Fest 2027', 'glowing neon music notes, guitars and stage lights', 'an empty open air college fest stage with purple lights'],
+  'watercolor-campus-college': ['Alumni Homecoming', 'college-events', 'light', 'warm cream', 'Alumni Meet|Homecoming', 'Alumni Meet 2027', 'a watercolour university building, trees and laurel leaves', 'an empty heritage college courtyard with lanterns'],
+  'circuit-tech-college': ['Tech Fest', 'college-events', 'dark', 'deep dark teal', 'Tech Fest|Innovate', 'Tech Fest 2027', 'glowing teal circuit lines and metal gears', 'an empty tech fest arena with screens and teal lights'],
   // Party (42 -> 45)
   'watercolor-confetti-party': ['Watercolour Confetti', 'party', 'light', 'warm cream', 'Let’s Party|Celebration', 'Weekend Party', 'watercolour balloons, confetti and curly streamers', 'an empty living room decorated for a party with balloons'],
   'disco-night-party': ['Disco Night', 'party', 'dark', 'deep black', 'Disco Night|Party', 'Disco Night', 'mirror disco balls, neon stars and light beams', 'an empty disco dance floor with a mirror ball and neon lights'],
@@ -89,5 +89,11 @@ module.exports = {
   'green-earth-community': ['Green Earth', 'community-events', 'light', 'pale mint', 'Go Green|Community Drive', 'Tree Planting Drive', 'watercolour green leaves, young saplings and a small globe', 'an empty green park ready for tree planting'],
   'marigold-cultural-community': ['Marigold Cultural Evening', 'community-events', 'dark', 'deep maroon', 'Cultural Evening|Community', 'Cultural Evening', 'gold marigold garlands, diyas and mandalas', 'an empty cultural stage with marigold garlands and brass lamps'],
   'charity-hearts-community': ['Hearts of Charity', 'community-events', 'light', 'soft ivory', 'Give Back|Charity', 'Charity Fundraiser', 'watercolour hearts, helping hands and small flowers', 'an empty elegant fundraiser hall with round tables and flowers'],
-  'picnic-day-community': ['Community Picnic Day', 'community-events', 'light', 'warm cream', 'Picnic Day|Community', 'Community Picnic Day', 'watercolour picnic baskets, wild flowers and bunting', 'an empty sunny park with picnic blankets and baskets']
+  'picnic-day-community': ['Community Picnic Day', 'community-events', 'light', 'warm cream', 'Picnic Day|Community', 'Community Picnic Day', 'watercolour picnic baskets, wild flowers and bunting', 'an empty sunny park with picnic blankets and baskets'],
+  // Engine weddings re-dressed as backdrop cards (2026-12-13, user: "look like Blush Watercolour Wedding").
+  // They already have catalogue rows, so scripts/build-backdrop-rows.js skips them (ENGINE_ROW).
+  'saffron-sunrise-wedding': ['Saffron Sunrise Vows', 'wedding', 'dark', 'deep rust red', '', null, 'saffron marigolds, orange roses and golden sunrise rays with small glowing brass diyas', 'an empty palace terrace wedding mandap at sunrise decorated with marigold garlands'],
+  'ivory-pearl-wedding': ['Ivory Pearl Nuptials', 'wedding', 'light', 'soft ivory', '', null, 'soft watercolour white garden roses, ivory peonies and strands of pearls with pale taupe leaves', 'an empty ivory palace wedding hall decorated with white roses and pearl strands'],
 };
+Object.defineProperty(module.exports, 'ENGINE_ROW', { value: { 'saffron-sunrise-wedding': 1, 'ivory-pearl-wedding': 1 }, enumerable: false });
+

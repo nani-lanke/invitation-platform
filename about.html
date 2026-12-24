@@ -23,30 +23,33 @@
 <meta name="twitter:description" content="The printed card, reimagined as a living web page.">
 <meta name="twitter:image" content="https://www.inviteaura.in/images/hero/og-image.jpg">
 
-<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="images/logo/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="images/logo/favicon-180.png">
+<link rel="icon" href="images/logo/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="images/logo/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/logo/favicon-180.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700;800&family=Noto+Serif+Telugu:wght@500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Marcellus&family=Parisienne&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@400;600&family=Allura&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&family=Pacifico&family=Nunito:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700;800&family=Noto+Serif+Telugu:wght@500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Marcellus&family=Parisienne&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@400;600&family=Allura&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&family=Pacifico&family=Nunito:wght@500;700&display=swap"></noscript>
 
-<link rel="stylesheet" href="css/style.css?v=2.8">
+<link rel="stylesheet" href="css/style.css?v=5.62">
 <link rel="stylesheet" href="css/animations.css?v=1.2">
-<link rel="stylesheet" href="css/responsive.css?v=1.6">
+<link rel="stylesheet" href="css/responsive.css?v=2.9">
 
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('inviteaura:theme'));var m=s||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',m);}catch(e){}})();</script>
 
-<script src="js/main.js?v=1.4" defer></script>
-<script src="js/templates.js?v=2.7" defer></script>
+<script src="js/main.js?v=1.7" defer></script>
+<script src="js/templates.js?v=3.20" defer></script>
 <script src="js/countdown.js?v=1.2" defer></script>
-<script src="js/wedding-designs.js?v=2.8" defer></script>
+<script src="js/wedding-designs.js?v=2.63" defer></script>
 <script src="js/redesign-collection-data.js?v=1.2" defer></script>
-<script src="js/redesign-collection.js?v=1.4" defer></script>
-<script src="js/preview.js?v=2.9" defer></script>
+<script src="js/redesign-collection.js?v=1.8" defer></script>
+<script src="js/preview.js?v=2.36" defer></script>
 <script src="js/share.js?v=1.3" defer></script>
 <script src="js/maintenance.js?v=1.1" defer></script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L7841VC53V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-L7841VC53V");</script>
 </head>
 <body>
 
@@ -56,7 +59,7 @@
 <header class="site-header">
   <nav class="nav container container--wide" aria-label="Main navigation">
     <a class="nav__brand" href="/" aria-label="InviteAura home">
-      <img src="images/logo/inviteaura-light.png" alt="InviteAura" class="nav__brand-logo" data-eager>
+      <img src="images/logo/inviteaura-light.png?v=3" alt="InviteAura" class="nav__brand-logo" data-eager>
     </a>
     <ul class="nav__list" id="primary-nav">
       <li class="nav__drawer-close">
@@ -91,7 +94,7 @@
 <main id="main">
 
   <section class="page-hero">
-    <div class="container">
+    <div class="container container--wide">
       <p class="eyebrow"><i data-icon="sparkles" data-icon-size="15"></i> Our story</p>
       <h1>The Card, Reimagined</h1>
       <p>InviteAura exists because the most important detail on an invitation — the venue, the time, the door number — is the one that most often changes after the cards are already printed.</p>
@@ -99,12 +102,12 @@
   </section>
 
   <section class="section" style="padding-top:var(--space-5)">
-    <div class="container">
+    <div class="container container--wide">
       <div class="split-two" style="align-items:center">
         <div class="prose" data-reveal="left">
           <h2>What is InviteAura?</h2>
           <p>InviteAura is an online platform for creating digital invitations. Instead of a printed card that has to be designed, proofed, printed and physically delivered, you get a beautifully designed web page with its own link. You send that link; your guests open it.</p>
-          <p>Inside a single invitation you get the design, the names, the date, the venue with working directions, a live countdown, your photographs — all of it readable on a five-year-old phone in a village with two bars of signal.</p>
+          <p>Inside a single invitation you get the design, the names, the date, the venue with working directions, a live countdown, your photographs and music — all of it readable on an ordinary phone, with photo and music sizes kept small so it opens on a slow connection too.</p>
           <p>The result feels like a card because it was designed like one. Every template starts from real invitation typography: generous letter-spacing, a proper display serif, ornamental rules and a frame. It just happens to live on the web.</p>
 
           <h2>Why digital invitations?</h2>
@@ -113,14 +116,15 @@
 
           <h2>What your guests receive</h2>
           <ul>
+            <li>An animated invitation that opens like an envelope, plus the card and a guest page</li>
             <li>Your names, families and the date, set in a proper invitation design</li>
             <li>Every function — Haldi, Mehndi, wedding, reception — with its own time</li>
-            <li>The venue with a one-tap Google Maps button and a live countdown</li>
-            <li>Call Host and Share buttons, so they can reach you or pass it on</li>
+            <li>The venue with a one-tap Google Maps button, a live countdown, your photos and music</li>
+            <li>A Call Host button when you add your phone number, and a Share button to pass it on</li>
           </ul>
 
           <h2>What it costs</h2>
-          <p>Making and previewing an invitation is free, and you can share it straight away as a link. Hosting it at its own short address is a one-time ₹99 — no subscription, and it stays live until 31 days after your event.</p>
+          <p>Making and previewing an invitation is free, and so is downloading the card as a picture (JPG) to send yourself. Putting it online at its own link — with the animated invitation, countdown, map, photos and music for your guests — is a one-time ₹99. There is no subscription, and it stays live until 31 days after your event.</p>
         </div>
 
         <div data-reveal="right" style="display:flex;justify-content:center">
@@ -131,7 +135,7 @@
   </section>
 
   <section class="section section--lux">
-    <div class="container">
+    <div class="container container--wide">
       <div class="section-head" data-reveal>
         <p class="eyebrow"><i data-icon="check-circle" data-icon-size="15"></i> Benefits</p>
         <h2>Six Reasons Hosts Switch</h2>
@@ -146,22 +150,22 @@
         <article class="feature" data-reveal>
           <div class="feature__icon"><i data-icon="zap"></i></div>
           <h3>Fast</h3>
-          <p>From blank page to shareable link in about a minute — and a correction to the venue takes ten seconds, not another print run.</p>
+          <p>Most hosts finish a first draft in about a minute, and fixing a detail before you send it takes seconds, not another print run. The card on screen updates as you type.</p>
         </article>
         <article class="feature" data-reveal>
           <div class="feature__icon"><i data-icon="palette"></i></div>
           <h3>Beautiful</h3>
-          <p>963 designs drawn specifically for invitations, with proper display typography and ornamental detail — not repurposed poster templates.</p>
+          <p>888 designs drawn specifically for invitations, with proper display typography and ornamental detail — not repurposed poster templates.</p>
         </article>
         <article class="feature" data-reveal>
           <div class="feature__icon"><i data-icon="share"></i></div>
           <h3>Shareable</h3>
-          <p>One link travels on WhatsApp, Telegram, Facebook, email and SMS. No file sizes, no failed downloads, no “can you send it again?”.</p>
+          <p>Send the free card picture, or host it and share one link on WhatsApp, Telegram, Facebook or email — with a card preview right in the WhatsApp chat and a QR code for printed cards.</p>
         </article>
         <article class="feature" data-reveal>
           <div class="feature__icon"><i data-icon="smartphone"></i></div>
           <h3>Mobile friendly</h3>
-          <p>Designed at 320px first. It works on the newest phone in the family and the oldest one, in bright sun and in dark mode.</p>
+          <p>Built for phone screens first, then widened for tablets and computers. Guests just tap the link — nothing to install and no account to create.</p>
         </article>
         <article class="feature" data-reveal>
           <div class="feature__icon"><i data-icon="leaf"></i></div>
@@ -175,28 +179,29 @@
   <section class="section">
     <div class="container container--narrow prose">
       <h2>How it works behind the scenes</h2>
-      <p>InviteAura is built with plain HTML, CSS and JavaScript and runs on <strong>Vercel</strong>. All 963 templates, the search and filtering, the live editor, the countdown, the QR encoder and the share targets run right in your browser.</p>
-      <p>Creating and downloading needs no server at all: your draft is saved in your own browser's storage and your photos are read locally. Only when you choose to host an invitation does it leave your device.</p>
+      <p>InviteAura is built with plain HTML, CSS and JavaScript and runs on <strong>Vercel</strong>. All 888 templates, the search and filtering, the live editor, the countdown, the QR code maker and the share buttons run right in your browser.</p>
+      <p>Creating and downloading needs no server at all: your draft is saved in your own browser's storage, your photos are read on your device, and the card picture (JPG) is drawn there too. Only when you choose to host an invitation does it leave your device.</p>
 
       <h3>When you host an invitation</h3>
       <p>Hosting is the one part that runs on a server:</p>
       <ul>
-        <li><strong>Vercel</strong> serverless routes publish the page and serve it at its own link</li>
-        <li><strong>GitHub</strong> stores the published page and its photos and music</li>
-        <li><strong>Razorpay</strong> takes the one-time ₹99 payment by UPI, card or net banking</li>
+        <li><strong>Razorpay</strong> takes the one-time ₹99 payment by UPI, card, net banking or wallet, and our server checks every payment with Razorpay before anything is published</li>
+        <li><strong>Vercel</strong> server functions publish your animated invitation, card and guest page and serve them at their own link</li>
+        <li><strong>GitHub</strong> stores the published pages and their photos and music</li>
+        <li>Our email provider sends you a confirmation email with your link</li>
       </ul>
-      <p>Every hosted invitation gets its own unique link, live until 31 days after the event, and a confirmation email, with no accounts and nothing to renew.</p>
+      <p>Every hosted invitation gets its own unique link, live until 31 days after the event, with no accounts and nothing to renew. It is published once and cannot be edited afterwards, so the editor lets you check every detail in the preview before you pay.</p>
 
       <h3>How we think about your data</h3>
-      <p>Two principles, decided early and worth stating plainly. First, guest lists are not a product — we will not sell, rent or mine them. Second, your invitation is yours: nothing leaves your browser unless you host it, and a hosted invitation and its photos are removed whenever you ask. The <a href="privacy.html">Privacy Policy</a> spells out exactly what is and is not collected.</p>
+      <p>Two principles, decided early and worth stating plainly. First, guest lists are not a product — we do not collect them, and we will not sell, rent or mine anyone's data. Second, your invitation is yours: nothing leaves your browser unless you host it, a hosted invitation and its photos are deleted automatically 31 days after your event, and sooner whenever you ask. The <a href="privacy.html">Privacy Policy</a> spells out exactly what is and is not collected.</p>
     </div>
   </section>
 
   <section class="section section--tight">
-    <div class="container">
+    <div class="container container--wide">
       <div class="cta-band" data-reveal="zoom">
         <h2>See It For Yourself</h2>
-        <p>The editor is fully working right now. Build a real invitation, preview it on mobile and desktop, and decide from there.</p>
+        <p>The editor is fully working right now. Build a real invitation, preview it, download the card free, and host it online only if you want to.</p>
         <div class="btn-group" style="justify-content:center">
           <a class="btn btn--primary btn--lg" href="create.html"><i data-icon="wand" data-icon-size="20"></i><span>Create Invitation</span></a>
           <a class="btn btn--glass btn--lg" href="templates.html"><i data-icon="layers" data-icon-size="20"></i><span>Browse Templates</span></a>
@@ -208,27 +213,57 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container container--wide">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-brand__logo" href="/">
-          <img src="images/logo/inviteaura-light.png" alt="InviteAura" class="footer-brand__logo-img" loading="lazy">
+          <img src="images/logo/inviteaura-light.png?v=3" alt="InviteAura" class="footer-brand__logo-img" loading="lazy">
         </a>
-        <p>Beautiful digital invitations for every special moment.</p>
+        <p>Beautiful digital invitations for every special moment, ready to share in seconds.</p>
         <div class="social-row">
           <a data-net="facebook" aria-label="InviteAura on Facebook"><i data-icon="facebook" data-icon-size="19"></i></a>
-          <a data-net="instagram" aria-label="InviteAura on Instagram"><i data-icon="instagram" data-icon-size="19"></i></a>
+          <a data-net="instagram" href="https://www.instagram.com/inviteaura.cards?jplx=MW12b3Q4MnJiNTZ4dw==" target="_blank" rel="noopener noreferrer" aria-label="InviteAura on Instagram"><i data-icon="instagram" data-icon-size="19"></i></a>
           <a data-net="whatsapp" aria-label="InviteAura on WhatsApp"><i data-icon="whatsapp" data-icon-size="19"></i></a>
-          <a data-net="telegram" aria-label="InviteAura on Telegram"><i data-icon="telegram" data-icon-size="19"></i></a>
         </div>
       </div>
-      <div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="templates.html">Templates</a></li><li><a href="categories.html">Categories</a></li><li><a href="create.html">Create Invitation</a></li></ul></div>
-      <div class="footer-col"><h3>Learn</h3><ul><li><a href="pricing.html">Pricing</a></li><li><a href="/#how-it-works">How It Works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li></ul></div>
-      <div class="footer-col"><h3>Company</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="preview.html">Template Preview</a></li></ul></div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/" style="--c:#F472B6"><i data-icon="home" data-icon-size="16"></i><span>Home</span></a></li>
+          <li><a href="templates.html" style="--c:#A78BFA"><i data-icon="layers" data-icon-size="16"></i><span>Templates</span></a></li>
+          <li><a href="categories.html" style="--c:#E5B567"><i data-icon="folder" data-icon-size="16"></i><span>Categories</span></a></li>
+          <li><a href="preview.html" style="--c:#38BDF8"><i data-icon="eye" data-icon-size="16"></i><span>Template Preview</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/#how-it-works" style="--c:#FB923C"><i data-icon="zap" data-icon-size="16"></i><span>How It Works</span></a></li>
+          <li><a href="pricing.html" style="--c:#34D399"><i data-icon="tag" data-icon-size="16"></i><span>Pricing</span></a></li>
+          <li><a href="faq.html" style="--c:#22D3EE"><i data-icon="message-circle" data-icon-size="16"></i><span>FAQ</span></a></li>
+          <li><a href="about.html" style="--c:#F87171"><i data-icon="heart" data-icon-size="16"></i><span>About</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Help &amp; Legal</h3>
+        <ul>
+          <li><a href="mailto:support@inviteaura.in" style="--c:#C084FC"><i data-icon="mail" data-icon-size="16"></i><span>Contact Support</span></a></li>
+          <li><a href="privacy.html" style="--c:#2DD4BF"><i data-icon="lock" data-icon-size="16"></i><span>Privacy Policy</span></a></li>
+          <li><a href="terms.html" style="--c:#FACC15"><i data-icon="file-text" data-icon-size="16"></i><span>Terms &amp; Conditions</span></a></li>
+        </ul>
+      </div>
     </div>
+
     <div class="footer-bottom">
-      <p>&copy; <span data-year>2026</span> InviteAura. All rights reserved.<span class="footer-version">Version <span data-version>1.0.0</span></span></p>
-      <nav aria-label="Legal"><a href="mailto:support@inviteaura.in">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+      <p>&copy; <span data-year>2026</span> InviteAura. All rights reserved.<span class="footer-version">Version <span data-version>1.1.0</span></span></p>
+      <ul class="footer-badges" aria-label="Highlights">
+        <li><i data-icon="credit-card" data-icon-size="14"></i> Publish once &middot; &#8377;99</li>
+        <li><i data-icon="shield" data-icon-size="14"></i> Secure payments</li>
+        <li><i data-icon="smartphone" data-icon-size="14"></i> Made for every screen</li>
+      </ul>
     </div>
   </div>
 </footer>

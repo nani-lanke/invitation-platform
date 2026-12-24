@@ -1,0 +1,100 @@
+{
+ "moving-abroad/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7275523,
+  "prompt": "Wide photograph of an empty airy rooftop terrace at dusk with string lights, suitcases and a city skyline, celebration venue decor, no people, warm inviting light, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/moving-abroad__venue__7275523.png"
+ },
+ "moving-abroad/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9893112,
+  "prompt": "A round wreath of blue hydrangeas, small paper planes and white clouds with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/moving-abroad__wreath__9893112.png",
+  "coverage": 0.393,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "moving-abroad/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4013787,
+  "prompt": "A low wide compact arrangement of blue hydrangeas, small paper planes and white clouds, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/moving-abroad__cluster__4013787.png",
+  "coverage": 0.406,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "moving-abroad/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 3261134,
+  "prompt": "Small premium ornament for the top of a farewell invitation: a small vintage globe with a paper plane circling it, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/moving-abroad__crest__3261134.png",
+  "coverage": 0.069,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "farewell-neighbours/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8308808,
+  "prompt": "Wide photograph of an empty cosy backyard garden with a long table, lanterns and potted plants, celebration venue decor, no people, warm inviting light, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/farewell-neighbours__venue__8308808.png"
+ },
+ "farewell-neighbours/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1992253,
+  "prompt": "A small compact arrangement of autumn leaves, cream roses and small lanterns, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/farewell-neighbours__bouquet__1992253.png",
+  "coverage": 0.102,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "farewell-neighbours/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9357042,
+  "prompt": "A low wide compact arrangement of autumn leaves, cream roses and small lanterns, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/farewell-neighbours__cluster__9357042.png",
+  "coverage": 0.324,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "farewell-neighbours/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2380219,
+  "prompt": "Small premium ornament for the top of a farewell invitation: a small cosy cottage with a heart shaped wreath on the door, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/farewell-neighbours__crest__2380219.png",
+  "coverage": 0.129,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "happy-trails/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9757134,
+  "prompt": "Wide photograph of an empty forest cabin porch at dusk with lanterns, a campfire and pine trees, celebration venue decor, no people, warm inviting light, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/happy-trails__venue__9757134.png"
+ },
+ "happy-trails/vine.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 8420689,
+  "prompt": "A tall slender vertical hanging strand of pine branches, wildflowers and small lanterns from top to bottom, narrow, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/happy-trails__vine__8420689.png",
+  "coverage": 0.131,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ },
+ "happy-trails/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7062148,
+  "prompt": "Small premium ornament for the top of a farewell invitation: a small vintage brass compass with a sprig of pine, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium farewell celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/FAREWELL/happy-trails__crest__7062148.png",
+  "coverage": 0.059,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "vines"
+ }
+}

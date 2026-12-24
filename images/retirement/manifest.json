@@ -1,0 +1,110 @@
+{
+ "gone-fishing/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9745381,
+  "prompt": "Wide photograph of an empty calm lakeside wooden deck with a rowing boat, lanterns and reeds, celebration venue decor, no people, warm inviting light, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/gone-fishing__venue__9745381.png"
+ },
+ "gone-fishing/wreath.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4233726,
+  "prompt": "A round wreath of tall reeds, blue wildflowers and small wooden oars with a large empty white centre, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/gone-fishing__wreath__4233726.png",
+  "coverage": 0.397,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "gone-fishing/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2076953,
+  "prompt": "A low wide compact arrangement of tall reeds, blue wildflowers and small wooden oars, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/gone-fishing__cluster__2076953.png",
+  "coverage": 0.334,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ },
+ "garden-days-ahead/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6396007,
+  "prompt": "Wide photograph of an empty sunny home garden patio with potted plants, a bench and string lights, celebration venue decor, no people, warm inviting light, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/garden-days-ahead__venue__6396007.png"
+ },
+ "garden-days-ahead/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6191357,
+  "prompt": "A small compact arrangement of green leaves, sunflowers and small terracotta pots, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/garden-days-ahead__bouquet__6191357.png",
+  "coverage": 0.084,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "garden-days-ahead/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 4556146,
+  "prompt": "A low wide compact arrangement of green leaves, sunflowers and small terracotta pots, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/garden-days-ahead__cluster__4556146.png",
+  "coverage": 0.366,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "garden-days-ahead/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2168827,
+  "prompt": "Small premium ornament for the top of a retirement invitation: a small terracotta flower pot with a young plant and a little watering can, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/garden-days-ahead__crest__2168827.png",
+  "coverage": 0.106,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "corners"
+ },
+ "retirement-tribute/venue.webp": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 1351145,
+  "prompt": "Wide photograph of an empty elegant midnight blue auditorium with a small stage, gold lights and flowers, celebration venue decor, no people, warm inviting light, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/retirement-tribute__venue__1351145.png"
+ },
+ "retirement-tribute/bouquet.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 9463633,
+  "prompt": "A small compact arrangement of gold laurel leaves, white roses and midnight blue ribbons, floating in the middle of the image, leaning slightly to the right, small in the frame, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/retirement-tribute__bouquet__9463633.png",
+  "coverage": 0.102,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "retirement-tribute/cluster.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 6123022,
+  "prompt": "A low wide compact arrangement of gold laurel leaves, white roses and midnight blue ribbons, wider than tall, flat bottom, gently rounded top, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/retirement-tribute__cluster__6123022.png",
+  "coverage": 0.42,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "retirement-tribute/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 2391911,
+  "prompt": "Small premium ornament for the top of a retirement invitation: a gold trophy cup inside a slim laurel wreath, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/retirement-tribute__crest__2391911.png",
+  "coverage": 0.087,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "diagonal"
+ },
+ "gone-fishing/crest.png": {
+  "model": "flux-2-klein-4b.safetensors",
+  "seed": 7966280,
+  "prompt": "Small premium ornament for the top of a retirement invitation: a small vintage wicker fishing basket with a wooden reel and a red float resting on its lid, front view, centred, compact, the whole arrangement fully visible with a wide empty white margin on every side, not touching the edges of the image, no vase, no table, no frame, photorealistic, premium retirement celebration decor photography, rich true colours, ultra fine detail, no text, no letters, no numbers, no watermark, no logo, no people, isolated on a plain pure white background",
+  "raw": "ai-generated/comfyui-raw/RETIREMENT/gone-fishing__crest__7966280.png",
+  "coverage": 0.148,
+  "edgeTouch": 0,
+  "free": true,
+  "style": "wreath"
+ }
+}

@@ -29,7 +29,7 @@
   /* Display / body / script font pairings (all loaded from Google Fonts). */
   var FONTS = [
     { display: "'Great Vibes', cursive", body: "'Cormorant Garamond', Georgia, serif", caps: "'Cormorant Garamond', Georgia, serif", script: true },
-    { display: "'Cinzel', Georgia, serif", body: "'Cormorant Garamond', Georgia, serif", caps: "'Cinzel', Georgia, serif" },
+    { display: "InvLower, 'Cinzel', Georgia, serif", body: "'Cormorant Garamond', Georgia, serif", caps: "InvLower, 'Cinzel', Georgia, serif" },
     { display: "'Playfair Display', Georgia, serif", body: "'DM Sans', system-ui, sans-serif", caps: "'DM Sans', system-ui, sans-serif" },
     { display: "'Parisienne', cursive", body: "'Marcellus', Georgia, serif", caps: "'Marcellus', Georgia, serif", script: true },
     { display: "'Bodoni Moda', Georgia, serif", body: "'Josefin Sans', system-ui, sans-serif", caps: "'Josefin Sans', system-ui, sans-serif" },
@@ -68,7 +68,7 @@
      its own FLUX.2 Klein 4B venue photo (scripts/generate-engagement-assets.js). */
   var ENGAGEMENT_DESIGNS = {
     'blush-engagement': { family: 'botanical', layout: 'engagement', frame: 'arch', date: 'stack', heading: 'rules', font: 0, names: 'row', venue: 'split', events: 'cards',
-      lineArt: 'rose', decor: 'images/engagement/blush-engagement/', decorStyle: 'corners', venueDefault: 'images/engagement/blush-engagement/venue.jpg' }
+      lineArt: 'rose', decor: 'images/engagement/blush-engagement/', decorStyle: 'corners', venueDefault: 'images/engagement/blush-engagement/venue.webp' }
   };
   /* Floral decoration per card (same map as scripts/engagement-briefs.js STYLES):
      corners | diagonal | garland | wreath | vines | luxury (gold filigree + gold-accent florals). */
@@ -106,7 +106,7 @@
   ].forEach(function (r) {
     var dir = 'images/engagement/' + r[0] + '/';
     ENGAGEMENT_DESIGNS[r[0]] = { family: 'engagement', layout: 'engagement', frame: r[2], date: r[3], heading: r[4], font: r[1], names: 'row', venue: 'split', events: 'cards',
-      lineArt: 'rose', decor: dir, decorStyle: ENGAGEMENT_DECOR[r[0]] || 'corners', venueDefault: dir + 'venue.jpg', title: r[5] || null, mainEvent: r[6] || null };
+      lineArt: 'rose', decor: dir, decorStyle: ENGAGEMENT_DECOR[r[0]] || 'corners', venueDefault: dir + 'venue.webp', title: r[5] || null, mainEvent: r[6] || null };
   });
   /* Reception cards: [slug, font, frame, date, heading, title, decoration style]; art in images/reception/<slug>/. */
   [
@@ -161,7 +161,7 @@
   ].forEach(function (r) {
     var dir = 'images/reception/' + r[0] + '/';
     ENGAGEMENT_DESIGNS[r[0]] = { family: 'reception', layout: 'engagement', frame: r[2], date: r[3], heading: r[4], font: r[1], names: 'row', venue: 'split', events: 'cards',
-      lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.jpg', title: r[5], mainEvent: null };
+      lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.webp', title: r[5], mainEvent: null };
   });
   /* Birthday cards: [slug, font, frame, date, heading, title (script|caps), decoration style, sample age, audience];
      art in images/birthday/<slug>/ (scripts/birthday-briefs.js). The age, when given, replaces the script word. */
@@ -243,7 +243,7 @@
   ].forEach(function (r) {
     var dir = 'images/birthday/' + r[0] + '/';
     ENGAGEMENT_DESIGNS[r[0]] = { family: 'birthday', layout: 'engagement', frame: r[2], date: r[3], heading: r[4], font: r[1], names: 'solo', venue: 'split', events: 'cards',
-      lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.jpg', title: r[5], mainEvent: null, sampleAge: r[7], audience: r[8] };
+      lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.webp', title: r[5], mainEvent: null, sampleAge: r[7], audience: r[8] };
   });
   /* Baby shower, naming ceremony, housewarming and anniversary cards, the
      birthday way: [slug, font, frame, date, heading, title (script|caps),
@@ -417,7 +417,10 @@
       ['university-graduation', 4, 'deco', 'stack', 'flourish', 'University|Graduation', 'vines', 'Master of Technology'],
       ['graduation-brunch', 0, 'hairline', 'stack', 'caps', 'Graduation|Brunch', 'wreath', 'Graduation Brunch'],
       ['graduation-open-house', 4, 'deco', 'medallion', 'diamond', 'Open House|Graduation', 'corners', 'Graduation Open House'],
-      ['walk-the-stage', 0, 'hairline', 'medallion', 'flourish', 'Walk the Stage|Graduation', 'vines', 'Class of 2026']
+      ['walk-the-stage', 0, 'hairline', 'medallion', 'flourish', 'Walk the Stage|Graduation', 'vines', 'Class of 2026'],
+      ['kindergarten-graduation', 9, 'beads', 'stack', 'diamond', 'Little Graduate|Kindergarten', 'garland', 'Kindergarten Graduation'],
+      ['masters-graduation', 9, 'hairline', 'medallion', 'flourish', 'Masters|Graduation', 'diagonal', 'Master’s Degree Celebration'],
+      ['doctoral-graduation', 1, 'deco', 'medallion', 'rules', 'Doctorate|Convocation', 'vines', 'PhD Convocation']
     ],
     retirement: [
       ['retirement-honour', 6, 'band', 'medallion', 'caps', 'With Honour|Retirement', 'vines', 'A Life Well Served'],
@@ -438,7 +441,10 @@
       ['goodbye-and-good-luck', 4, 'beads', 'stack', 'rules', 'Good Luck|Retirement', 'garland', 'Goodbye & Good Luck'],
       ['work-ends-life-begins', 1, 'hairline', 'stack', 'flourish', 'Life Begins|Retirement', 'corners', 'Work Ends, Life Begins'],
       ['retirement-brunch', 5, 'arch', 'medallion', 'flourish', 'Retirement|Brunch', 'vines', 'Retirement Brunch'],
-      ['a-lifetime-of-achievement', 7, 'band', 'stack', 'rules', 'Lifetime|Of Achievement', 'luxury', 'A Lifetime of Achievement']
+      ['a-lifetime-of-achievement', 7, 'band', 'stack', 'rules', 'Lifetime|Of Achievement', 'luxury', 'A Lifetime of Achievement'],
+      ['gone-fishing', 2, 'vine', 'stack', 'rules', 'Gone Fishing|Retirement', 'wreath', 'Gone Fishing'],
+      ['garden-days-ahead', 0, 'hairline', 'medallion', 'caps', 'Garden Days|Retirement', 'corners', 'Garden Days Ahead'],
+      ['retirement-tribute', 1, 'deco', 'medallion', 'diamond', 'Tribute|Retirement', 'diagonal', 'A Tribute to a Great Career']
     ],
     farewell: [
       ['farewell-evening', 4, 'beads', 'medallion', 'flourish', 'Farewell|Evening', 'diagonal', 'Farewell Evening'],
@@ -472,7 +478,10 @@
       ['farewell-to-a-wonderful-leader', 7, 'double', 'stack', 'diamond', 'A Wonderful Leader|Farewell', 'luxury', 'Farewell to Our Leader'],
       ['farewell-dear-family', 0, 'vine', 'medallion', 'flourish', 'Dear Family|Farewell', 'vines', 'Family Farewell'],
       ['memories-forever', 7, 'deco', 'stack', 'caps', 'Memories|Forever', 'diagonal', 'Memories Forever'],
-      ['a-toast-to-your-next-adventure', 4, 'beads', 'medallion', 'caps', 'A Toast|To Your Next Adventure', 'corners', 'A Toast to You']
+      ['a-toast-to-your-next-adventure', 4, 'beads', 'medallion', 'caps', 'A Toast|To Your Next Adventure', 'corners', 'A Toast to You'],
+      ['moving-abroad', 7, 'arch', 'medallion', 'rules', 'Moving Abroad|Farewell', 'wreath', 'Off to New Shores'],
+      ['farewell-neighbours', 1, 'hairline', 'stack', 'flourish', 'Dear Neighbours|Farewell', 'diagonal', 'Goodbye, Dear Neighbours'],
+      ['happy-trails', 5, 'vine', 'stack', 'diamond', 'Happy Trails|Farewell', 'vines', 'Happy Trails Ahead']
     ],
     corporate: [
       ['corporate-event', 6, 'hairline', 'medallion', 'flourish', 'You’re Invited|Corporate Event', 'vines', 'Annual Partner Summit'],
@@ -504,7 +513,10 @@
       ['press-conference', 7, 'arch', 'stack', 'diamond', 'Press Meet|Announcement', 'corners', 'Press Conference'],
       ['business-breakfast', 2, 'hairline', 'stack', 'rules', 'Breakfast|Briefing', 'diagonal', 'Business Breakfast'],
       ['corporate-cocktail-evening', 0, 'band', 'stack', 'rules', 'Cocktail Evening|Corporate', 'luxury', 'Corporate Cocktail Evening'],
-      ['year-end-celebration', 9, 'beads', 'medallion', 'flourish', 'Year End|Celebration', 'diagonal', 'Year-End Celebration']
+      ['year-end-celebration', 9, 'beads', 'medallion', 'flourish', 'Year End|Celebration', 'diagonal', 'Year-End Celebration'],
+      ['town-hall-meeting', 6, 'double', 'medallion', 'rules', 'Town Hall|All Hands', 'wreath', 'Quarterly Town Hall'],
+      ['sales-kick-off', 7, 'arch', 'medallion', 'diamond', 'Kick-Off|Sales', 'diagonal', 'Annual Sales Kick-Off'],
+      ['office-festive-celebration', 3, 'beads', 'stack', 'flourish', 'Festive Cheer|Office', 'garland', 'Office Festive Celebration']
     ],
     festival: [
       ['festival-celebration', 5, 'band', 'stack', 'flourish', 'Festive|Celebration', 'garland', 'Festival Celebration'],
@@ -535,9 +547,9 @@
       ['ganpati-bappa', 3, 'band', 'stack', 'rules', 'Ganesh Chaturthi|Ganpati Bappa', 'garland', 'Ganesh Chaturthi'],
       ['ganesh-aarti', 6, 'beads', 'medallion', 'flourish', 'Ganesh Aarti|Puja', 'luxury', 'Ganesh Chaturthi Puja'],
       ['krishna-janmashtami', 5, 'band', 'medallion', 'diamond', 'Janmashtami|Celebration', 'garland', 'Krishna Janmashtami'],
-      ['raksha-bandhan', 5, 'beads', 'stack', 'flourish', 'Raksha Bandhan|Celebration', 'luxury', 'Raksha Bandhan'],
-      ['rakhi-festoon', 5, 'kolam', 'stack', 'rules', 'Rakhi|Celebration', 'garland', 'Rakhi Celebration'],
-      ['karwa-chauth', 5, 'beads', 'medallion', 'rules', 'Karwa Chauth|Moonrise', 'garland', 'Karwa Chauth'],
+      ['raksha-bandhan', 5, 'beads', 'stack', 'flourish', 'Raksha Bandhan|Celebration', 'luxury', 'Happy Raksha Bandhan'],
+      ['rakhi-festoon', 5, 'kolam', 'stack', 'rules', 'Rakhi|Celebration', 'garland', 'Happy Rakhi'],
+      ['karwa-chauth', 5, 'beads', 'medallion', 'rules', 'Karwa Chauth|Moonrise', 'garland', 'Happy Karwa Chauth'],
       ['maha-shivratri', 1, 'kolam', 'medallion', 'caps', 'Maha Shivratri|Sacred Night', 'garland', 'Maha Shivratri'],
       ['shivratri-trishul', 6, 'band', 'medallion', 'diamond', 'Shivratri|Vigil', 'luxury', 'Shivratri Puja'],
       ['ram-navami', 5, 'beads', 'stack', 'caps', 'Ram Navami|Blessings', 'garland', 'Ram Navami'],
@@ -562,7 +574,7 @@
       ['bihu-dance', 3, 'band', 'stack', 'flourish', 'Bihu|Spring Festival', 'garland', 'Bihu Celebration'],
       ['chhath-puja', 6, 'kolam', 'medallion', 'flourish', 'Chhath Puja|Sun Worship', 'garland', 'Chhath Puja'],
       ['akshaya-tritiya', 1, 'beads', 'stack', 'flourish', 'Akshaya Tritiya|Prosperity', 'garland', 'Akshaya Tritiya'],
-      ['teej-festival', 5, 'band', 'stack', 'rules', 'Teej|Monsoon Festival', 'garland', 'Teej Celebration'],
+      ['teej-festival', 5, 'band', 'stack', 'rules', 'Teej|Monsoon Festival', 'garland', 'Happy Teej'],
       ['mahavir-jayanti', 5, 'beads', 'medallion', 'caps', 'Mahavir Jayanti|Ahimsa', 'garland', 'Mahavir Jayanti'],
       ['buddha-purnima', 3, 'hairline', 'medallion', 'caps', 'Buddha Purnima|Vesak', 'corners', 'Buddha Purnima'],
       ['rath-yatra', 5, 'band', 'stack', 'diamond', 'Rath Yatra|Chariot Festival', 'garland', 'Rath Yatra'],
@@ -593,8 +605,8 @@
       ['orthodox-easter', 5, 'hairline', 'medallion', 'rules', 'Pascha|Orthodox Easter', 'wreath', 'Orthodox Easter'],
       ['purim', 9, 'double', 'medallion', 'diamond', 'Purim|Celebration', 'garland', 'Purim Party'],
       ['new-year-clock', 3, 'beads', 'medallion', 'diamond', 'New Year’s Eve|Countdown', 'corners', 'New Year’s Eve Party'],
-      ['valentine-love', 4, 'deco', 'stack', 'caps', 'Valentine’s|Day of Love', 'garland', 'Valentine’s Evening'],
-      ['valentine-roses', 6, 'arch', 'medallion', 'caps', 'Valentine’s|Roses', 'diagonal', 'Valentine’s Dinner'],
+      ['valentine-love', 4, 'deco', 'stack', 'caps', 'Valentine’s|Day of Love', 'garland', 'Happy Valentine’s Day'],
+      ['valentine-roses', 6, 'arch', 'medallion', 'caps', 'Valentine’s|Roses', 'diagonal', 'Happy Valentine’s Day'],
       ['st-patricks-day', 1, 'deco', 'stack', 'flourish', 'St Patrick’s|Day', 'corners', 'St Patrick’s Day'],
       ['halloween-pumpkin', 9, 'hairline', 'medallion', 'flourish', 'Halloween|Jack-o’-Lantern', 'garland', 'Halloween Night'],
       ['halloween-party', 3, 'beads', 'stack', 'rules', 'Halloween|Party', 'diagonal', 'Halloween Party'],
@@ -609,10 +621,10 @@
       ['canada-day', 0, 'vine', 'medallion', 'rules', 'Canada Day|Celebration', 'corners', 'Canada Day Party'],
       ['independence-day', 9, 'beads', 'stack', 'diamond', 'Fourth of July|Celebration', 'garland', 'Fourth of July BBQ'],
       ['boxing-day', 3, 'double', 'stack', 'caps', 'Boxing Day|Gathering', 'diagonal', 'Boxing Day Brunch'],
-      ['mothers-day', 4, 'deco', 'stack', 'rules', 'Mother’s Day|With Love', 'corners', 'Mother’s Day Brunch'],
-      ['fathers-day', 4, 'band', 'stack', 'caps', 'Father’s Day|With Love', 'wreath', 'Father’s Day Lunch'],
+      ['mothers-day', 4, 'deco', 'stack', 'rules', 'Mother’s Day|With Love', 'corners', 'Happy Mother’s Day'],
+      ['fathers-day', 4, 'band', 'stack', 'caps', 'Father’s Day|With Love', 'wreath', 'Happy Father’s Day'],
       ['grandparents-day', 3, 'arch', 'medallion', 'rules', 'Grandparents’ Day|With Love', 'vines', 'Grandparents’ Day'],
-      ['womens-day', 3, 'vine', 'stack', 'diamond', 'Women’s Day|Celebrating Her', 'wreath', 'Women’s Day Celebration'],
+      ['womens-day', 3, 'vine', 'stack', 'diamond', 'Women’s Day|Celebrating Her', 'wreath', 'Happy Women’s Day'],
       ['earth-day', 0, 'hairline', 'stack', 'rules', 'Earth Day|Act Green', 'corners', 'Earth Day Drive'],
       ['environment-day', 2, 'arch', 'medallion', 'diamond', 'Environment Day|Go Green', 'vines', 'World Environment Day'],
       ['friendship-day', 4, 'hairline', 'stack', 'caps', 'Friendship Day|Together', 'garland', 'Friendship Day Meet'],
@@ -632,7 +644,13 @@
       ['food-festival', 4, 'hairline', 'stack', 'caps', 'Food Festival|Feast', 'garland', 'Food Festival'],
       ['summer-festival', 3, 'beads', 'medallion', 'rules', 'Summer Festival|Sunshine', 'diagonal', 'Summer Festival'],
       ['kids-carnival', 8, 'hairline', 'stack', 'diamond', 'Kids Carnival|Fun Fair', 'garland', 'Kids’ Carnival'],
-      ['christmas-eve', 1, 'deco', 'stack', 'caps', 'Christmas Eve|Magic', 'corners', 'Christmas Eve Dinner']
+      ['christmas-eve', 1, 'deco', 'stack', 'caps', 'Christmas Eve|Magic', 'corners', 'Christmas Eve Dinner'],
+      ['bhai-dooj', 5, 'band', 'medallion', 'flourish', 'Bhai Dooj|With Love', 'garland', 'Happy Bhai Dooj'],
+      ['daughters-day', 3, 'vine', 'medallion', 'diamond', 'Daughters’ Day|With Love', 'corners', 'Happy Daughters’ Day'],
+      ['sisters-day', 7, 'hairline', 'stack', 'rules', 'Sisters’ Day|Forever Friends', 'vines', 'Happy Sisters’ Day'],
+      ['brothers-day', 4, 'deco', 'stack', 'diamond', 'Brothers’ Day|Partners in Crime', 'diagonal', 'Happy Brothers’ Day'],
+      ['doctors-day', 7, 'double', 'medallion', 'rules', 'Doctors’ Day|With Gratitude', 'wreath', 'Happy Doctors’ Day'],
+      ['guru-purnima', 7, 'deco', 'stack', 'caps', 'Guru Purnima|With Reverence', 'diagonal', 'Happy Guru Purnima']
     ],
     'school-events': [
       ['school-annual-day', 9, 'hairline', 'medallion', 'diamond', 'Annual Day|Celebration', 'corners', 'School Annual Day'],
@@ -658,7 +676,10 @@
       ['school-childrens-day', 9, 'double', 'medallion', 'flourish', 'Children’s Day|Fun & Joy', 'garland', 'Children’s Day Celebration'],
       ['school-orientation-day', 2, 'beads', 'medallion', 'rules', 'Orientation|Welcome', 'diagonal', 'Orientation Day'],
       ['school-welcome-ceremony', 0, 'hairline', 'stack', 'caps', 'Welcome|Ceremony', 'vines', 'Welcome Ceremony'],
-      ['school-graduation-party', 9, 'beads', 'medallion', 'diamond', 'Graduation|Party', 'garland', 'Graduation Party']
+      ['school-graduation-party', 9, 'beads', 'medallion', 'diamond', 'Graduation|Party', 'garland', 'Graduation Party'],
+      ['school-book-fair', 8, 'double', 'medallion', 'rules', 'Book Fair|Read More', 'diagonal', 'School Book Fair'],
+      ['school-yoga-day', 4, 'hairline', 'stack', 'diamond', 'Yoga Day|Mind and Body', 'vines', 'International Yoga Day'],
+      ['school-investiture-ceremony', 0, 'double', 'medallion', 'rules', 'Investiture|Ceremony', 'luxury', 'Investiture Ceremony']
     ],
     'college-events': [
       ['college-fest', 9, 'double', 'stack', 'flourish', 'College Fest|Three Days Live', 'garland', 'Rhythm 2026'],
@@ -696,7 +717,10 @@
       ['student-achievement-ceremony', 0, 'double', 'stack', 'rules', 'Achievement|Ceremony', 'luxury', 'Student Achievement Ceremony'],
       ['college-foundation-day', 0, 'band', 'medallion', 'caps', 'Foundation Day|College', 'luxury', 'College Foundation Day'],
       ['college-club-event', 4, 'arch', 'medallion', 'rules', 'Club Day|Open House', 'diagonal', 'Clubs Open House'],
-      ['college-graduation-party', 4, 'beads', 'medallion', 'flourish', 'Graduation|Party', 'garland', 'Graduation Party']
+      ['college-graduation-party', 4, 'beads', 'medallion', 'flourish', 'Graduation|Party', 'garland', 'Graduation Party'],
+      ['college-fashion-show', 2, 'hairline', 'stack', 'rules', 'Fashion Show|Runway', 'wreath', 'College Fashion Show'],
+      ['ethnic-day', 1, 'band', 'stack', 'rules', 'Ethnic Day|Campus', 'garland', 'Ethnic Day'],
+      ['startup-pitch-day', 4, 'deco', 'medallion', 'diamond', 'Pitch Day|Startups', 'wreath', 'Startup Pitch Day']
     ],
     party: [
       ['house-party', 9, 'deco', 'medallion', 'caps', 'House Party|Let’s Celebrate', 'corners', 'House Party'],
@@ -761,7 +785,10 @@
       ['community-volunteer-day', 7, 'hairline', 'medallion', 'rules', 'Volunteer Day|Community', 'corners', 'Community Volunteer Day'],
       ['cultural-heritage-celebration', 1, 'kolam', 'medallion', 'rules', 'Heritage|Celebration', 'garland', 'Cultural Heritage Day'],
       ['community-awareness-event', 6, 'hairline', 'stack', 'rules', 'Awareness|Community', 'vines', 'Community Awareness Drive'],
-      ['community-appreciation-day', 7, 'band', 'stack', 'caps', 'Appreciation|Day', 'luxury', 'Community Appreciation Day']
+      ['community-appreciation-day', 7, 'band', 'stack', 'caps', 'Appreciation|Day', 'luxury', 'Community Appreciation Day'],
+      ['blood-donation-camp', 4, 'double', 'medallion', 'diamond', 'Donate Blood|Save Lives', 'wreath', 'Blood Donation Camp'],
+      ['free-health-camp', 2, 'band', 'medallion', 'diamond', 'Health Camp|Community', 'corners', 'Free Health Camp'],
+      ['residents-association-meet', 2, 'hairline', 'medallion', 'caps', 'Residents Meet|Community', 'wreath', 'Residents Association Meet']
     ]
     /* EVENT_ROWS END */
   };
@@ -769,7 +796,7 @@
     OCCASION_ROWS[cat].forEach(function (r) {
       var dir = 'images/' + cat + '/' + r[0] + '/';
       ENGAGEMENT_DESIGNS[r[0]] = { family: cat, layout: 'engagement', frame: r[2], date: r[3], heading: r[4], font: r[1], names: 'solo', venue: 'split', events: 'cards',
-        lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.jpg', title: r[5], mainEvent: null, sampleYears: typeof r[7] === 'number' ? r[7] : null, sampleTitle: typeof r[7] === 'string' ? r[7] : null };
+        lineArt: 'rose', decor: dir, decorStyle: r[6], venueDefault: dir + 'venue.webp', title: r[5], mainEvent: null, sampleYears: typeof r[7] === 'number' ? r[7] : null, sampleTitle: typeof r[7] === 'string' ? r[7] : null };
     });
   });
   /* Backdrop cards (the generated-backgrounds look): a painted FLUX.2 Klein 4B
@@ -846,16 +873,221 @@
     ["picnic-day-community", "community-events", 2, "stack", "diamond", "Picnic Day|Community", "Community Picnic Day"]
     /* BACKDROP_ROWS END */
   ];
+  /* Wedding cards dressed with their own Motion Invite art (images/wedding-art/
+     <slug>/, made by scripts/build-wedding-art.py from images/motion/<slug>/):
+     the default venue photo, corner bouquets and a scenic foot. */
+  var WEDDING_ART = {};
+  /* Birthday, Baby Shower and Naming Ceremony cards whose host page has its wedding-art look (images/wedding-art/<slug>/);
+     a card is added once its Motion art is generated and build-wedding-art.py has run. */
+  /* Each category's own editor fields (mirror of create.js FIELDS_BY_CATEGORY; see ownData). */
+  var OWN_FIELDS_ALL = ['hostName', 'groomName', 'groomParents', 'brideName', 'brideParents', 'personName', 'babyName', 'babyRelation',
+    'parentsName', 'organization', 'venue', 'address', 'mapsUrl', 'time', 'years', 'classCourse', 'department', 'role', 'yearsOfService', 'eventKind', 'theme'];
+  var OWN_FIELDS = {
+    'college-events': ['organization', 'department', 'classCourse', 'eventKind', 'time', 'venue', 'address', 'mapsUrl'],
+    wedding: ['groomName', 'groomParents', 'brideName', 'brideParents', 'time', 'venue', 'address', 'mapsUrl'],
+    festival: ['hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    birthday: ['personName', 'years', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    reception: ['groomName', 'groomParents', 'brideName', 'brideParents', 'time', 'venue', 'address', 'mapsUrl'],
+    engagement: ['groomName', 'groomParents', 'brideName', 'brideParents', 'time', 'venue', 'address', 'mapsUrl'],
+    anniversary: ['personName', 'years', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    party: ['personName', 'theme', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    farewell: ['personName', 'role', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    'baby-shower': ['personName', 'babyName', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    'naming-ceremony': ['babyName', 'babyRelation', 'parentsName', 'time', 'venue', 'address', 'mapsUrl'],
+    'house-warming': ['personName', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    graduation: ['personName', 'organization', 'classCourse', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    corporate: ['organization', 'department', 'eventKind', 'time', 'venue', 'address', 'mapsUrl'],
+    'school-events': ['organization', 'classCourse', 'eventKind', 'time', 'venue', 'address', 'mapsUrl'],
+    retirement: ['personName', 'role', 'yearsOfService', 'hostName', 'time', 'venue', 'address', 'mapsUrl'],
+    'community-events': ['organization', 'eventKind', 'time', 'venue', 'address', 'mapsUrl'],
+    wishes: ['personName', 'hostName']
+  };
+  /* Every category (2026-12-23: the user asked for the rest one by one without stopping). */
+  var OWN_FIELDS_ON = { 'college-events': 1, wedding: 1, festival: 1, birthday: 1, reception: 1, engagement: 1, anniversary: 1, party: 1,
+    farewell: 1, 'baby-shower': 1, 'naming-ceremony': 1, 'house-warming': 1, graduation: 1, corporate: 1, 'school-events': 1,
+    retirement: 1, 'community-events': 1, wishes: 1 };
+  /* College template names as on the gallery tile (js/templates.js); the Motion page has no template list.
+     The default title "College Event" becomes this name (user 2026-12-22: "College Club Event", not "Clubs Open House"). */
+  var COLLEGE_NAMES = {
+    'college-fest': 'College Fest', 'culturals-night': 'Culturals Night', 'tech-symposium': 'Tech Symposium', 'freshers-party': 'Freshers Party',
+    'college-annual-day': 'College Annual Day', 'grand-college-fest': 'Grand College Fest', 'freshers-welcome': 'Freshers Welcome', 'college-farewell-party': 'College Farewell Party',
+    'graduation-ceremony': 'Graduation Ceremony', 'convocation-ceremony': 'Convocation Ceremony', 'orientation-day': 'Orientation Day', 'freshers-orientation': 'Freshers Orientation',
+    'alumni-meet': 'Alumni Meet', 'alumni-reunion': 'Alumni Reunion', 'cultural-fest': 'Cultural Fest', 'college-sports-day': 'College Sports Day',
+    'inter-college-sports-meet': 'Inter College Sports Meet', 'college-tech-fest': 'College Tech Fest', 'hackathon': 'Hackathon', 'science-exhibition': 'Science Exhibition',
+    'college-art-exhibition': 'College Art Exhibition', 'music-festival': 'Music Festival', 'college-dance-night': 'College Dance Night', 'talent-show': 'Talent Show',
+    'college-debate-competition': 'College Debate Competition', 'quiz-competition': 'Quiz Competition', 'seminar': 'Seminar', 'guest-lecture': 'Guest Lecture',
+    'workshop': 'Workshop', 'career-fair': 'Career Fair', 'placement-drive': 'Placement Drive', 'college-awards-night': 'College Awards Night',
+    'student-achievement-ceremony': 'Student Achievement Ceremony', 'college-foundation-day': 'College Foundation Day', 'college-club-event': 'College Club Event', 'college-graduation-party': 'College Graduation Party',
+    'neon-fest-college': 'Campus Fest', 'watercolor-campus-college': 'Alumni Homecoming', 'circuit-tech-college': 'Tech Fest',   // event names, not style names (user 2026-12-23)
+    'college-fashion-show': 'College Fashion Show', 'ethnic-day': 'Ethnic Day', 'startup-pitch-day': 'Startup Pitch Day'
+  };
+  var BIRTHDAY_HOST_ART = {};
+  [
+    'kids-birthday', 'princess-birthday', 'space-birthday', 'first-birthday', 'neon-nights', 'teddy-bear-birthday',
+    'dinosaur-adventure', 'jungle-party', 'rainbow-birthday', 'little-explorer', 'under-the-sea-birthday', 'cute-animal-party',
+    'toyland-celebration', 'fairy-tale-birthday', 'magical-unicorn', 'superhero-birthday', 'pirate-adventure', 'farmyard-birthday',
+    'safari-birthday', 'little-artist', 'birthday-vibes', 'purple-party', 'neon-party', 'music-night',
+    'disco-dreams', 'starry-birthday', 'social-celebration', 'trendy-birthday', 'retro-party', 'street-style-birthday',
+    'floral-elegance', 'rose-garden', 'butterfly-birthday', 'blush-celebration', 'pink-champagne', 'lavender-dreams',
+    'pearl-birthday', 'elegant-bloom', 'luxury-rose-gold', 'garden-soiree', 'classic-gentleman', 'black-and-gold-birthday',
+    'royal-navy-birthday', 'midnight-gentleman', 'adventure-birthday', 'sports-birthday', 'racing-birthday', 'vintage-gentleman',
+    'modern-masculine', 'golden-birthday', 'silver-celebration', 'champagne-glow', 'minimal-birthday', 'modern-luxury',
+    'black-velvet', 'emerald-elegance', 'sunset-celebration', 'tropical-birthday', 'rustic-birthday', 'boho-birthday',
+    'botanical-birthday', 'celestial-birthday', 'midnight-stars', 'grand-birthday', 'sweet-16', '18th-birthday',
+    '21st-birthday', '25th-birthday', '30th-birthday', '40th-birthday', '50th-birthday', '60th-birthday',
+    '70th-birthday', '80th-birthday', 'watercolor-balloons-birthday', 'golden-sparkle-birthday', 'floral-garden-birthday', 'space-adventure-birthday',
+    'baby-dreams', 'little-prince', 'little-princess', 'cloud-nine', 'little-miracle', 'bundle-of-joy',
+    'twinkle-twinkle-little-one', 'welcome-baby', 'tiny-toes-big-dreams', 'our-little-sunshine', 'baby-bliss', 'once-upon-a-baby',
+    'little-star', 'sweetest-arrival', 'hello-little-one', 'teddys-welcome', 'elephant-parade', 'little-lamb',
+    'bumble-baby', 'butterfly-kisses', 'garden-of-wishes', 'rainbow-blessing', 'pink-petals', 'blue-dream',
+    'royal-heir', 'luxe-gold', 'boho-bloom', 'minimal-moon', 'twin-blessing', 'naming-ceremony',
+    'blessed-beginning', 'cradle-song', 'first-name', 'a-name-filled-with-love', 'our-little-blessing', 'a-beautiful-beginning',
+    'welcome-to-our-family', 'a-name-to-cherish', 'little-one-big-blessings', 'the-naming-celebration', 'blessed-with-a-beautiful-name', 'a-new-chapter-begins',
+    'our-precious-little-star', 'sacred-naming-day', 'moonlit-blessing', 'cherished-beginning', 'a-grand-arrival', 'tiny-blessings',
+    'the-name-day', 'first-words-of-welcome', 'blessings-of-home', 'aurora-naming', 'golden-name', 'paisley-blessing',
+    'little-crown', 'heirloom-naming', 'a-quiet-blessing', 'starlight-naming', 'watercolor-clouds-shower', 'blush-blooms-shower',
+    'teddy-garden-shower', 'godh-bharai-blessings', 'watercolor-cradle-naming', 'golden-lotus-naming', 'mint-leaves-naming', 'starry-moon-naming',
+    'festival-celebration', 'diwali-lights', 'pongal-harvest', 'christmas-joy', 'eid-mubarak', 'navratri-nights',
+    'new-year-sparkle', 'onam-harvest', 'holi-colours', 'diya-rangoli', 'deepavali-mandala', 'marigold-diyas',
+    'diya-lanterns', 'golden-lamps', 'halo-lamps', 'lamp-border', 'diyas-below', 'holi-rang',
+    'gulal-splash', 'holi-hearts', 'garba-nights', 'navratri-peacock', 'navratri-mandala', 'vijayadashami',
+    'dussehra-crown', 'ganpati-bappa', 'ganesh-aarti', 'krishna-janmashtami', 'raksha-bandhan', 'rakhi-festoon',
+    'karwa-chauth', 'maha-shivratri', 'shivratri-trishul', 'ram-navami', 'ram-navami-mandala', 'durga-puja',
+    'durga-puja-mandala', 'lakshmi-puja', 'saraswati-puja', 'basant-panchami', 'onam-pookalam', 'onam-sadhya',
+    'onam-waves', 'thai-pongal', 'pongal-sun', 'baisakhi', 'lohri-bonfire', 'makar-sankranti',
+    'kite-sky', 'ugadi', 'gudi-padwa', 'vishu', 'bihu-dance', 'chhath-puja',
+    'akshaya-tritiya', 'teej-festival', 'mahavir-jayanti', 'buddha-purnima', 'rath-yatra', 'hornbill-festival',
+    'eid-crescent', 'eid-lantern', 'eid-al-adha', 'ramadan-kareem', 'ramadan-lantern', 'star-of-bethlehem',
+    'christmas-pine', 'christmas-bells', 'candy-cane-christmas', 'easter-joy', 'easter-flowers', 'good-friday',
+    'hanukkah-menorah', 'hanukkah-night', 'passover-seder', 'rosh-hashanah', 'yom-kippur', 'vesak-day',
+    'lunar-new-year', 'spring-festival', 'nowruz', 'nowruz-bloom', 'orthodox-christmas', 'orthodox-easter',
+    'purim', 'new-year-clock', 'valentine-love', 'valentine-roses', 'st-patricks-day', 'halloween-pumpkin',
+    'halloween-party', 'thanksgiving-feast', 'thanksgiving-harvest', 'carnival-rio', 'mardi-gras', 'oktoberfest',
+    'cinco-de-mayo', 'bastille-day', 'australia-day', 'canada-day', 'independence-day', 'boxing-day',
+    'mothers-day', 'fathers-day', 'grandparents-day', 'womens-day', 'earth-day', 'environment-day',
+    'friendship-day', 'world-music-day', 'childrens-day', 'babys-first-festival', 'babys-first-diwali', 'babys-first-christmas',
+    'babys-first-eid', 'babys-first-holi', 'family-celebration', 'family-reunion', 'kids-festival', 'school-celebration',
+    'community-celebration', 'cultural-day', 'food-festival', 'summer-festival', 'kids-carnival', 'christmas-eve',
+    'watercolor-diya-festival', 'watercolor-christmas', 'golden-eid-arch', 'new-beginnings', 'golden-threshold', 'modern-nest',
+    'floral-anniversary', 'silver-jubilee', 'golden-jubilee', 'forever-yours', 'open-doors', 'keys-to-happiness',
+    'our-new-nest', 'botanical-welcome', 'shubh-griha-pravesh', 'new-home-new-blessings', 'vastu-harmony', 'fresh-beginning',
+    'rustic-farmhouse', 'city-nest', 'villa-dreams', 'garden-housewarming', 'blooms-and-bricks', 'boho-home',
+    'nordic-nest', 'mediterranean-home', 'tropical-hideaway', 'royal-residence', 'gold-and-ivory', 'champagne-housewarming',
+    'watercolor-home', 'our-family-home', 'home-and-heart', 'new-home-party', 'home-blessing', 'a-place-to-call-home',
+    'anniversary-laurel', 'vow-renewal', 'ruby-anniversary', 'pearl-anniversary', 'diamond-anniversary', 'emerald-anniversary',
+    'sapphire-anniversary', 'rose-anniversary', 'golden-love', 'eternal-love', 'forever-together', 'years-of-love',
+    'love-through-the-years', 'still-in-love', 'our-forever', 'timeless-love', 'ever-after', 'together-forever',
+    'endless-romance', 'our-love-story', 'memories-and-love', 'romantic-anniversary', 'luxury-anniversary', 'garden-anniversary',
+    'candlelight-anniversary', 'evening-anniversary', 'dinner-anniversary', 'family-anniversary-celebration', 'classic-anniversary', 'modern-anniversary',
+    'minimal-anniversary', 'royal-anniversary', 'vintage-anniversary', 'heritage-anniversary', 'cultural-anniversary', 'celebration-of-love',
+    'watercolor-home-garden', 'golden-toran-griha', 'sage-door-housewarming', 'kolam-welcome-housewarming', 'watercolor-roses-anniversary', 'silver-moonlight-anniversary',
+    'golden-vines-anniversary', 'peony-love-anniversary', 'pearl-lace-anniversary', 'graduation-day', 'retirement-honour', 'honour-roll',
+    'cap-and-gown', 'bright-future', 'class-of-2026', 'proud-graduate', 'graduation-celebration', 'commencement-ceremony',
+    'the-next-chapter', 'finally-graduated', 'degree-and-dreams', 'future-is-bright', 'cap-and-gown-2026', 'graduation-party',
+    'senior-celebration', 'academic-achievement', 'journey-complete', 'new-beginnings-grad', 'cheers-to-the-graduate', 'diploma-day',
+    'graduation-gala', 'honors-and-achievement', 'class-valedictorian', 'college-graduation', 'high-school-graduation', 'university-graduation',
+    'graduation-brunch', 'graduation-open-house', 'walk-the-stage', 'golden-years', 'safe-harbour', 'with-gratitude',
+    'cheers-to-retirement', 'new-chapter-retirement', 'happy-retirement', 'retirement-celebration', 'farewell-to-work', 'golden-years-2026',
+    'time-to-relax', 'freedom-begins', 'retirement-party', 'the-next-adventure', 'years-of-memories', 'goodbye-and-good-luck',
+    'work-ends-life-begins', 'retirement-brunch', 'a-lifetime-of-achievement', 'watercolor-laurel-graduation', 'navy-gold-convocation', 'confetti-grad-party',
+    'maroon-scroll-graduation', 'watercolor-sunset-retirement', 'golden-laurel-retirement', 'garden-bloom-retirement', 'coastal-breeze-retirement', 'vintage-clock-retirement',
+    'corporate-event', 'product-launch', 'annual-summit', 'team-offsite', 'corporate-gala', 'business-conference',
+    'annual-general-meeting', 'company-anniversary', 'corporate-dinner', 'executive-dinner', 'business-networking', 'leadership-summit',
+    'industry-summit', 'corporate-awards-night', 'employee-appreciation', 'team-celebration', 'office-opening', 'new-branch-opening',
+    'grand-opening', 'business-workshop', 'professional-seminar', 'corporate-retreat', 'company-family-day', 'client-appreciation',
+    'partner-meet', 'investor-meet', 'press-conference', 'business-breakfast', 'corporate-cocktail-evening', 'year-end-celebration',
+    'farewell-evening', 'school-annual-day', 'school-sports-day', 'school-cultural-day', 'school-annual-function', 'school-graduation-ceremony',
+    'school-farewell', 'school-foundation-day', 'school-founders-day', 'school-open-house', 'parent-teacher-meeting', 'school-science-exhibition',
+    'school-art-exhibition', 'school-talent-show', 'school-music-concert', 'school-dance-performance', 'school-prize-distribution', 'school-awards-ceremony',
+    'school-independence-day', 'school-republic-day', 'school-teachers-day', 'school-childrens-day', 'school-orientation-day', 'school-welcome-ceremony',
+    'school-graduation-party', 'until-we-meet', 'new-chapter', 'send-off', 'until-we-meet-again', 'goodbye-with-love',
+    'a-fond-farewell', 'see-you-on-the-other-side', 'new-journey-begins', 'farewell-and-best-wishes', 'cheers-to-new-beginnings', 'until-our-paths-cross-again',
+    'goodbye-dear-friend', 'memories-we-keep', 'one-chapter-ends', 'a-beautiful-goodbye', 'wishing-you-the-best', 'goodbye-for-now',
+    'new-adventures-await', 'friends-forever', 'bon-voyage', 'safe-travels', 'goodbye-teacher', 'farewell-classmates',
+    'graduation-goodbye', 'farewell-seniors', 'goodbye-colleague', 'thank-you-for-everything', 'farewell-to-a-wonderful-leader', 'farewell-dear-family',
+    'memories-forever', 'a-toast-to-your-next-adventure', 'watercolor-paper-planes', 'starry-road-farewell', 'blossom-goodbye-farewell', 'golden-toast-farewell',
+    'watercolor-skyline-corporate', 'navy-gold-gala-corporate', 'emerald-geometric-corporate', 'watercolor-crayons-school', 'chalkboard-school-event', 'sports-pennant-school',
+    'college-fest', 'house-party', 'community-gathering', 'neighborhood-celebration', 'community-festival', 'local-cultural-festival',
+    'community-picnic', 'neighborhood-bbq', 'community-fair', 'charity-fundraiser', 'charity-walk', 'community-clean-up',
+    'tree-planting-day', 'local-food-festival', 'community-sports-day', 'family-community-day', 'senior-community-gathering', 'community-volunteer-day',
+    'cultural-heritage-celebration', 'community-awareness-event', 'community-appreciation-day', 'culturals-night', 'tech-symposium', 'freshers-party',
+    'college-annual-day', 'grand-college-fest', 'freshers-welcome', 'college-farewell-party', 'graduation-ceremony', 'convocation-ceremony',
+    'orientation-day', 'freshers-orientation', 'alumni-meet', 'alumni-reunion', 'cultural-fest', 'college-sports-day',
+    'inter-college-sports-meet', 'college-tech-fest', 'hackathon', 'science-exhibition', 'college-art-exhibition', 'music-festival',
+    'college-dance-night', 'talent-show', 'college-debate-competition', 'quiz-competition', 'seminar', 'guest-lecture',
+    'workshop', 'career-fair', 'placement-drive', 'college-awards-night', 'student-achievement-ceremony', 'college-foundation-day',
+    'college-club-event', 'college-graduation-party', 'rooftop-night', 'dinner-party', 'pool-party', 'birthday-party',
+    'surprise-party', 'cocktail-party', 'garden-fete', 'beach-party', 'family-party', 'friends-party',
+    'dance-party', 'music-party', 'karaoke-party', 'game-night', 'movie-night', 'pajama-party',
+    'bbq-party', 'picnic-party', 'brunch-party', 'tea-party', 'lunch-party', 'dinner-celebration',
+    'anniversary-party', 'engagement-party', 'graduation-bash', 'welcome-party', 'farewell-party', 'welcome-home-party',
+    'holiday-party', 'christmas-party', 'new-year-party', 'halloween-bash', 'masquerade-party', 'disco-party',
+    'retro-bash', 'neon-bash', 'elegant-black-tie-party', 'luxury-celebration', 'kids-party', 'teen-party',
+    'celebration-party', 'neon-fest-college', 'watercolor-campus-college', 'circuit-tech-college', 'watercolor-confetti-party', 'disco-night-party',
+    'tropical-fiesta-party', 'watercolor-neighbourhood', 'green-earth-community', 'marigold-cultural-community', 'charity-hearts-community', 'picnic-day-community',
+    'bhai-dooj', 'daughters-day', 'sisters-day', 'brothers-day', 'doctors-day', 'guru-purnima',
+    'gone-fishing', 'garden-days-ahead', 'retirement-tribute', 'blood-donation-camp', 'free-health-camp', 'residents-association-meet',
+    'school-book-fair', 'school-yoga-day', 'school-investiture-ceremony', 'kindergarten-graduation', 'masters-graduation', 'doctoral-graduation',
+    'town-hall-meeting', 'sales-kick-off', 'office-festive-celebration', 'moving-abroad', 'farewell-neighbours', 'happy-trails',
+    'college-fashion-show', 'ethnic-day', 'startup-pitch-day'
+  ].forEach(function (s) { BIRTHDAY_HOST_ART[s] = 1; });
+  [
+    'kerala-mangalyam', 'kalasam-blessing', 'gopuram-vows', 'talambralu-pearls',
+    'kasavu-gold-border', 'mysore-madhuve', 'punjabi-phulkari', 'bengali-alpona',
+    'shankha-pola', 'gujarati-toran', 'bandhani-bloom', 'marathi-paithani',
+    'mundavalya-pearls', 'rajasthani-jharokha', 'haveli-jaali', 'assamese-biya',
+    'gamosa-weave', 'odia-bahaghara', 'pattachitra-vows', 'sindhi-ajrak',
+    'goan-azulejo', 'konkan-coast', 'kashmiri-chinar', 'nepali-bihe',
+    'mithila-vivah', 'lucknawi-chikankari', 'luxury-editorial', 'kanchipuram-silk',
+    'tanjore-grandeur', 'chettinad-heritage', 'andhra-kalamkari', 'telangana-bathukamma',
+    'coorg-kodava', 'kutch-mirrorwork', 'banarasi-royale', 'awadhi-nawab',
+    'kashmir-garden', 'royal-shehnai', 'jewel-of-jaipur', 'udaipur-romance',
+    'traditional-wedding', 'royal-wedding', 'golden-celebration', 'sangeet-night',
+    'mehendi-morning', 'haldi-sunshine', 'mehendi-ceremony', 'haldi-ceremony',
+    'sangeet-evening', 'hindu-vivah', 'anand-karaj', 'nikah-ceremony',
+    'christian-wedding', 'jain-vivah', 'buddhist-union', 'parsi-lagan',
+    'interfaith-union', 'civil-ceremony', 'japanese-mizuhiki', 'korean-dancheong',
+    'chinese-double-joy', 'filipino-sampaguita', 'thai-lai-kranok', 'indonesian-batik',
+    'vietnamese-lotus', 'pakistani-truck-art', 'bangladeshi-jamdani', 'sri-lankan-poruwa',
+    'italian-rinascimento', 'french-fleur-de-lis', 'greek-meander', 'spanish-mudejar',
+    'british-regency', 'nigerian-adire', 'ghanaian-kente', 'moroccan-zellige',
+    'mexican-papel-picado', 'brazilian-tropical', 'caribbean-hibiscus', 'persian-boteh',
+    'ethiopian-habesha', 'baraat-procession', 'jaimala-exchange', 'saat-phere',
+    'nikah-nama', 'anand-karaj-ardas', 'wedding-day-mandap', 'vidaai-farewell',
+    'bride-and-groom', 'bride-and-bride', 'groom-and-groom', 'the-two-of-us',
+    'our-sons-wedding', 'our-daughters-wedding', 'my-brothers-wedding', 'my-sisters-wedding',
+    'a-friends-wedding', 'a-family-wedding', 'cinematic-love-story', 'royal-durbar',
+    'luxe-noir', 'velvet-rouge', 'gilded-branch', 'palace-colonnade',
+    'deco-gatsby', 'maharaja-palace', 'regal-maroon', 'imperial-gold',
+    'champagne-palace', 'royal-garden-court', 'pearl-and-champagne', 'midnight-elegance',
+    'black-tie-romance', 'elegant-floral', 'romance-in-blush', 'peony-bloom-card',
+    'botanical-press', 'garden-party', 'rosewater-romance', 'lotus-garden',
+    'wildflower-vows', 'watercolor-romance', 'pastel-garden', 'cherry-blossom-love',
+    'coastal-vows', 'mountain-vows', 'destination-voyage', 'moonlit-florals',
+    'beachside-bliss', 'goa-sunset-vows', 'tropical-paradise', 'desert-romance',
+    'lakefront-love', 'european-escape', 'minimal-wedding', 'modern-love',
+    'editorial-ivory', 'quiet-minimal', 'contemporary-arch', 'vintage-letterpress',
+    'gen-z-bold', 'digital-wedding', 'story-card', 'modern-romance',
+    'type-only', 'monogram-seal', 'editorial-grid', 'modern-monogram',
+    'saffron-sunrise-wedding', 'ivory-pearl-wedding'
+  ].forEach(function (s) { WEDDING_ART[s] = 1; });
+  /* Backdrop weddings whose host page uses their Motion art (build-wedding-art.py); the card keeps its backdrop. */
+  var BACKDROP_HOST_ART = { 'champagne-watercolor-reception': 1, 'noir-gold-reception': 1, 'teal-garden-reception': 1, 'watercolor-balloons-birthday': 1, 'golden-sparkle-birthday': 1, 'floral-garden-birthday': 1, 'space-adventure-birthday': 1, 'watercolor-clouds-shower': 1, 'blush-blooms-shower': 1, 'teddy-garden-shower': 1, 'godh-bharai-blessings': 1, 'watercolor-cradle-naming': 1, 'golden-lotus-naming': 1, 'mint-leaves-naming': 1, 'starry-moon-naming': 1, 'watercolor-diya-festival': 1, 'watercolor-christmas': 1, 'golden-eid-arch': 1, 'watercolor-promise-engagement': 1, 'emerald-gold-engagement': 1, 'lavender-mist-engagement': 1, 'marigold-roka': 1, 'starlit-velvet-engagement': 1, 'watercolor-blush-wedding': 1, 'midnight-gold-wedding': 1, 'jasmine-temple-wedding': 1 };
   var BACKDROP_WEDDING = {};
   BACKDROP_ROWS.forEach(function (r) {
     var dir = 'images/backdrops/' + r[0] + '/', cat = r[1], x = r[6];
     if (cat === 'wedding') { BACKDROP_WEDDING[r[0]] = dir; return; }
     ENGAGEMENT_DESIGNS[r[0]] = { family: cat, layout: 'engagement', frame: 'hairline', date: r[3], heading: r[4], font: r[2],
       names: cat === 'engagement' || cat === 'reception' ? 'row' : 'solo', venue: 'split', events: 'cards',
-      lineArt: 'rose', decor: dir, decorStyle: 'backdrop', venueDefault: dir + 'venue.jpg', title: r[5] || null,
+      lineArt: 'rose', decor: dir, decorStyle: 'backdrop', venueDefault: dir + 'venue.webp', title: r[5] || null,
       mainEvent: cat === 'engagement' && typeof x === 'string' ? x : null,
       sampleAge: cat === 'birthday' && x ? x[0] : null, audience: cat === 'birthday' && x ? x[1] : null,
       sampleYears: typeof x === 'number' ? x : null, sampleTitle: cat !== 'engagement' && typeof x === 'string' ? x : null };
+  });
+  /* Engine weddings re-dressed as painted backdrop cards (2026-12-13, user: "look like Blush Watercolour
+     Wedding"); layers from scripts/backdrop-briefs.js. They keep their own catalogue rows and engine spec. */
+  ['saffron-sunrise-wedding', 'ivory-pearl-wedding'].forEach(function (s) {
+    BACKDROP_WEDDING[s] = 'images/backdrops/' + s + '/'; BACKDROP_HOST_ART[s] = 1;
   });
   /* Engagement wording and ceremony names (the editor's defaults are the wedding ones). */
   var WEDDING_SUBTITLE = 'We joyfully invite you to celebrate the wedding of';
@@ -888,14 +1120,18 @@
       fallbackName: 'Our Colleague', message: 'Thank you for the memories', details: ['role'], closing: ['Until we meet again', 'Come and share one more evening of memories.'] },
     corporate: { subtitle: 'We are pleased to invite you to', saveDate: 'Save the date', title: 'You’re Invited|Corporate Event', events: {}, nameFrom: 'title',
       fallbackName: 'Our Event', message: 'About the event', details: ['organization', 'eventKind', 'department'], closing: ['We look forward to welcoming you', 'Kindly confirm your attendance.'] },
-    festival: { subtitle: 'Please join us to celebrate', saveDate: 'Save the date', title: 'Festive|Celebration', events: {}, nameFrom: 'title',
+    festival: { subtitle: 'Please join us for', saveDate: 'Save the date', title: 'Festive|Celebration', events: {}, nameFrom: 'title',
       fallbackName: 'The Festival', message: 'Festive wishes', details: [], closing: ['Wishing you joy and light', 'Celebrate with us and make it brighter.'] },
+    /* Wishes (user 2026-12-21): a greeting from one person to another, not a gathering:
+       no date box, countdown, venue or programme (occasionBody). */
+    wishes: { subtitle: 'Wishing you a very', saveDate: '', title: 'Warm Wishes|With Love', events: {}, nameFrom: 'title',
+      fallbackName: 'Warm Wishes', message: 'From my heart', details: [], closing: ['With all my love', 'Wishing you joy today and always.'] },
     'school-events': { subtitle: 'We cordially invite you to', saveDate: 'Save the date', title: 'You’re Invited|School Event', events: {}, nameFrom: 'title',
       fallbackName: 'Our School Event', message: 'About the event', details: ['organization', 'eventKind', 'classCourse'], closing: ['Your presence will inspire our students', 'We look forward to seeing you.'] },
     'college-events': { subtitle: 'We cordially invite you to', saveDate: 'Save the date', title: 'You’re Invited|College Event', events: {}, nameFrom: 'title',
-      fallbackName: 'Campus Event', message: 'About the event', details: ['organization', 'eventKind', 'department'], closing: ['Be there, be part of it', 'See you on campus.'] },
+      fallbackName: 'Campus Event', message: 'About the event', details: ['organization', 'eventKind', 'department', 'classCourse'], closing: ['Be there, be part of it', 'See you on campus.'] },
     party: { subtitle: 'Please join us for', saveDate: 'Save the date', title: 'Let’s Party|Celebration', events: {}, nameFrom: 'title',
-      fallbackName: 'The Party', message: 'Join the fun', details: ['theme'], honoree: 'personName', closing: ['The more, the merrier', 'We can’t wait to celebrate with you.'] },
+      fallbackName: 'The Party', message: 'Join the fun', details: ['theme'], honoree: 'personName', closing: ['The more, the merrier', 'Come ready for good times and great fun.'] },
     'community-events': { subtitle: 'We warmly invite you to', saveDate: 'Save the date', title: 'Gathering|Community', events: {}, nameFrom: 'title',
       fallbackName: 'Community Gathering', message: 'About the event', details: ['organization', 'eventKind'], closing: ['Together we make it special', 'Everyone is welcome, bring a neighbour.'] }
   };
@@ -925,10 +1161,19 @@
   ];
   /* Where a template's keywords point to the wrong flora. */
   var LINEART_OVERRIDE = {
-    'udaipur-romance': 'baroque', 'imperial-gold': 'baroque', 'champagne-palace': 'baroque',
+    // udaipur-romance, imperial-gold, champagne-palace were 'baroque': now lotus with the Royal & Palace row (PALACE below).
     'mundavalya-pearls': 'marigold', 'lucknawi-chikankari': 'arabesque', 'desert-romance': 'arabesque',
-    'lotus-garden': 'lotus', 'peony-bloom-card': 'rose', 'moonlit-florals': 'rose'
+    'lotus-garden': 'lotus', 'peony-bloom-card': 'rose', 'moonlit-florals': 'rose',
+    'royal-wedding': 'lotus' // user 2026-12-18: rose-gold lotus line art, as their reference image
   };
+  /* The Royal & Palace row (js/template-groups.js): all 15 cards share Royal Wedding's design
+     (user 2026-12-18) — lotus line-art corners and side vines with the border line behind them,
+     the crest up on the top line, a laurel "&" medallion — each in its own colours and crest.
+     Card class wd-palace (css/style.css), host class site-host--palace (js/export.js). */
+  var PALACE = {};
+  'royal-durbar jewel-of-jaipur udaipur-romance royal-wedding maharaja-palace imperial-gold regal-maroon palace-colonnade champagne-palace royal-garden-court royal-shehnai banarasi-royale awadhi-nawab golden-celebration pearl-and-champagne'
+    .split(' ').forEach(function (s) { PALACE[s] = true; LINEART_OVERRIDE[s] = 'lotus'; });
+  function isPalace(slug) { return !!PALACE[slug]; }
   function lineArtStyle(key, slug) {
     if (LINEART_OVERRIDE[slug]) return LINEART_OVERRIDE[slug];
     for (var i = 0; i < LINEART_STYLES.length; i++) if (LINEART_STYLES[i][1].test(key)) return LINEART_STYLES[i][0];
@@ -946,7 +1191,7 @@
   function buildSpecs() {
     SPECS = {};
     var used = {};
-    var list = (IH.data && IH.data.templates) || [];
+    var list = (IH.data && (IH.data.allTemplates || IH.data.templates)) || [];   // retired cards keep their place so no design shifts
     list.forEach(function (t) {
       if (SKIP[t.slug] || SPECS[t.slug]) return;
       var eng = OCCASIONS[t.category] && ENGAGEMENT_DESIGNS[t.slug];
@@ -955,6 +1200,11 @@
         Object.keys(eng).forEach(function (k) { spec[k] = eng[k]; });
         sig = [spec.layout, spec.frame, spec.date, spec.heading, spec.font, spec.names, spec.venue, spec.events].join('|') + '|engagement';
         used[sig] = t.slug; spec.slug = t.slug; spec.signature = sig; spec.occasion = t.category; SPECS[t.slug] = spec;
+        // Engagement and Reception host pages take the wedding-art look (bouquets, zari sides,
+        // one scene behind the sections) from the card's own Motion art; the card itself is unchanged.
+        if ((t.category === 'engagement' || t.category === 'reception' || (/^(birthday|baby-shower|naming-ceremony|festival|wishes|house-warming|anniversary|graduation|retirement|farewell|corporate|school-events|college-events|party|community-events)$/.test(t.category) && BIRTHDAY_HOST_ART[t.slug])) &&
+          /* backdrop cards only once their host art is built (BACKDROP_HOST_ART; Housewarming/Anniversary via the birthday list) */
+          (spec.decorStyle !== 'backdrop' || BACKDROP_HOST_ART[t.slug] || (/^(house-warming|anniversary|graduation|retirement|farewell|corporate|school-events|college-events|party|community-events)$/.test(t.category) && BIRTHDAY_HOST_ART[t.slug]))) spec.hostArt = 'images/wedding-art/' + t.slug + '/';
         return;
       }
       if (t.category !== 'wedding') return;
@@ -965,7 +1215,9 @@
       if (ref !== undefined) {
         spec = { family: fam.name, layout: 'royal', frame: 'vine', date: 'pill', heading: 'rules', font: ref, names: 'row', venue: 'split', events: 'cards' };
         sig = [spec.layout, spec.frame, spec.date, spec.heading, spec.font, spec.names, spec.venue, spec.events].join('|');
-        used[sig] = t.slug; spec.slug = t.slug; spec.signature = sig; spec.lineArt = lineArtStyle(key, t.slug); SPECS[t.slug] = spec;
+        used[sig] = t.slug; spec.slug = t.slug; spec.signature = sig; spec.lineArt = lineArtStyle(key, t.slug);
+        if (WEDDING_ART[t.slug]) { spec.art = 'images/wedding-art/' + t.slug + '/'; spec.venueDefault = spec.art + 'venue.webp'; }
+        SPECS[t.slug] = spec;
         return;
       }
       for (var i = 0; i < 400; i++) {
@@ -992,7 +1244,12 @@
       spec.lineArt = lineArtStyle(key, t.slug);
       if (BACKDROP_WEDDING[t.slug]) {
         spec.decor = BACKDROP_WEDDING[t.slug]; spec.decorStyle = 'backdrop'; spec.frame = 'hairline';
-        spec.venueDefault = spec.decor + 'venue.jpg';
+        spec.venueDefault = spec.decor + 'venue.webp';
+        /* Backdrop weddings whose HOST page takes the wedding-art look from their Motion art (card unchanged). */
+        if (BACKDROP_HOST_ART[t.slug] || (/^(house-warming|anniversary|graduation|retirement|farewell|corporate|school-events|college-events|party|community-events)$/.test(t.category) && BIRTHDAY_HOST_ART[t.slug])) /* + Housewarming/Anniversary backdrops once their art is built */ spec.hostArt = 'images/wedding-art/' + t.slug + '/';
+      } else if (WEDDING_ART[t.slug]) {
+        spec.art = 'images/wedding-art/' + t.slug + '/';
+        spec.venueDefault = spec.art + 'venue.webp';
       }
       SPECS[t.slug] = spec;
     });
@@ -1243,7 +1500,7 @@
 
   // Programme pictures: photo-real FLUX cut-outs (scripts/generate-event-icons.js),
   // one per EVENT_ICONS kind. `pre` is where images/ lives.
-  function eventIconSrc(kind, pre) { return (pre || '') + 'images/event-icons/' + (EVENT_ICONS[kind] ? kind : 'star') + '.png'; }
+  function eventIconSrc(kind, pre) { return (pre || '') + 'images/event-icons/' + (EVENT_ICONS[kind] ? kind : 'star') + '.webp'; }
   // `alt` is the event title, already escaped. Still aria-hidden: the title is printed beside it.
   function eventIcon(kind, pre, alt) {
     return '<img class="wd-event__icon wd-event__icon--photo" src="' + eventIconSrc(kind, pre) + '" alt="' + (alt || '') + '" aria-hidden="true" loading="lazy">';
@@ -1292,16 +1549,23 @@
       // Engagement cards: FLUX photo florals and a ring-box crest instead of gold line art.
       var ink0 = palette((data && data.colors) || (tpl && tpl.colors) || {}).dark ? 'dark' : 'light';
       return { ink: 'photo', photo: true, style: spec.decorStyle || 'corners',
-        piece: function (name) { return pre + spec.decor + name + '.png'; }, crest: pre + spec.decor + 'crest.png', bd: pre + spec.decor + 'paper.jpg',
+        piece: function (name) { return pre + spec.decor + name + '.webp'; }, crest: pre + spec.decor + 'crest.webp', bd: pre + spec.decor + 'paper.webp',
         // Luxury cards: gold baroque filigree for the corners (FLUX line art).
-        gold: function (name) { return pre + 'images/wedding-lineart/baroque/' + name + '-' + ink0 + '.png'; } };
+        gold: function (name) { return pre + 'images/wedding-lineart/baroque/' + name + '-' + ink0 + '.webp'; } };
     }
     var base = pre + 'images/wedding-lineart/';
     return {
       ink: ink,
-      piece: function (name) { return base + spec.lineArt + '/' + name + '-' + ink + '.png'; },
-      crest: base + 'crests/' + spec.slug + '-' + ink + '.png'
+      piece: function (name) { return base + spec.lineArt + '/' + name + '-' + ink + '.webp'; },
+      crest: base + 'crests/' + spec.slug + '-' + ink + '.webp'
     };
+  }
+  /* Crest swaps for the card, host page and Motion Invite (scripts/build-motion-themes.js).
+     Royal Wedding: a lotus flower instead of the mandala (user 2026-12-18, host page too). */
+  var CARD_CREST = { 'royal-wedding': 'royal-wedding-lotus' };
+  function cardCrest(slug, la) {
+    if (!la) return '';
+    return CARD_CREST[slug] ? la.crest.replace(/crests\/[^\/]+$/, 'crests/' + CARD_CREST[slug] + '-' + la.ink + '.webp') : la.crest;
   }
   function lineArtImg(src, cls) {
     return '<img class="wd-la ' + cls + '" src="' + src + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">';
@@ -1368,7 +1632,7 @@
       : la && (spec.occasion === 'birthday' || (OCCASIONS[spec.occasion] && OCCASIONS[spec.occasion].closing))
       ? '<img class="wd-motif wd-motif--la" src="' + esc(la.crest) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">'
       : la
-      ? '<img class="wd-motif wd-motif--la" src="' + esc(la.crest) + '" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=\'' + esc(motifUrl(data, spec)) + '\'">'
+      ? '<img class="wd-motif wd-motif--la" src="' + esc(cardCrest(spec.slug, la)) + '" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=\'' + esc(motifUrl(data, spec)) + '\'">'
       : '<img class="wd-motif" src="' + esc(motifUrl(data, spec)) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">';
 
     /* Crest / side notes */
@@ -1415,14 +1679,14 @@
     var right = { name: data.brideName || 'Bride', parents: data.brideParents || 'Bride’s Parents', rel: 'Daughter of' };
     if (data.namesSwapped) { var sw = left; left = right; right = sw; }
     var person = function (p, side) {
-      // Engagement cards name the families in the blessings section, not as "Son of / Daughter of".
+      // Reception and Engagement name the parents like a wedding (user 2026-12-20: their cards showed fewer details than a wedding's).
       return '<div class="wd-person wd-person--' + side + '"><h2 class="invitation__person-name wd-name">' + esc(p.name) + '</h2>' +
-        (p.parents && !engaged ? '<p class="wd-parents"><span>' + p.rel + '</span>' + esc(p.parents) + '</p>' : '') + '</div>';
+        (p.parents && (!engaged || spec.occasion === 'reception' || spec.occasion === 'engagement' || data.eventType === 'engagement') ? '<p class="wd-parents"><span>' + p.rel + '</span>' + esc(p.parents) + '</p>' : '') + '</div>';
     };
     // Leaf sprigs either side of the "&" (line-art cards).
     // Backdrop cards have no sprig beside the "&" (their decoration is the painted layers).
     var sprigs = la && la.style !== 'backdrop' ? [lineArtImg(esc(la.piece('sprig')), 'wd-la-sprig wd-la-sprig--l'), lineArtImg(esc(la.piece('sprig')), 'wd-la-sprig wd-la-sprig--r')] : ['', ''];
-    var amp = spec.layout === 'royal'
+    var amp = spec.layout === 'royal' || PALACE[spec.slug]
       ? '<div class="wd-amp wd-amp--medallion' + (la ? ' wd-amp--la' : '') + '">' + sprigs[0] + '<span>&amp;</span>' + sprigs[1] + '</div>'
       : '<div class="wd-amp' + (la ? ' wd-amp--la' : '') + '">' + sprigs[0] + '<span>&amp;</span>' + sprigs[1] + '</div>';
     html.push('<div class="invitation__couple wd-couple wd-couple--' + spec.names + '">' + person(left, 'left') + amp + person(right, 'right') + '</div>');
@@ -1452,7 +1716,7 @@
     if (data.venue || data.address) {
       var mapsUrl = ctx.mapsUrl(data);
       var pre = (data && data.assetPrefix) || '';
-      var photo = data.venueImage || pre + (spec.venueDefault || 'images/templates/venue-default.jpg');
+      var photo = data.venueImage || pre + (spec.venueDefault || 'images/templates/venue-default.webp');
       html.push(headingHtml(spec, 'The celebration venue', 'map-pin', ctx));
       html.push('<div class="wd-venue wd-venue--' + spec.venue + '">' +
         '<figure class="wd-venue__photo"><img src="' + esc(photo) + '" alt="' + esc(data.venue || 'Venue') + '" loading="lazy" ' +
@@ -1508,7 +1772,13 @@
     return '<div class="wd-eng-title wd-bday-title' + (t[0].length > 12 ? ' wd-eng-title--long' : '') + '">' +
       '<span class="wd-eng-title__script">' + esc(t[0]) + '</span>' +
       (n > 0 ? '<span class="wd-bday-age"><small>Turning</small><b>' + esc(String(n)) + '</b></span>' : '') +
-      '<span class="wd-eng-title__caps">' + esc(n > 0 ? ordinal(n) + ' ' + (t[1] || 'Birthday') : (t[1] || '')) + '</span></div>';
+      '<span class="wd-eng-title__caps">' + esc(n > 0 ? ordinal(n) + ' ' + bdayCaps(t[1]) : bdayCaps(t[1], true)) + '</span></div>';
+  }
+  /* "Birthday Celebration" is never printed on a birthday card (user 2026-12-21): "4th Birthday Celebration"
+     reads "4th Birthday"; with no age it is left out. */
+  function bdayCaps(caps, noAge) {
+    if (/^\s*birthday celebration\s*$/i.test(String(caps || ''))) return noAge ? '' : 'Birthday';
+    return caps || (noAge ? '' : 'Birthday');
   }
   function birthdayBody(data, d, time, ctx, spec) {
     var esc = ctx.esc, html = [];
@@ -1549,11 +1819,11 @@
     if (!data.venue && !data.address) return '';
     var esc = ctx.esc, mapsUrl = ctx.mapsUrl(data);
     var pre = (data && data.assetPrefix) || '';
-    var photo = data.venueImage || pre + (spec.venueDefault || 'images/templates/venue-default.jpg');
+    var photo = data.venueImage || pre + (spec.venueDefault || 'images/templates/venue-default.webp');
     return headingHtml(spec, title, 'map-pin', ctx) +
       '<div class="wd-venue wd-venue--' + spec.venue + '">' +
         '<figure class="wd-venue__photo"><img src="' + esc(photo) + '" alt="' + esc(data.venue || 'Venue') + '" loading="lazy" ' +
-          'onerror="this.onerror=null;this.src=\'' + esc(pre) + 'images/templates/venue-default.jpg\'"></figure>' +
+          'onerror="this.onerror=null;this.src=\'' + esc(pre) + 'images/templates/venue-default.webp\'"></figure>' +
         '<div class="wd-venue__info">' +
           (data.venue ? '<p class="invitation__venue-name wd-venue__name">' + esc(data.venue) + '</p>' : '') +
           (data.address ? '<p class="invitation__venue-address wd-venue__address">' + esc(data.address) + '</p>' : '') +
@@ -1591,6 +1861,8 @@
   /* An event-named card whose name already holds the title's script word
      ("Masquerade Ball" + "Masquerade|Ball") skips the decorative title. */
   function titleInName(data, spec) {
+    /* Festival cards show only their name, e.g. "Deepavali Celebration" (user 2026-12-20). */
+    if (spec.occasion === 'festival' || spec.occasion === 'wishes') return true;
     var occ = OCCASIONS[spec.occasion] || {};
     var script = String(spec.title || occ.title || '').split('|')[0].toLowerCase().replace(/[’']/g, '');
     return occ.nameFrom === 'title' && !!script && String(data.title || '').toLowerCase().replace(/[’']/g, '').indexOf(script) >= 0;
@@ -1598,7 +1870,11 @@
   /* The line under the name: course and institution, role, event kind ... */
   function occasionDetail(data, spec) {
     var occ = OCCASIONS[spec.occasion] || {};
-    var bits = (occ.details || []).map(function (k) { return String(data[k] || '').trim(); }).filter(Boolean);
+    /* Party's theme is labelled, so "gold" reads "Theme: gold" (user 2026-12-21). */
+    var bits = (occ.details || []).map(function (k) { var v = String(data[k] || '').trim();
+      /* College (user 2026-12-22): the institution already heads the card, so it is not repeated here. */
+      if (v && k === 'organization' && /^(college|school|community)-events$|^corporate$/.test(spec.occasion) && String(data.additionalTitle || '').indexOf(v) >= 0) return '';
+      return v && k === 'theme' ? 'Theme: ' + v : v; }).filter(Boolean);
     if (occ.honoree && data[occ.honoree]) bits.unshift('In honour of ' + data[occ.honoree]);
     return bits.join(' · ');
   }
@@ -1641,6 +1917,7 @@
   }
   function occasionBody(data, d, time, ctx, spec) {
     var esc = ctx.esc, html = [], occ = OCCASIONS[spec.occasion], cfg = ctx.occasion || {};
+    var wish = spec.occasion === 'wishes';
     var t1 = splitLines(data.additionalTitle);
     if (t1.length) {
       html.push('<p class="invitation__additional-title wd-eyebrow">' + esc(t1[0]) + '</p>');
@@ -1656,12 +1933,16 @@
     if (label) html.push('<p class="wd-eyebrow wd-occ-relation">' + esc(label) + '</p>');
     html.push(occasionName(data, spec, esc));
     html.push(occasionNameAfter(data, spec, esc));
+    // Wishes: who the wish is for, a clear line under the greeting ("For Arjun", user 2026-12-24).
+    if (wish && data.personName) html.push('<p class="wd-wish-for">' + esc(IH.weddingDesigns.wishFor(data.personName)) + '</p>');
     var detail = occasionDetail(data, spec);
     if (detail) html.push('<p class="wd-lead wd-occ-note">' + esc(detail) + '</p>');
     if (!titleInName(data, spec)) html.push(occasionTitle(spec, data, esc));
     // An event-named card already shows its title as the name.
-    if (data.title && occ.nameFrom !== 'title') html.push('<p class="wd-lead wd-bday-tagline">' + esc(data.title) + '</p>');
-    if (d.full || time) {
+    // …and never twice: a title that only repeats the design's caps ("Naming Ceremony") is not printed again.
+    var capsTxt = !titleInName(data, spec) ? String(spec.title || '').split('|').pop().trim().toLowerCase() : '';
+    if (data.title && occ.nameFrom !== 'title' && String(data.title).trim().toLowerCase() !== capsTxt) html.push('<p class="wd-lead wd-bday-tagline">' + esc(data.title) + '</p>');
+    if (!wish && (d.full || time)) {
       html.push(headingHtml(spec, occ.saveDate || 'Save the date', 'calendar', ctx));
       html.push('<div class="invitation__when-unified wd-date wd-date--' + spec.date + '">' + dateInner(spec, d, time, esc) + '</div>');
     }
@@ -1670,20 +1951,34 @@
       html.push(headingHtml(spec, cfg.message || occ.message, 'heart', ctx));
       html.push('<p class="invitation__message wd-message">' + esc(msg) + '</p>');
     }
+    if (wish) return html.join('');
     if (data.showCountdown !== false && data.date && IH.countdown) {
       html.push(IH.countdown.markup(ctx.toDateTime(data.date, data.time), 'wd-countdown', data.eventType));
     }
-    html.push(soloVenue(data, spec, ctx, cfg.venue || 'The venue'));
+    /* cardVenue: the card's own heading when the editor's field label reads like a form ("College / Event venue"). */
+    html.push(soloVenue(data, spec, ctx, cfg.cardVenue || cfg.venue || 'The venue'));
     html.push(soloEvents(ctx.occasionEvents ? ctx.occasionEvents(data) : [], spec, ctx, cfg.programme || 'The programme', data.assetPrefix));
     return html.join('');
+  }
+
+  /* The card's Motion art: two top corner bouquets (the right one mirrored in
+     CSS) and the scenic foot. `dir` is the art folder with its prefix.
+     Shared by the card and the host page. */
+  function artBouquets(dir) {
+    var img = function (cls, file) {
+      return '<img class="' + cls + '" src="' + dir + file + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">';
+    };
+    return img('wd-art-bq wd-art-bq--tl', 'bouquet.webp') + img('wd-art-bq wd-art-bq--tr', 'bouquet.webp') + img('wd-art-foot', 'foot.webp');
   }
 
   /* The decorative frame layer, placed first in the card. */
   function frame(data) {
     var spec = specFor(data.template);
     var la = lineArt(data, spec);
+    // Cards with their own Motion art: corner bouquets over the line-art frame.
+    var bq = spec.art && !(data && data.rdCollection) ? artBouquets(((data && data.assetPrefix) || '') + spec.art) : '';
     // Line-art cards: floral corners and side vines replace the thin corner lines and sprays.
-    if (la) return '<div class="wd-frame wd-frame--la' + (la.photo ? ' wd-frame--photo' : '') + '" aria-hidden="true">' + lineArtFrame(la) + '</div>';
+    if (la) return '<div class="wd-frame wd-frame--la' + (la.photo ? ' wd-frame--photo' : '') + (bq ? ' wd-frame--art' : '') + '" aria-hidden="true">' + lineArtFrame(la) + bq + '</div>';
     var inner = '';
     if (spec.frame === 'vine' || spec.frame === 'deco' || spec.frame === 'kolam' || spec.frame === 'hairline') inner = cornerSet(spec.frame);
     if (spec.layout === 'botanical') {
@@ -1704,6 +1999,7 @@
     var vars = pal.vars + (useFont ? ';--wd-display:' + f.display + ';--wd-body:' + f.body + ';--wd-caps:' + f.caps : '') +
       ';--wd-name-size:' + (f.script ? '1.18' : f.italic ? '0.92' : '0.86');
     if (spec.decorStyle && !data.rdCollection) cls += ' wd-dec-' + spec.decorStyle;
+    if (PALACE[spec.slug] && !data.rdCollection) cls += ' wd-palace';
     if (f.italic) cls += ' wd-italic';
     if (f.script) cls += ' wd-script';
     return { cls: cls, vars: vars, spec: spec };
@@ -1720,6 +2016,8 @@
     corners: cornerSet,
     motifUrl: motifUrl,
     lineArt: lineArt,
+    cardCrest: cardCrest,
+    isPalace: isPalace,
     lineArtFrame: lineArtFrame,
     /* Engagement cards on the engine: wording, ceremony names, default venue photo. */
     engagementText: function (text) { return String(text == null ? '' : text).split(WEDDING_SUBTITLE).join(ENGAGEMENT_SUBTITLE); },
@@ -1728,6 +2026,10 @@
     occasionText: function (spec, text) { var o = spec && OCCASIONS[spec.occasion]; return o ? String(text == null ? '' : text).split(WEDDING_SUBTITLE).join(o.subtitle) : text; },
     engagementMealTitle: engagementMealTitle,
     birthdayTitle: birthdayTitle,
+    bdayCaps: bdayCaps,
+    /* Birthday (user 2026-12-21): the Create page's default title "Birthday Celebration" only repeats
+       "4th Racing Birthday" under the name, so it is not shown; a title the host typed still is. */
+    bdayTitleText: function (title) { return /^\s*(birthday|birthday celebration)\s*$/i.test(String(title || '')) ? '' : title; },
     birthdayEvents: birthdayEvents,
     occasionTitle: occasionTitle,
     occasionDetail: occasionDetail,
@@ -1735,10 +2037,107 @@
     occasionNameAfter: occasionNameAfter,
     coupleInner: coupleInner,
     titleInName: titleInName,
+    /* Festival heading (user 2026-12-20): an empty or generic title ("Festival Celebration")
+       becomes the card's own festival name, as on its thumbnail ("Deepavali Celebration"). */
+    festTitle: function (title, slug) {
+      var t = String(title || '').trim();
+      var generic = !t || /^(the\s+)?(festiv(e|al)|celebration|warm\s+wishes|wishes|greetings?)(\s+(celebrations?|greetings?|festival|wishes))?$/i.test(t);
+      if (!generic) return t;
+      // Read from the rows themselves: the Motion page has no template list to build specs from.
+      var name = '';
+      (OCCASION_ROWS.festival || []).some(function (r) { return r[0] === slug && (name = typeof r[7] === 'string' ? r[7] : '', true); });
+      if (!name) BACKDROP_ROWS.some(function (r) { return r[0] === slug && r[1] === 'festival' && (name = typeof r[6] === 'string' ? r[6] : '', true); });
+      return name || t;
+    },
+    /* Party (user 2026-12-21): the Create page's default title "Party Celebration" becomes the card's own
+       name ("House Party", "Pool Party"), as on its template picture; a title the host typed stays. */
+    /* Party header: the sample host line "Your Hosts" becomes the host's own name, or goes when none is typed. */
+    partyHeader: function (header, hostName) {
+      var lines = String(header || '').split('\n');
+      // The old sample header (before 2026-12-23) in a saved draft takes the new wording.
+      if (lines.length === 2 && /^LET[’']S PARTY$/i.test(lines[0].trim()) && lines[1].trim() === 'Your Hosts') return 'IT’S PARTY TIME\nLet’s Celebrate';
+      if (lines.length < 2 || lines[1].trim() !== 'Your Hosts') return header;
+      var host = String(hostName || '').trim();
+      if (host && host !== 'Your Hosts') lines[1] = host; else lines.splice(1, 1);
+      return lines.join('\n');
+    },
+    /* Own fields only (user 2026-12-22): the editor keeps every field ever typed, so a Party's guest
+       ("Nava Deep") or host would show on a College card opened next. Fields the category does not
+       have (create.js FIELDS_BY_CATEGORY) are blanked before drawing. Switched on one category at a
+       time, as each is checked: OWN_FIELDS_ON. */
+    ownData: function (data) {
+      if (!data || !OWN_FIELDS_ON[data.eventType] || !OWN_FIELDS[data.eventType]) return data;
+      var own = OWN_FIELDS[data.eventType], out = Object.assign({}, data);
+      OWN_FIELDS_ALL.forEach(function (f) { if (own.indexOf(f) < 0 && out[f] != null && out[f] !== '') out[f] = ''; });
+      return out;
+    },
+    /* College (user 2026-12-22): the sample host "Students’ Union" under YOU ARE INVITED becomes the typed
+       institution (or goes); the default title "College Event" becomes the card's own name, as its template picture. */
+    collegeHeader: function (header, org) {
+      var lines = String(header || '').split('\n');
+      if (lines.length < 2 || !/^(Students[’']\s*Union|Northwind Technologies|Greenfield Public School|Lakeview Residents(\s+Welfare)?\s+Association)$/.test(lines[1].trim())) return header;   // corporate/school/community sample hosts too (2026-12-23)
+      var o = String(org || '').trim();
+      if (o) lines[1] = o; else lines.splice(1, 1);
+      return lines.join('\n');
+    },
+    /* Host + Motion venue heading = the card's own venue heading, in place of "Venue & Details"
+       (user 2026-12-23; these categories only — the slash labels "New home / Venue" and
+       "School / Event venue" read as titles without the slash). */
+    /* Wishes: the line naming who the wish is for (user 2026-12-24): "My dear Lovely".
+       Typed text that already starts with "my", "our", "dear", "to", "the", "every", "all" or "a" ("my wonderful sister, Kavya") is kept as typed;
+       the first letter is always a capital. */
+    wishFor: function (name) {
+      var n = String(name || '').trim();
+      if (!n) return '';
+      if (!/^(my|our|dear|to|the|every|all|a)\b/i.test(n)) n = 'My dear ' + n;
+      return n.charAt(0).toUpperCase() + n.slice(1);
+    },
+    venueTitle: function (eventType) {
+      return ({ farewell: 'Farewell Venue', 'baby-shower': 'Shower Venue', 'naming-ceremony': 'Ceremony Venue', 'house-warming': 'New Home Venue',
+        graduation: 'Ceremony Venue', corporate: 'Event Venue', 'school-events': 'School Venue', retirement: 'Party Venue', 'community-events': 'Event Venue' })[eventType] || '';
+    },
+    collegeTitle: function (title, slug) {
+      var t = String(title || '').trim();
+      if (t && !/^(the\s+)?(college|campus)(\s+(events?|fest|festival))?$/i.test(t)) return t;
+      if (COLLEGE_NAMES[slug]) return COLLEGE_NAMES[slug];
+      var name = '';
+      (OCCASION_ROWS['college-events'] || []).some(function (r) { return r[0] === slug && (name = typeof r[7] === 'string' ? r[7] : '', true); });
+      if (!name) BACKDROP_ROWS.some(function (r) { return r[0] === slug && r[1] === 'college-events' && (name = typeof r[6] === 'string' ? r[6] : '', true); });
+      /* A sample year ("Campus Fest 2027") would contradict the event's own date, so it is dropped. */
+      return name.replace(/\s+(19|20)\d{2}$/, '') || t;
+    },
+    collegeName: function (slug) { return COLLEGE_NAMES[slug] || ''; },
+    partyTitle: function (title, slug) {
+      var t = String(title || '').trim();
+      if (t && !/^(the\s+)?(party|celebration|party\s+celebration|let[’']?s\s+party)$/i.test(t)) return t;
+      var name = '';
+      (OCCASION_ROWS.party || []).some(function (r) { return r[0] === slug && (name = typeof r[7] === 'string' ? r[7] : '', true); });
+      if (!name) BACKDROP_ROWS.some(function (r) { return r[0] === slug && r[1] === 'party' && (name = typeof r[6] === 'string' ? r[6] : '', true); });
+      return name || t;
+    },
     isOneName: function (spec) { return !!(spec && OCCASIONS[spec.occasion] && OCCASIONS[spec.occasion].closing); },
+    /* Who hosts an occasion, named the way a wedding names its families (user 2026-12-20: every
+       category shows all details like wedding). Couples' events keep their families; null when
+       there is no name. Used by the card (preview.js) and the host page (export.js). */
+    hostBlock: function (data, occ) {
+      if (!data || data.showBlessings === false || /^(wedding|engagement|reception)$/.test(occ || '')) return null;
+      var org = /^(corporate|school-events|college-events|community-events)$/.test(occ);
+      var name = occ === 'naming-ceremony' ? (data.parentsName || data.hostName) : org ? (data.hostName || data.organization) : data.hostName;
+      if (!name || !String(name).trim()) return null;
+      var family = /^(anniversary|birthday|baby-shower|naming-ceremony|house-warming|graduation|party|festival)$/.test(occ);
+      var close = (OCCASIONS[occ] && OCCASIONS[occ].closing) || ['Your presence is the best gift', occ === 'birthday' ? 'Come and make this birthday extra special.' : 'We can’t wait to celebrate with you.'];
+      // Wishes: signed by the sender, not hosted.
+      if (occ === 'wishes') return { name: String(name), family: true, card: 'With love from', eyebrow: 'With Love', title: 'Warm Wishes From', label: '', close: close };
+      // Party (user 2026-12-21): hosts are not always a family, so no "our family" wording.
+      if (occ === 'college-events') return { name: String(name), family: false, card: 'Hosted by', eyebrow: 'Hosted By', title: 'Our Hosts', label: '', close: close };
+      if (occ === 'party') return { name: String(name), family: false, card: 'Hosted with love', eyebrow: 'Your Hosts', title: 'Hosted With Love', label: '', close: close };
+      return { name: String(name), family: family, label: 'Hosted by', card: family ? 'With love from our family' : 'With warm wishes from',
+        eyebrow: family ? 'With Love' : 'With Warm Wishes', title: family ? 'From Our Family' : 'Our Hosts', close: close };
+    },
     eventIconSvg: function (kind) { return EVENT_ICONS[kind] || ''; },
     eventIconSrc: eventIconSrc,
     eventArt: eventArt,
+    artBouquets: artBouquets,
     articleAttrs: articleAttrs,
     palette: palette,
     FONTS: FONTS

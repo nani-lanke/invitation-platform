@@ -3,6 +3,7 @@
    Usage: node scripts/generate-engagement-assets.js [slug ...] */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const { saveWebp, saveWebpPhoto } = require('./save-webp');
 const { generate } = require('../redesign-100/work/flux');
 const ROOT = path.resolve(__dirname, '..');
 const REAL = 'photorealistic, premium luxury wedding decor photography, rich true colours, ultra fine detail, no text, no letters, no watermark, no logo, no people';
@@ -86,7 +87,7 @@ function floodKey(src) {
   const log = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : {};
   const save = () => fs.writeFileSync(mf, JSON.stringify(log, null, 1));
   for (const slug of slugs) for (let ti = 0; ti < TASKS[slug].length; ti++) { const t = TASKS[slug][ti];
-    const dest0 = path.join(ROOT, 'images', 'engagement', slug, t.file);
+    const dest0 = path.join(ROOT, 'images', 'engagement', slug, t.file.replace(/\.(png|jpe?g)$/, '.webp'));
     if (fs.existsSync(dest0) && !process.argv.includes('--force')) { console.log('skip', slug, t.file); continue; }
     const raw = path.join(ROOT, 'ai-generated', 'comfyui-raw', 'ENG', slug + '__' + t.file.replace(/\.\w+$/, '') + '__' + t.seed + '.png');
     fs.mkdirSync(path.dirname(raw), { recursive: true });
@@ -100,17 +101,17 @@ function floodKey(src) {
         if (t.tries < 3) { t.seed += 7919; TASKS[slug].push(t); }
         continue;
       }
-      const dest = path.join(ROOT, 'images', 'engagement', slug, t.file);
+      const dest = path.join(ROOT, 'images', 'engagement', slug, t.file.replace(/\.png$/, '.webp')); // lossless WebP (2026-12-13)
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, Buffer.from(k.png.split(',')[1], 'base64'));
+      saveWebp(dest, k.png);
       log[slug + '/' + t.file] = { model: 'flux-2-klein-4b.safetensors', seed: t.seed, prompt: t.text, raw: path.relative(ROOT, raw).split(path.sep).join('/'), coverage: k.coverage };
       save(); console.log('ok', slug, t.file);
       continue;
     }
     const jpg = await page.evaluate(async s => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/jpeg', 0.88); }, src);
-    const dest = path.join(ROOT, 'images', 'engagement', slug, t.file);
+    const dest = path.join(ROOT, 'images', 'engagement', slug, t.file.replace(/\.jpe?g$/, '.webp')); // WebP q85 (2026-12-16)
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, Buffer.from(jpg.split(',')[1], 'base64'));
+    saveWebpPhoto(dest, jpg);
     log[slug + '/' + t.file] = { model: 'flux-2-klein-4b.safetensors', seed: t.seed, prompt: t.text, raw: path.relative(ROOT, raw).split(path.sep).join('/') };
     save(); console.log('ok', slug, t.file);
   }
