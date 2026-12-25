@@ -1584,8 +1584,8 @@
     /* Every other wedding template: the wedding design engine's look (palette
        with text that follows the background, fonts, motif, frame, date). */
     var WD = IH.weddingDesigns;
-    var wdOneName = /^(baby-shower|naming-ceremony|house-warming|anniversary|graduation|retirement|farewell|corporate|festival|wishes|school-events|college-events|party|community-events)$/.test(data.eventType);
-    var wdSpec = (!isTeluguPelli && WD && (data.eventType === 'wedding' || data.eventType === 'engagement' || data.eventType === 'reception' || data.eventType === 'birthday' || wdOneName)) ? WD.spec(state.template) : null;
+    var wdOneName = /^(baby-shower|naming-ceremony|house-warming|anniversary|graduation|retirement|farewell|corporate|festival|wishes|school-events|college-events|party|community-events|other)$/.test(data.eventType);
+    var wdSpec = (!isTeluguPelli && WD && (data.eventType === 'wedding' || data.eventType === 'engagement' || data.eventType === 'reception' || data.eventType === 'birthday' || wdOneName)) ? (WD.specAs ? WD.specAs(state.template, data.eventType) : WD.spec(state.template)) : null;
     if (wdSpec && (data.eventType === 'reception' || data.eventType === 'birthday' || wdOneName) && wdSpec.occasion !== data.eventType) wdSpec = null;
     var wdBody = '';
     if (wdSpec) {
@@ -2509,9 +2509,9 @@
       '<script>window.MI_BASE=' + JSON.stringify(up) + ';window.MI_DATA=' + json + ';</script>',
       '<script src="' + up + 'js/main.js?v=1.6" defer></script>',
       '<script src="' + up + 'js/countdown.js?v=1.2" defer></script>',
-      '<script src="' + up + 'js/wedding-designs.js?v=2.63" defer></script>',
+      '<script src="' + up + 'js/wedding-designs.js?v=2.65" defer></script>',
       '<script src="' + up + 'js/motion-themes.js?v=1.8" defer></script>',
-      '<script src="' + up + 'js/motion-invite.js?v=5.01" defer></script>',
+      '<script src="' + up + 'js/motion-invite.js?v=5.02" defer></script>',
       '</head>',
       '<body class="mi-body">',
       '<div id="motion-root"><p class="mi-loading">Loading invitation…</p></div>',

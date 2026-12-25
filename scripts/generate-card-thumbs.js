@@ -10,7 +10,10 @@ const { pathToFileURL } = require('url');
 const WEDDING = process.argv.includes('--wedding');
 /* --as-preview keeps every section, so the thumbnail is the top 3:4 of the card exactly as Preview shows it. */
 const AS_PREVIEW = process.argv.includes('--as-preview');
-const ARGS = process.argv.slice(2).filter(a => a !== '--wedding' && a !== '--as-preview');
+/* --other draws the card as an "Other" event (user 2026-12-25) into images/templates/other/<slug>.webp:
+   the template's design with "Our Special Event" wording, for the Create page's Other picker. */
+const OTHER = process.argv.includes('--other');
+const ARGS = process.argv.slice(2).filter(a => a !== '--wedding' && a !== '--as-preview' && a !== '--other');
 const SLUGS = ARGS.length ? ARGS : ['telugu-pelli', 'tamil-thirumanam'];
 const ROOT = path.resolve(__dirname, '..');
 const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
@@ -31,6 +34,21 @@ const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
     await page.waitForTimeout(1500);
     // A design entry with no template (e.g. bride-and-bride) is skipped instead of stopping the run.
     if (!(await page.evaluate(s => !!(window.IH && IH.data && IH.data.getTemplate(s)), slug).catch(() => false))) { console.log('skip ' + slug + ' (no such template)'); continue; }
+    if (OTHER) {
+      await page.evaluate(slug => {
+        const inv = [...document.querySelectorAll('.invitation')]
+          .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
+        const data = { template: slug, eventType: 'other', title: 'Our Special Event', date: '2027-03-25', time: '18:30',
+          venue: 'Venue name', additionalTitle: 'YOU ARE INVITED', additionalSubtitle: 'JOIN US\nPlease join us for',
+          message: 'We would be delighted to have you join us.', animation: 'none' };
+        IH.invitation.applyTemplate(data, slug);
+        const box = document.createElement('div');
+        box.innerHTML = IH.invitation.render(data);
+        inv.replaceWith(box.firstElementChild);
+      }, slug);
+      await page.waitForLoadState('networkidle');
+      await page.waitForTimeout(1200);
+    }
     await page.evaluate(({ W, H, AS_PREVIEW }) => {
       const inv = [...document.querySelectorAll('.invitation')]
         .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
@@ -101,6 +119,7 @@ const W = 420, H = 560; // 3:4, captured at 2x -> 840x1120
     // Redesign-collection cards (rd-<base>) keep their thumbnail beside their own art.
     const out = slug.startsWith('rd-')
       ? path.join(ROOT, 'images', 'redesign-100', slug.slice(3), 'thumb.webp')
+      : OTHER ? path.join(ROOT, 'images', 'templates', 'other', slug + '.webp')
       : path.join(ROOT, 'images', 'templates', slug + '.webp');
     saveWebpPhoto(out, await page.locator('#thumb-target').screenshot({ type: 'jpeg', quality: 95 }));
     console.log('saved', path.relative(ROOT, out));

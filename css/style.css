@@ -919,6 +919,11 @@ hr { border: none; border-top: 1px solid var(--border); margin: var(--space-6) 0
    -------------------------------------------------------------------------- */
 
 .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.feature-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.feature .plan__list { margin: var(--space-4) 0 0; text-align: left; }
+/* Pricing: three-page cards stack on tablets; the 9 Motion Invite cards keep 3 per row, then stack on phones. */
+@media (max-width: 900px) { .feature-grid.feature-grid--3 { grid-template-columns: 1fr; } .feature-grid.feature-grid--9 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .feature-grid.feature-grid--9 { grid-template-columns: 1fr; } }
 
 /* The single-row rail treatment lives in section 21, after every grid it
    has to override. */
@@ -4953,6 +4958,15 @@ input[type="range"]::-moz-range-thumb {
   .invitation--regional-tamil-thirumanam .tp-aside--left { left: 12%; }
   .invitation--regional-tamil-thirumanam .tp-aside--right { right: 9%; }
 }
+/* Side words a little further out from the names on both regional cards (user 2026-12-25). */
+.invitation--regional .tp-aside--left { left: -3%; }
+.invitation--regional .tp-aside--right { right: -4%; }
+@container invite (min-width: 480px) {
+  .invitation--regional .tp-aside--left { left: 4%; }
+  .invitation--regional .tp-aside--right { right: 2%; }
+  .invitation--regional-tamil-thirumanam .tp-aside--left { left: 8%; }
+  .invitation--regional-tamil-thirumanam .tp-aside--right { right: 5%; }
+}
 .invitation--regional .tp-heart--outline { display: inline-block; margin-top: 0.3em; }
 .invitation.invitation--regional .tp-greeting {
   font-family: InvDigits, 'Noto Serif Telugu', 'Noto Serif Tamil', 'Cormorant Garamond', serif; font-size: clamp(0.95rem, 4.6cqi, 1.3rem); font-weight: 600;
@@ -4967,6 +4981,16 @@ input[type="range"]::-moz-range-thumb {
   color: var(--rg-gold); line-height: 1.4; margin: 0.1rem 0 0.2rem;
 }
 .invitation--regional .tp-name-te + .tp-amp { margin-top: 0; }
+/* SON OF / DAUGHTER OF under each name (user 2026-12-25). */
+.invitation.invitation--regional .tp-parents {
+  font-family: InvDigits, 'Cormorant Garamond', Georgia, serif; font-size: clamp(0.8rem, 3.7cqi, 1.05rem); font-weight: 600;
+  color: var(--rg-title); line-height: 1.35; margin: 0.1rem 0 0.3rem; text-transform: none;
+}
+.invitation.invitation--regional .tp-parents__rel {
+  display: block; font-family: InvDigits, InvLower, 'Cinzel', Georgia, serif; font-size: clamp(0.5rem, 2.3cqi, 0.68rem); font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--rg-gold); margin-bottom: 0.1rem;
+}
+.invitation--regional .tp-parents + .tp-amp { margin-top: 0; }
 .invitation.invitation--regional .invitation__gallery-title {
   font-family: InvDigits, InvLower, 'Cinzel', Georgia, serif; font-size: clamp(0.62rem, 3.1cqi, 0.9rem); font-weight: 700; letter-spacing: 0.22em;
   color: var(--rg-title); margin: 1rem 0 0.8rem;

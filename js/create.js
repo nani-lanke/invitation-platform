@@ -71,7 +71,7 @@
     'college-events': ['title', 'organization', 'department', 'classCourse', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     party: ['title', 'personName', 'theme', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
     'community-events': ['title', 'organization', 'eventKind', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message'],
-    other: ['title', 'personName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message']
+    other: ['title', 'personName', 'hostName', 'date', 'time', 'venue', 'address', 'mapsUrl', 'phone', 'email', 'message']   /* Hosted by added (user 2026-12-25) */
   };
 
   /* Fields that must be filled in before the wizard lets the host move on. */
@@ -252,6 +252,15 @@
     festival: 'festival', wishes: 'wishes', 'school-events': 'school-events',
     'college-events': 'college-events', party: 'party', 'community-events': 'community-events'
   };
+
+  /* "Other" (user 2026-12-25): 15 hand-picked designs that suit any event, shown with
+     their "Our Special Event" thumbnails (images/templates/other/, scripts/generate-card-thumbs.js --other). */
+  var OTHER_TEMPLATES = ['royal-wedding', 'elegant-floral', 'moonlit-florals', 'peony-bloom-card', 'champagne-watercolor-reception',
+    'noir-gold-reception', 'teal-garden-reception', 'navy-gold-gala-corporate', 'emerald-geometric-corporate', 'lavender-mist-engagement',
+    'royal-heir', 'deco-gatsby', 'watercolor-roses-anniversary', 'marigold-cultural-community', 'princess-birthday'];
+  function otherTemplates() {
+    return OTHER_TEMPLATES.map(function (s) { return IH.data.getTemplate(s); }).filter(Boolean);
+  }
 
   /* ------------------------------------------------------------------
      2. Draft state
@@ -1056,7 +1065,10 @@
     // visitor already picked one deliberately from this category.
     var cat = TEMPLATE_CATEGORY_FOR_EVENT[type];
     var current = IH.data.getTemplate(state.template);
-    if (!current || (cat && current.category !== cat)) {
+    if (type === 'other' && (!current || OTHER_TEMPLATES.indexOf(current.slug) < 0)) {
+      state.template = OTHER_TEMPLATES[0];
+      state.customColors = false;
+    } else if (!current || (cat && current.category !== cat)) {
       var match = IH.data.templates.filter(function (t) { return t.category === cat; })[0];
       var fallback = IH.invitation.EVENT_TYPES[type];
       state.template = match ? match.slug : (fallback ? fallback.defaultTemplate : 'minimal-wedding');
@@ -1383,7 +1395,7 @@
     return '<label class="option-tile">' +
       '<input type="radio" name="' + (group || 'template') + '" value="' + escapeHtml(t.slug) + '"' + (selected ? ' checked' : '') + '>' +
       '<span class="option-tile__box" style="padding:10px;gap:8px">' +
-        '<img src="' + escapeHtml(t.image) + '" alt="' + escapeHtml(t.name) + '" width="600" height="800" ' +
+        '<img src="' + escapeHtml(state.eventType === 'other' && OTHER_TEMPLATES.indexOf(t.slug) >= 0 ? 'images/templates/other/' + t.slug + '.webp' : t.image) + '" alt="' + escapeHtml(t.name) + '" width="600" height="800" ' +
              'loading="lazy" style="width:100%;border-radius:10px;aspect-ratio:3/4;object-fit:cover">' +
         '<span>' + escapeHtml(t.name) + '</span>' +
       '</span>' +
@@ -1492,7 +1504,7 @@
     /* "Other" says nothing about what would suit, so rather than list all
        47 here, show the most popular few and leave the rest to Design. */
     if (!matching.length) {
-      matching = IH.data.templates.slice().sort(byPopularity).slice(0, 6);
+      matching = otherTemplates();
       capped = true;
       label = 'any occasion';
     }
@@ -1503,7 +1515,7 @@
       '<h2 style="font-size:var(--step-2)">Invitation templates</h2>' +
       '<p class="muted" style="margin:var(--space-3) 0 var(--space-5)">' +
         (capped
-          ? 'A few designs to start from — the Design step has all ' + IH.data.templates.length + '.'
+          ? matching.length + ' designs picked for any event. Pick one now or change it later in Design.'
           : matching.length + ' design' + (matching.length === 1 ? '' : 's') +
             ' made for ' + escapeHtml(label) + '. Pick one now or change it later in Design.') +
       '</p>' +
@@ -1537,7 +1549,8 @@
     /* "Other" says nothing about what would suit, so nothing is ranked
        above anything else and the whole catalogue is offered plainly. */
     if (!cat) {
-      host.innerHTML = grid(IH.data.templates.slice().sort(byPopularity));
+      var picks = otherTemplates();
+      host.innerHTML = '<p class="tpl-group__note">' + picks.length + ' designs picked for any event.</p>' + grid(picks);
     } else {
       var matching = templatesFor(state.eventType);
       var others = IH.data.templates

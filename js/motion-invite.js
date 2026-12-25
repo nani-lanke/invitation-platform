@@ -237,7 +237,12 @@
     'community-events': { label: 'Community Event', title: 'Gathering|Community', kicker: 'ALL ARE WELCOME', intro: 'We warmly invite you to', fallback: 'Community Gathering', useTitle: true,
       tag: 'Together we make it special', countdown: 'Counting Down to the Gathering', venue: 'Event Venue', programme: 'Event Programme',
       note: 'Join us for a warm welcome, the meeting, a cultural programme and a shared meal.', join: 'Join Us', gift: 'Everyone is welcome, bring a neighbour.',
-      items: { haldi: ['Welcome', 'bouquet'], mehndi: ['Meeting & Discussion', 'mic'], ceremony: ['Cultural Programme', 'music'], reception: ['Lunch / Dinner', 'meal'] } }
+      items: { haldi: ['Welcome', 'bouquet'], mehndi: ['Meeting & Discussion', 'mic'], ceremony: ['Cultural Programme', 'music'], reception: ['Lunch / Dinner', 'meal'] } },
+    /* Other (user 2026-12-25): any template, one event name, the template's own scenes and opener. */
+    'other': { label: 'Special Event', title: 'You’re Invited|Special Event', kicker: 'YOU ARE INVITED', intro: 'Please join us for', fallback: 'Our Special Event', useTitle: true,
+      tag: 'We look forward to seeing you', countdown: 'Counting Down to the Event', venue: 'Event Venue', programme: 'Event Programme',
+      note: 'Join us for the welcome, the main event, a shared meal and celebrations.', join: 'Join Us', gift: 'Your presence will make it special.',
+      items: { haldi: ['Welcome', 'bouquet'], mehndi: ['Main Event', 'star'], ceremony: ['Lunch / Dinner', 'meal'], reception: ['Celebrations', 'music'] } }
   };
 
   function eventsOf(data) {
@@ -1082,10 +1087,10 @@
         (intro[0] ? '<p class="mi-eyebrow mi-h" style="--d:250ms">' + esc(intro[0]) + '</p>' : '') +
         (intro.length > 1 ? '<p class="mi-lead mi-h" style="--d:280ms">' + esc(intro.slice(1).join(' ')) + '</p>' : '') +
         (OCC ? (nameLabel ? '<p class="mi-kicker-sub mi-h" style="--d:300ms">' + esc(nameLabel) + '</p>' : '') +
-          '<h1 class="mi-names mi-names--solo' + (first.length > 11 ? ' mi-names--long' : '') + '">' + person(first, soloRel, soloAfter, 340, 520) + '</h1>' + (data.eventType === 'festival' || WISH || partyNamed(data) ? '' : bdayTitle(data)) +
+          '<h1 class="mi-names mi-names--solo' + (first.length > 11 ? ' mi-names--long' : '') + '">' + person(first, soloRel, soloAfter, 340, 520) + '</h1>' + (data.eventType === 'festival' || data.eventType === 'other' || WISH || partyNamed(data) ? '' : bdayTitle(data)) +
           (WISH && data.personName ? '<p class="mi-wish-for mi-h" style="--d:600ms">' + esc(IH.weddingDesigns.wishFor(data.personName)) + '</p>' : '') +
           (function (tg) {   // a tagline that only repeats the caps above ("Naming Ceremony") is not printed twice
-            var caps = data.eventType === 'festival' || WISH || partyNamed(data) ? '' : String(T.title || OCC.title || '').split('|').pop().trim().toLowerCase();
+            var caps = data.eventType === 'festival' || data.eventType === 'other' || WISH || partyNamed(data) ? '' : String(T.title || OCC.title || '').split('|').pop().trim().toLowerCase();
             return tg && String(tg).trim().toLowerCase() === caps ? '' : '<p class="mi-tagline mi-h" style="--d:680ms">' + esc(tg) + '</p>';
           })(data.eventType === 'festival' || OCC.useTitle ? OCC.tag : data.title || OCC.tag) :
         bday ? '<h1 class="mi-names mi-names--solo' + (String(first).length > 11 ? ' mi-names--long' : '') + '">' + person(first, '', '', 340, 0) + '</h1>' + bdayTitle(data) +
@@ -1098,6 +1103,7 @@
         '<p class="mi-tagline mi-h" style="--d:680ms">Two souls ' + pk + ' One beautiful journey</p>') +
       '</div>' +
       (T.tamil ? img('kuthuvilakku-left.webp', 'mi-lamp mi-lamp--left') + img('kuthuvilakku-right.webp', 'mi-lamp mi-lamp--right')
+        : data.eventType === 'other' && (!OPENER_FAMILIES[T.family] || /^(engagement|reception|anniversary)$/.test(T.family)) ? ''   // Other: no couple figure (user 2026-12-25)
         : artImg('couple.webp', 'mi-couple mi-h mi-h--fade', 'style="--d:760ms"')) +
       '<span class="mi-glow mi-glow--left" aria-hidden="true"></span><span class="mi-glow mi-glow--right" aria-hidden="true"></span>' +
     '</section>');

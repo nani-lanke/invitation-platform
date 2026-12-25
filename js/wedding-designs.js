@@ -1133,7 +1133,10 @@
     party: { subtitle: 'Please join us for', saveDate: 'Save the date', title: 'Let’s Party|Celebration', events: {}, nameFrom: 'title',
       fallbackName: 'The Party', message: 'Join the fun', details: ['theme'], honoree: 'personName', closing: ['The more, the merrier', 'Come ready for good times and great fun.'] },
     'community-events': { subtitle: 'We warmly invite you to', saveDate: 'Save the date', title: 'Gathering|Community', events: {}, nameFrom: 'title',
-      fallbackName: 'Community Gathering', message: 'About the event', details: ['organization', 'eventKind'], closing: ['Together we make it special', 'Everyone is welcome, bring a neighbour.'] }
+      fallbackName: 'Community Gathering', message: 'About the event', details: ['organization', 'eventKind'], closing: ['Together we make it special', 'Everyone is welcome, bring a neighbour.'] },
+    /* Other (user 2026-12-25): any template, one event name; card, host and Motion all keep the template's design. */
+    other: { subtitle: 'Please join us for', saveDate: 'Save the date', title: 'You’re Invited|Special Event', events: {}, nameFrom: 'title',
+      fallbackName: 'Our Special Event', message: 'About the event', details: [], closing: ['We look forward to seeing you', 'Your presence will make it special.'] }
   };
   function engagementMealTitle(time) { return /^(0\d|1[0-5]):/.test(time || '') ? 'Engagement Lunch' : 'Engagement Dinner'; }
 
@@ -1258,6 +1261,22 @@
   function specFor(slug) {
     if (!SPECS) buildSpecs();
     return SPECS[slug] || null;
+  }
+
+  /* "Other" event on any template: the template's own design (layout, frame, art,
+     colours) with the general one-name event wording (OCCASIONS.other). */
+  var OTHER_SPECS = {};
+  function specAs(slug, type) {
+    var s = specFor(slug);
+    if (!s || type !== 'other') return s;
+    if (!OTHER_SPECS[slug]) {
+      var o = {};
+      Object.keys(s).forEach(function (k) { o[k] = s[k]; });
+      o.occasion = 'other';
+      o.title = OCCASIONS.other.title;
+      OTHER_SPECS[slug] = o;
+    }
+    return OTHER_SPECS[slug];
   }
 
   /* ---- Colour: text follows the background ------------------------------ */
@@ -1621,7 +1640,7 @@
   }
 
   function render(data, d, time, ctx) {
-    var spec = specFor(data.template);
+    var spec = specAs(data.template, data.eventType);
     var esc = ctx.esc;
     var html = [];
     var la = lineArt(data, spec);
@@ -1636,7 +1655,7 @@
       : '<img class="wd-motif" src="' + esc(motifUrl(data, spec)) + '" alt="" aria-hidden="true" onerror="this.style.display=\'none\'">';
 
     /* Crest / side notes */
-    if (spec.layout === 'monogram') {
+    if (spec.layout === 'monogram' && spec.occasion !== 'other') {   // Other: no couple initials (user 2026-12-25)
       var a = initials(data.namesSwapped ? data.brideName : data.groomName);
       var b = initials(data.namesSwapped ? data.groomName : data.brideName);
       html.push('<div class="wd-monogram">' + motif + '<span class="wd-monogram__letters">' + esc(a) + '<i>&amp;</i>' + esc(b) + '</span></div>');
@@ -1862,7 +1881,7 @@
      ("Masquerade Ball" + "Masquerade|Ball") skips the decorative title. */
   function titleInName(data, spec) {
     /* Festival cards show only their name, e.g. "Deepavali Celebration" (user 2026-12-20). */
-    if (spec.occasion === 'festival' || spec.occasion === 'wishes') return true;
+    if (spec.occasion === 'festival' || spec.occasion === 'wishes' || spec.occasion === 'other') return true;   // Other: only its event name
     var occ = OCCASIONS[spec.occasion] || {};
     var script = String(spec.title || occ.title || '').split('|')[0].toLowerCase().replace(/[’']/g, '');
     return occ.nameFrom === 'title' && !!script && String(data.title || '').toLowerCase().replace(/[’']/g, '').indexOf(script) >= 0;
@@ -2008,6 +2027,7 @@
   IH.weddingDesigns = {
     applies: function (slug) { return !!specFor(slug); },
     spec: specFor,
+    specAs: specAs,
     all: function () { if (!SPECS) buildSpecs(); return SPECS; },
     render: render,
     frame: frame,

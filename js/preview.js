@@ -621,18 +621,25 @@
     };
     var firstTe = '';
     var secondTe = '';
+    /* SON OF / DAUGHTER OF under each name, as on the other cards (user 2026-12-25). */
+    var parentsLine = function (rel, v) {
+      return v && String(v).trim() ? '<p class="tp-parents"><span class="tp-parents__rel">' + rel + '</span>' + escapeHtml(v) + '</p>' : '';
+    };
+    var firstPar = parentsLine('Son of', data.groomParents);
+    var secondPar = parentsLine('Daughter of', data.brideParents);
     if (data.namesSwapped) {
       var t = first; first = second; second = t;
       t = firstTe; firstTe = secondTe; secondTe = t;
+      t = firstPar; firstPar = secondPar; secondPar = t;
     }
     /* Pasupu (turmeric) and kumkuma dots, as dabbed on Telugu invitation cards. */
     var pasupuKumkuma = '<span class="tp-pk" aria-hidden="true"><i class="tp-pk__pasupu"></i><i class="tp-pk__kumkuma"></i></span>';
     html.push('<div class="invitation__couple tp-couple">' +
       '<p class="tp-aside tp-aside--left" aria-hidden="true">Good<br>people<br>beautiful<br>places<br>brighter<br>tomorrows<br>' + heart + '</p>' +
-      '<h2 class="invitation__person-name tp-name">' + first + '</h2>' + firstTe +
+      '<h2 class="invitation__person-name tp-name">' + first + '</h2>' + firstTe + firstPar +
       '<div class="tp-amp">' + teluguImg(data, 'tp-sprig.webp', 'tp-sprig tp-sprig--left') +
         '<span class="amp">&amp;</span>' + teluguImg(data, 'tp-sprig.webp', 'tp-sprig tp-sprig--right') + '</div>' +
-      '<h2 class="invitation__person-name tp-name">' + second + '</h2>' + secondTe +
+      '<h2 class="invitation__person-name tp-name">' + second + '</h2>' + secondTe + secondPar +
       '<p class="tp-aside tp-aside--right" aria-hidden="true">A new<br>chapter<br>begins&hellip;<br><span class="tp-heart tp-heart--outline">&#9825;</span></p>' +
     '</div>');
     html.push('<p class="tp-tagline">Two souls ' + pasupuKumkuma + ' One beautiful journey</p>');
@@ -867,7 +874,9 @@
          and text colours that follow its background. */
       var WD = IH.weddingDesigns;
       // Baby shower, naming ceremony, housewarming and anniversary only on their own designs.
-      var wdOn = !isRegional && !!WD && WD.applies(tplSlug) && (type === 'wedding' || type === 'engagement' || type === 'reception' || type === 'birthday' ||
+      /* Other (user 2026-12-25): any design-engine template keeps its own design, with general event wording. */
+      var wdSpecT = function () { return WD.specAs ? WD.specAs(tplSlug, type) : WD.spec(tplSlug); };
+      var wdOn = !isRegional && !!WD && WD.applies(tplSlug) && (type === 'wedding' || type === 'other' || type === 'engagement' || type === 'reception' || type === 'birthday' ||
         (WD.isOneName(WD.spec(tplSlug)) && WD.spec(tplSlug).occasion === type));
       var wdStyle = '';
       if (wdOn) {
@@ -1188,7 +1197,7 @@
            accent colour with a small diamond between lines. */
         var xLines = String(data.additionalInformation).split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
         if (wdOn) {
-          html.push('<div class="wd-extra">' + WD.heading(WD.spec(tplSlug), 'Additional information', 'info', wdCtx) +
+          html.push('<div class="wd-extra">' + WD.heading(wdSpecT(), 'Additional information', 'info', wdCtx) +
             '<div class="wd-extra__box">' + xLines.map(function (l) { return '<p class="wd-extra__line">' + escapeHtml(l) + '</p>'; })
               .join('<i class="wd-extra__sep" aria-hidden="true"></i>') + '</div></div>');
         } else {
@@ -1216,9 +1225,9 @@
       if (wdOn && type === 'reception') { bGroomParents = data.groomParents; bBrideParents = data.brideParents; }
       /* Every occasion names its hosts the way a wedding names its families (user 2026-12-20):
          WD.hostBlock picks the name (hosts, parents or organisation) and the wording. */
-      var wdHostB = wdOn && WD.hostBlock ? WD.hostBlock(data, (WD.spec(tplSlug) || {}).occasion || type) : null;
-      if (wdHostB && (type === 'birthday' || WD.isOneName(WD.spec(tplSlug)))) {
-        html.push('<div class="invitation__blessings wd-ann-family' + (type === 'wishes' ? ' wd-wish-from' : '') + '">' + WD.heading(WD.spec(tplSlug), wdHostB.card, 'users', wdCtx) +
+      var wdHostB = wdOn && WD.hostBlock ? WD.hostBlock(data, (wdSpecT() || {}).occasion || type) : null;
+      if (wdHostB && (type === 'birthday' || WD.isOneName(wdSpecT()))) {
+        html.push('<div class="invitation__blessings wd-ann-family' + (type === 'wishes' ? ' wd-wish-from' : '') + '">' + WD.heading(wdSpecT(), wdHostB.card, 'users', wdCtx) +
           '<div class="invitation__blessings-grid"><div class="invitation__blessings-side">' + (wdHostB.label === '' ? '' : '<strong>' + escapeHtml(wdHostB.label || 'Hosted by') + '</strong>') + '<p>' + escapeHtml(wdHostB.name) + '</p></div></div></div>');
       }
       /* Birthday cards on the design engine close with warm words under the hosts. */
@@ -1226,18 +1235,18 @@
         html.push('<div class="invitation__blessings wd-bday-closing"><div class="wd-closing"><span class="wd-closing__heart" aria-hidden="true">' + IH.icon('heart', 16) + '</span>' +
           '<p class="invitation__blessings-subheading wd-closing__title">Your presence is the best gift</p>' +
           '<p class="invitation__blessings-msg wd-closing__msg">Come and make this birthday extra special.</p></div></div>');   /* wording: user 2026-12-21 */
-      } else if (wdOn && WD.isOneName(WD.spec(tplSlug))) {
+      } else if (wdOn && WD.isOneName(wdSpecT())) {
         // Baby shower, naming ceremony, housewarming, anniversary: the occasion's own closing words.
         /* Keyed by the design's own occasion, not the event type: a one-name
            design opened with another event type (?event=… link) must not throw. */
-        var wdClose = WD.OCCASIONS[WD.spec(tplSlug).occasion].closing;
+        var wdClose = WD.OCCASIONS[wdSpecT().occasion].closing;
         html.push('<div class="invitation__blessings wd-bday-closing"><div class="wd-closing"><span class="wd-closing__heart" aria-hidden="true">' + IH.icon('heart', 16) + '</span>' +
           '<p class="invitation__blessings-subheading wd-closing__title">' + escapeHtml(wdClose[0]) + '</p>' +
           '<p class="invitation__blessings-msg wd-closing__msg">' + escapeHtml(wdClose[1]) + '</p></div></div>');
       } else if ((type === 'wedding' || type === 'engagement' || type === 'reception') && data.showBlessings !== false && (bGroomParents || bBrideParents)) {
         html.push('<div class="invitation__blessings">');
         html.push(teluguWedding ? teluguHeading(data, 'With the blessings of')
-          : wdOn ? WD.heading(WD.spec(tplSlug), 'With the blessings of our families', 'users', wdCtx)
+          : wdOn ? WD.heading(wdSpecT(), 'With the blessings of our families', 'users', wdCtx)
           : '<h3 class="invitation__blessings-heading">WITH THE BLESSINGS OF</h3>');
 
         html.push('<div class="invitation__blessings-grid">');
