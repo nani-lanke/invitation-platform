@@ -313,17 +313,19 @@
   .template-card__body { padding: var(--space-3) var(--space-4) var(--space-4); }
   .template-card__body h3 { font-size: var(--step-0); }
 
-  /* Touch devices never get :hover — surface the actions permanently */
+  /* Touch devices never get :hover — keep the actions visible, pinned to the
+     foot of the picture (the picture frame clips anything placed below it). */
   .template-card__overlay {
-    position: static;
+    inset: auto 0 0 0;
     opacity: 1;
-    flex-direction: row;
-    padding: 0 var(--space-4) var(--space-4);
-    background: none;
-    gap: var(--space-2);
+    justify-content: flex-end;
+    gap: 6px;
+    padding: var(--space-8) var(--space-3) var(--space-3);
+    background: linear-gradient(180deg, transparent, rgba(20, 7, 15, .82));
   }
-  .template-card__overlay .btn { min-width: 0; flex: 1; padding-inline: 10px; font-size: .78rem; }
-  .template-card__overlay .btn--glass { color: var(--fg); }
+  .template-card__overlay .btn,
+  .template-grid.rail--rows3 .template-card__overlay .btn,
+  .template-grid.rail--single .template-card__overlay .btn { min-width: 0; width: 100%; min-height: 36px; padding: 6px 10px; font-size: .78rem; }
 
   .category-grid { grid-template-columns: 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }

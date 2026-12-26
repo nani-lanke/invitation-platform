@@ -1628,8 +1628,20 @@
      8. Boot
      ------------------------------------------------------------------ */
 
+  /* Touch screens: tapping a card's picture opens its Preview, like the button. */
+  function initCardTap() {
+    document.addEventListener('click', function (evt) {
+      if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) return;
+      var media = evt.target.closest && evt.target.closest('.template-card__media');
+      if (!media || evt.target.closest('a, button')) return;
+      var link = media.querySelector('a[data-preview]');
+      if (link) { evt.preventDefault(); link.click(); }
+    });
+  }
+
   function boot() {
     initFavoriteDelegation();
+    initCardTap();
     mountCategoryGrids();
     mountFeaturedTemplates();
     mountStats();
