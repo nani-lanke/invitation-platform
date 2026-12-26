@@ -343,6 +343,11 @@ img { max-width: 100%; }
 .mi-credit { position: relative; z-index: 2; margin: 0; padding: 10px 0 66px; font-family: var(--mi-sans); font-size: 11px; letter-spacing: .06em; color: var(--mi-ink); background: var(--mi-maroon-deep); }
 .mi-credit a { color: var(--mi-gold); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }   /* border, not underline: the credit's text-shadow doubled the underline (2026-12-23) */
 .mi-credit--clear { background: none; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 12px rgba(0, 0, 0, .6); }
+/* "Make your own invite free" pill under the credit; takes the credit link colour of each theme. */
+.mi-credit a.mi-make { display: inline-block; margin-top: 12px; padding: 8px 18px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .03em; line-height: 1.2; text-shadow: none; background: transparent; background: color-mix(in srgb, currentColor 9%, transparent); transition: background-color .2s ease; }
+.mi-credit a.mi-make:hover, .mi-credit a.mi-make:focus-visible { background: color-mix(in srgb, currentColor 18%, transparent); }
+.mi-closing--land:not(.mi-closing--land-dark) .mi-credit a.mi-make { background: rgba(255, 253, 248, .7); }
+.mi-closing--land-dark .mi-credit a.mi-make { background: rgba(58, 10, 20, .86); }   /* solid enough to read over the elephants */
 .mi-contact { margin-bottom: 10px; }
 .mi-landscape { position: relative; margin: 24px -34px 0; height: 240px; }
 .mi-landscape__lake { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }

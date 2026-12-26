@@ -40,6 +40,16 @@
   var MAX_BASE = 60;
   var s = function (v) { return String(v == null ? '' : v).trim(); };
 
+  /* Footer "Make your own invite free" link: always the live site (a
+     downloaded or published page has no site beside it), opening the same
+     design, tagged so GA4 counts guests who came from an invitation. */
+  function makeOwnUrl(template, eventType) {
+    var slug = /^[a-z0-9-]{1,100}$/.test(s(template)) ? s(template) : '';
+    var camp = /^[a-z0-9-]{1,60}$/.test(s(eventType)) ? s(eventType) : 'invite';
+    return 'https://www.inviteaura.in/' + (slug ? 'templates/' + slug : 'templates.html') +
+      '?utm_source=invite&utm_medium=footer&utm_campaign=' + camp;
+  }
+
   /* "Download image" button shared by the host page and the card page:
      saves the invitation (data-target) as a JPG with html2canvas. */
   /* html2canvas-pro: same API, but reads modern CSS colours (color-mix,
@@ -703,6 +713,10 @@
       '.site-footer__names{font-family:InvDigits, var(--site-fd);font-size:2rem;color:#fff;margin-bottom:8px}',
       '.site-footer p{margin:0;font-size:.86rem;color:rgba(255,255,255,.62)}',
       '.site-footer a{color:rgba(255,255,255,.9);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}',   /* a border, not an underline: the footer text-shadow glow doubled the underline (2026-12-23) */
+      /* "Make your own invite free" pill: takes each theme's footer link colour. */
+      '.site-footer .site-footer__make{margin-top:16px}',
+      '.site-footer a.site-make{display:inline-block;padding:9px 20px;border:1px solid currentColor;border-radius:999px;font-size:.86rem;font-weight:600;letter-spacing:.02em;line-height:1.2;transition:background-color .2s ease}',
+      '.site-footer a.site-make:hover,.site-footer a.site-make:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent)}',
       '',
       '/* Music */',
       '.site-music-btn{position:fixed;right:20px;bottom:20px;z-index:900;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(22,18,28,.86);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35);transition:transform .2s ease}',
@@ -2273,6 +2287,8 @@
     body.push('<footer class="site-footer">');
     body.push('<div class="site-footer__names">' + esc(brandText(state)) + '</div>');
     body.push('<p>Created with <a href="' + up + 'index.html" target="_blank" rel="noopener">InviteAura</a></p>');
+    /* Guests who liked this design can make their own (tracked in GA4 as utm_source=invite). */
+    body.push('<p class="site-footer__make"><a class="site-make" href="' + esc(makeOwnUrl(state.template, state.eventType)) + '" target="_blank" rel="noopener">\u2728 Make your own invite free \u2192</a></p>');
     body.push('</footer>');
     if (wdHeroScene || rgEnd) body.push('</div>');
 
@@ -2505,13 +2521,13 @@
       '<link rel="preconnect" href="https://fonts.googleapis.com">',
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cinzel:wght@600;700;800&family=Noto+Serif+Tamil:wght@500;600;700&display=swap">',
-      '<link rel="stylesheet" href="' + up + 'css/motion-invite.css?v=4.87">',
+      '<link rel="stylesheet" href="' + up + 'css/motion-invite.css?v=4.90">',
       '<script>window.MI_BASE=' + JSON.stringify(up) + ';window.MI_DATA=' + json + ';</script>',
       '<script src="' + up + 'js/main.js?v=1.6" defer></script>',
       '<script src="' + up + 'js/countdown.js?v=1.2" defer></script>',
       '<script src="' + up + 'js/wedding-designs.js?v=2.65" defer></script>',
       '<script src="' + up + 'js/motion-themes.js?v=1.8" defer></script>',
-      '<script src="' + up + 'js/motion-invite.js?v=5.02" defer></script>',
+      '<script src="' + up + 'js/motion-invite.js?v=5.03" defer></script>',
       '</head>',
       '<body class="mi-body">',
       '<div id="motion-root"><p class="mi-loading">Loading invitation…</p></div>',

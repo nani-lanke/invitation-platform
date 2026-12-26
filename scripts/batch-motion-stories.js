@@ -33,9 +33,13 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.resolve(process.env.STORY_DIR || 'D:/backup/instagram-schedule/motion-story-videos');   /* user 2026-12-20 */
-const PHOTOS = path.join(OUT, '_photos');
-const NO_PHOTOS = path.join(OUT, '_photos-none');   /* empty: no photo */
+/* --host (user 2026-12-25): the same 336 cards and days, but the host page (host.html) in its own folder;
+   every host song differs from every motion song too. */
+const HOST = process.argv.includes('--host');
+const MOTION_OUT = path.resolve(process.env.STORY_DIR || 'D:/backup/instagram-schedule/motion-story-videos');   /* user 2026-12-20 */
+const OUT = HOST ? path.resolve('D:/backup/instagram-schedule/host-story-videos') : MOTION_OUT;
+const PHOTOS = path.join(MOTION_OUT, '_photos');
+const NO_PHOTOS = path.join(MOTION_OUT, '_photos-none');   /* empty: no photo */
 const COUPLE = new Set(['wedding', 'engagement', 'reception', 'anniversary']);
 const START = '2026-12-24';
 const QUOTA = { wedding: 60, festival: 35, birthday: 28, engagement: 18, reception: 18, anniversary: 18, party: 16,
@@ -95,6 +99,7 @@ print(json.dumps([ns['style_for'](n, c) for n, c in json.load(sys.stdin)]))`;
 
 function pick(all) {
   const file = path.join(OUT, '_plan.json');
+  if (HOST && !fs.existsSync(file)) { fs.mkdirSync(OUT, { recursive: true }); fs.copyFileSync(path.join(MOTION_OUT, '_plan.json'), file); }
   if (!args.includes('--fresh') && fs.existsSync(file)) {
     const old = JSON.parse(fs.readFileSync(file, 'utf8'));
     return old.length >= DAYS ? old : grow(old, all, file);
@@ -197,11 +202,14 @@ function musicPlan(list) {
   const logFile = path.join(OUT, '_music.json'), fixed = {};
   const log = fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : {};
   for (const f in log) { const p = String(log[f]).split('|'); if (p[0] === ENGINE && /^v\d+$/.test(p[7])) fixed[f] = +p[7].slice(1); }
+  /* Host videos: the motion videos' songs are taken. */
+  const mLog = path.join(MOTION_OUT, '_music.json');
+  const reserved = HOST && fs.existsSync(mLog) ? Object.values(JSON.parse(fs.readFileSync(mLog, 'utf8'))).map(v => String(v).split('|').slice(1, 7).join('|')) : [];
   const py = `
 import json, sys
 src = open(sys.argv[1], encoding='utf-8').read().split("STYLE = args.get")[0].replace('argv = sys.argv[1:]', 'argv = []')
 ns = {}; exec(src, ns)
-rows = json.load(sys.stdin); used = set(); nxt = {}; out = []
+rows, reserved = json.load(sys.stdin); used = set(reserved); nxt = {}; out = []
 for name, cat, fx in rows:   # songs already in a video keep their variant
     if fx is not None: used.add(ns['signature'](ns['style_for'](name, cat), ns['variant'](ns['style_for'](name, cat), fx)))
 for name, cat, fx in rows:
@@ -214,7 +222,7 @@ for name, cat, fx in rows:
         v += 1
     used.add(sig); nxt[st] = v + 1; out.append([st, v, sig])
 print(json.dumps(out))`;
-  const r = require('child_process').spawnSync('python', ['-I', '-c', py, SONG], { input: JSON.stringify(list.map(e => [e.name, e.cat, fixed[e.file] === undefined ? null : fixed[e.file]])), encoding: 'utf8' });
+  const r = require('child_process').spawnSync('python', ['-I', '-c', py, SONG], { input: JSON.stringify([list.map(e => [e.name, e.cat, fixed[e.file] === undefined ? null : fixed[e.file]]), reserved]), encoding: 'utf8' });
   if (r.status) throw new Error(r.stderr);
   JSON.parse(r.stdout).forEach(([style, variant, sig], i) => Object.assign(list[i], { style, variant, sig }));
   const dup = list.length - new Set(list.map(e => e.sig)).size;
@@ -269,6 +277,7 @@ function record(e) {
     const a = [path.join(__dirname, 'record-motion-story.js'), e.slug, '--out=' + path.join(OUT, e.category), '--name=' + e.name,
       '--photos=' + photos, '--crf=' + (opt('crf') || '16'), '--hq-assets=off'];
     a.push('--music=off');   /* the music pass adds the card's own song */
+    if (HOST) a.push('--page=host');
     const p = spawn(process.execPath, a, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d);

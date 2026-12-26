@@ -1311,7 +1311,13 @@
         landImg('tp-elephant.webp', 'mi-elephant mi-elephant--left') +
         landImg('tp-elephant.webp', 'mi-elephant mi-elephant--right') +
       '</div>' : '') +
-      '<p class="mi-credit mi-credit--clear">Created with <a href="' + BASE + 'index.html" target="_blank" rel="noopener">InviteAura</a></p>' +
+      '<p class="mi-credit mi-credit--clear">Created with <a href="' + BASE + 'index.html" target="_blank" rel="noopener">InviteAura</a>' +
+        /* Guests who liked this design can make their own (GA4: utm_source=invite). */
+        '<br><a class="mi-make" href="https://www.inviteaura.in/' +
+          (/^[a-z0-9-]{1,100}$/.test(data.template || '') ? 'templates/' + data.template : 'templates.html') +
+          '?utm_source=invite&amp;utm_medium=motion&amp;utm_campaign=' +
+          (/^[a-z0-9-]{1,60}$/.test(data.eventType || '') ? data.eventType : 'invite') +
+          '" target="_blank" rel="noopener">\u2728 Make your own invite free \u2192</a></p>' +
     '</section>');
 
     html.push('</main>');

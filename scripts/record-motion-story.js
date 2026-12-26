@@ -32,12 +32,20 @@ const opt = k => { const a = args.find(x => x.startsWith('--' + k + '=')); retur
 const SLOW = +(opt('slow') || 6);   /* page runs SLOW x slower; it is paused during each shot */
 /* Quality (user 2026-12-17 "HD"): DPR 3 = native 1080x1920 screenshots
    (JPEG q98), x264 CRF 12. --dpr=4 renders 1440x2560 and downscales. */
-const DPR = +(opt('dpr') || 3);
+/* --viewport=768x1365 (user 2026-12-25 "tab view"): a tablet-width page, still rendered to 1080 px wide. */
+const [VW, VH] = (opt('viewport') || '360x640').split('x').map(Number);
+/* --viewport=1440x810 (user 2026-12-25 "laptop"): a landscape page renders to 1920x1080 (or --size=WxH). */
+const [OW, OH] = (opt('size') || (VW > VH ? '1920x1080' : '1080x1920')).split('x').map(Number);
+const DPR = +(opt('dpr') || OW / VW);
 const CRF = opt('crf') || '12';
 /* Videos live on D: (user 2026-12-20: move to D:\backup\instagram-schedule). */
 const STORIES = process.env.STORY_DIR || 'D:/backup/instagram-schedule/motion-story-videos';
 const OUT = path.resolve(opt('out') || path.join(STORIES, slug));
 const FPS = 30;
+/* --page=host (user 2026-12-25): the host page (host.html, the invite's website) instead of the Motion Invite. */
+const HOST = opt('page') === 'host';
+/* --page=card (user 2026-12-25): the invitation card alone (card.html). */
+const CARD = opt('page') === 'card';
 const FFMPEG = opt('ffmpeg') || 'ffmpeg';
 /* Moments photos: --photos=<dir> or <out>/photos (served at /__photos/). */
 const PHOTOS = path.resolve(opt('photos') || path.join(OUT, 'photos'));
@@ -229,15 +237,29 @@ function slowTime(S) {
   fs.mkdirSync(frameDir);
 
   const srv = await serve();
-  const url = 'http://127.0.0.1:' + srv.address().port + '/motion.html#noauto';   // the recorder scrolls by itself
+  const url = 'http://127.0.0.1:' + srv.address().port + (HOST ? '/host.html' : CARD ? '/card.html' : '/motion.html#noauto');   // the recorder scrolls by itself
   const browser = await chromium.launch({ args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR, isMobile: VW < 1024, hasTouch: VW < 1024 });
   await ctx.addInitScript(d => { window.MI_DATA = d; }, data);
+  /* host.html reads the editor's draft from its opener (see host.html). */
+  if (HOST || CARD) await ctx.addInitScript(d => { try { window.opener = { IH: { editorDraft: () => d } }; } catch (e) {} }, data);
   await ctx.addInitScript(slowTime, SLOW);
   const page = await ctx.newPage();
   page.setDefaultTimeout(180000);   /* busy PC: a slow page is not a failure */
   const cdp = await ctx.newCDPSession(page);
   await page.goto(url, { waitUntil: 'networkidle' });
+  if (HOST || CARD) {
+    /* host.html / card.html build the page themselves: wait for it, its fonts and every image. */
+    const dbg = m => args.includes('--debug') && console.error(new Date().toISOString().slice(11, 19), m);
+    dbg('goto done');
+    await page.waitForSelector(CARD ? '#card-root .invitation' : '.site-hero');
+    dbg('hero');
+    await page.addStyleTag({ content: 'html,body{scroll-behavior:auto!important}::-webkit-scrollbar{display:none}' });
+    /* Lazy images would only load when scrolled to (and pop in on camera): load them all now. */
+    await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }));
+    await page.waitForFunction(() => [].every.call(document.images, i => i.complete), null, { timeout: 60000 }).catch(() => dbg('images timeout'));
+    dbg('images ' + await page.evaluate(() => document.images.length));
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   await cdp.send('Animation.enable');
@@ -282,6 +304,34 @@ function slowTime(S) {
   })();
   const tStart = Date.now() / 1000;
 
+  if (HOST) {
+    /* Host page: the hero, then every section top to bottom, gliding through tall ones. */
+    const secs = await page.evaluate(() => [].slice.call(document.querySelectorAll('section.site-section, footer'))
+      .filter(s => s.offsetHeight > 40).map(s => ({ top: s.getBoundingClientRect().top + scrollY, h: s.offsetHeight })));
+    const vh = VH, maxY = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const steps = secs.map(s => { const y = Math.min(maxY, Math.max(0, s.top - 8)); return { y, extra: Math.min(maxY, s.top + s.h - vh) - y }; });
+    /* One Story clip: the whole page fits in BUDGET ms (every pause and glide scaled alike). */
+    const BUDGET = 56000;
+    const plan = 3500 + 1500 + steps.reduce((t, s) => t + 1300 + 2400 + (s.extra > 40 ? Math.min(6000, 1400 + s.extra * 4) + 1600 : 0), 0);
+    const k = Math.min(1, BUDGET / plan);
+    await wait(3500 * k);
+    for (const s of steps) {
+      await scrollTo(s.y, 1300 * k);
+      await wait(2400 * k);
+      if (s.extra > 40) { await scrollTo(s.y + s.extra, Math.min(6000, 1400 + s.extra * 4) * k); await wait(1600 * k); }
+    }
+    await wait(1500 * k);
+  } else if (CARD) {
+    /* Card: hold on its top, then glide down one screen at a time to the end (one Story clip). */
+    const maxY = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const step = Math.round(VH * 0.72), ys = [];
+    for (let y = step; y < maxY + step * 0.4; y += step) ys.push(Math.min(maxY, y));
+    const plan = 3500 + 2000 + ys.length * (1500 + 2200);
+    const k = Math.min(1, 56000 / plan);
+    await wait(3500 * k);
+    for (const y of ys) { await scrollTo(y, 1500 * k); await wait(2200 * k); }
+    await wait(2000 * k);
+  } else {
   /* 1. Envelope, then open it. */
   await wait(1800);
   /* Occasion openers (ring box, marquee...) hold their reveal longer. */
@@ -317,6 +367,7 @@ function slowTime(S) {
     }
   }
   await wait(1500);
+  }
   capturing = false;
   await capLoop;
   await page.waitForTimeout(300);
@@ -334,7 +385,7 @@ function slowTime(S) {
   fs.writeFileSync(list, txt);
   const full = path.join(OUT, opt('name') ? opt('name').replace(/[<>:"/\\|?*]/g, '') + '.mp4' : slug + '-story' + (opt('tag') ? '-' + opt('tag') : '') + '.mp4');
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list,
-    '-vf', 'scale=1080:1920:flags=lanczos,fps=' + FPS + ',format=yuv420p',
+    '-vf', 'scale=' + OW + ':' + OH + ':flags=lanczos,fps=' + FPS + ',format=yuv420p',
     '-c:v', 'libx264', '-preset', 'slower', '-crf', CRF, '-profile:v', 'high', '-movflags', '+faststart', full]);
 
   let dur = +execFileSync(FFMPEG.replace(/ffmpeg(\.exe)?$/i, 'ffprobe$1'), ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', full]).toString().trim();
